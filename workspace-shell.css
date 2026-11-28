@@ -2789,23 +2789,25 @@ body:has(.app-shell) .site-assistant-launcher,
 
 .workspace-dialog-close,
 .operation-dialog:is([data-module="transport"], [data-module="lms"], [data-module="ai-edge"]) .module-close {
+  position: relative;
+  z-index: 3;
   display: grid;
   place-items: center;
   flex: none;
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid #c3a16b88;
+  border: 1px solid #e0b75e;
   border-radius: 14px;
-  background: #10263e;
-  color: #fff9ed;
+  background: var(--workspace-purple-gradient);
+  color: #ffda84;
   cursor: pointer;
 }
 
 .workspace-dialog-close:hover,
 .operation-dialog:is([data-module="transport"], [data-module="lms"], [data-module="ai-edge"]) .module-close:hover {
-  border-color: #d5a650;
-  background: #193e5d;
+  border-color: #ffda84;
+  background: linear-gradient(145deg, #5a2c86, #2b0b4c);
 }
 
 .workspace-dialog-close svg { width: 20px; height: 20px; }
