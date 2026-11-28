@@ -27,7 +27,7 @@
 </head>
 <body>
 
-<div class="app-shell">
+<div class="app-shell system-overview">
 
   <aside class="sidebar">
     <a class="brand" href="#">
@@ -169,7 +169,7 @@
       </div>
       <div class="hero-ribbon" aria-hidden="true"></div>
       <div class="hero-building" role="img" aria-label="Tunbridge High School campus"></div>
-      <img class="hero-laurel" src="../Assets/leaf.png" width="1536" height="1024" alt="" />
+      <span class="hero-laurel" aria-hidden="true"></span>
     </section>
 
     <script>
@@ -2357,6 +2357,14 @@
   }
 </script>
 
+  <script src="../../workspace-metric-motion.js"></script>
+  <script>
+    window.observeWorkspaceMetrics?.(
+      document.querySelector(".system-overview .dashboard"),
+      ".metric-content > strong, .attendance-summary-value strong, #fee-overview-collected, #fee-overview-percentage, .performance-bars dd",
+      ".attendance-meter, .fee-collection-meter, .operations-fee-progress, .attendance-trend-plot svg, .performance-bars"
+    );
+  </script>
   <script src="../../site-assistant.js"></script>
 </body>
 </html>

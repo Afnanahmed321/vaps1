@@ -61,7 +61,6 @@
 
       <section class="content-area">
         <form class="register-card" id="register-form">
-          <div class="card-heading"><div><span class="heading-mark"></span><span class="card-kicker">REPORT BUILDER</span><h2>Configure your register</h2><p>Select the year, admission status, classes, and fields for your report.</p></div><button class="collapse-btn" id="collapse-button" type="button" aria-expanded="true" aria-label="Collapse register options"><i data-lucide="chevron-up"></i></button></div>
           <div class="register-body" id="register-body">
             <div class="filters-row">
               <label class="year-field"><span>Academic Year <b>*</b></span><select id="academic-year" required><option value="">Select Academic Year</option><option>2026 – 2027</option><option>2025 – 2026</option><option>2024 – 2025</option></select></label>
@@ -163,16 +162,11 @@
       if (!countSelected('classes') || !countSelected('fields')) { message.textContent = 'Select at least one class and one report field to generate the report.'; return; }
       message.textContent = 'Your report selections are ready. Report generation will be available when connected to school data.';
     });
-    const collapseButton = document.querySelector('#collapse-button');
-    collapseButton.addEventListener('click', () => {
-      const body = document.querySelector('#register-body');
-      const expanded = collapseButton.getAttribute('aria-expanded') === 'true';
-      collapseButton.setAttribute('aria-expanded', String(!expanded));
-      body.hidden = expanded;
-      collapseButton.innerHTML = `<i data-lucide="chevron-${expanded ? 'down' : 'up'}"></i>`;
-      if (window.lucide) lucide.createIcons();
-    });
     updateCounts();
+  </script>
+  <script src="../../workspace-metric-motion.js"></script>
+  <script>
+    window.observeWorkspaceMetrics?.(document, "#class-total, #field-total");
   </script>
   <script src="../../site-assistant.js"></script>
 </body>

@@ -37,6 +37,12 @@
     return row;
   }));
 
+  window.observeWorkspaceMetrics?.(
+    panel,
+    ".operations-bar-value, #fee-payment-total, #fee-payment-split dd > :is(strong, span)",
+    ".operations-bar, .fee-payment-track"
+  );
+
   function createRow(values, action) {
     const row = document.createElement("tr");
     for (const value of [...values, action]) {

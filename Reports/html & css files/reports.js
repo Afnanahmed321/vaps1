@@ -95,7 +95,10 @@ function createMetricCard(metric, index = 0) {
   return card;
 }
 
+let stopReportMetricMotion;
+
 function openReport(report, trigger = document.activeElement) {
+  stopReportMetricMotion?.();
   lastFocusedElement = trigger instanceof HTMLElement && trigger !== document.body
     ? trigger
     : savedReportsHeading;
@@ -178,6 +181,9 @@ function openReport(report, trigger = document.activeElement) {
   document.querySelector("#report-detail-summary").textContent = cleanSampleCopy(report.summary || "No summary is available for this saved report.");
 
   reportDialog.showModal();
+  stopReportMetricMotion = window.observeWorkspaceMetrics?.(
+    reportDialog, ".report-metric > strong, .report-share-cell > strong", ".report-share-fill"
+  );
   if (window.lucide) window.lucide.createIcons();
 }
 
@@ -303,6 +309,8 @@ reportDialog.addEventListener("click", (event) => {
 });
 
 reportDialog.addEventListener("close", () => {
+  stopReportMetricMotion?.();
+  stopReportMetricMotion = undefined;
   if (lastFocusedElement && lastFocusedElement.isConnected) lastFocusedElement.focus();
   lastFocusedElement = null;
 });
@@ -319,6 +327,7 @@ document.querySelector("#clear-report-filters").addEventListener("click", () => 
 
 savedReports = loadSavedReports();
 renderSavedReports();
+window.observeWorkspaceMetrics?.(document, "#saved-report-count");
 
 const requestedReportId = new URLSearchParams(window.location.search).get("report");
 if (requestedReportId) {

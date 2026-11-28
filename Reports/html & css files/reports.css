@@ -2078,6 +2078,13 @@ body {
   background: #d7e2f8;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .report-share-fill.workspace-chart-entered {
+    transform-origin: left center;
+    animation: workspace-chart-fill 1200ms cubic-bezier(.22, .7, .25, 1) both;
+  }
+}
+
 .report-share-fill {
   height: 100%;
   display: block;

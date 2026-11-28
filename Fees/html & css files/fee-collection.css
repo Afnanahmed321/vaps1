@@ -111,6 +111,14 @@ body { min-width: 320px; color: #152235; background: #f6f6f5; }
   border-radius: inherit;
   background: linear-gradient(90deg, #173652, #3b627d);
 }
+@media (prefers-reduced-motion: no-preference) {
+  #monthly-fees-chart .operations-bar.workspace-chart-entered::before,
+  .fee-payment-track.workspace-chart-entered::before {
+    transform-origin: left center;
+    animation: workspace-chart-fill 1200ms cubic-bezier(.22, .7, .25, 1) both;
+  }
+}
+
 .fee-payment-total {
   display: flex;
   flex-wrap: wrap;
