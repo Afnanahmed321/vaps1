@@ -659,10 +659,10 @@
 
 .intelligent-apps-menu-panel {
   padding: 7px;
-  border: 1px solid #dce5fb;
+  border: 1px solid #e0b75e;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 18px 42px rgba(27,52,111,.18);
+  background: #fffdfa;
+  box-shadow: 0 18px 42px rgba(61,18,104,.2);
 }
 
 .intelligent-apps-menu button {
@@ -684,8 +684,8 @@
 
 .intelligent-apps-menu button:hover,
 .intelligent-apps-menu button:focus-visible {
-  color: #79521f;
-  background: #f5f5f4;
+  color: var(--school-banner-title);
+  background: var(--workspace-purple-gradient);
   outline: none;
 }
 
@@ -742,9 +742,9 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 12px 11px 10px;
-  border-left: 2px solid #dfb65d;
+  border-left: 2px solid #e0b75e;
   border-radius: 11px;
-  background: linear-gradient(145deg, #153957, #081f36);
+  background: var(--workspace-purple-gradient);
 }
 
 .profile-identity > span {
@@ -1501,11 +1501,11 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .whatsapp-dialog[open] { width: min(680px,calc(100vw - 40px)); max-height: calc(100dvh - 36px); transform: translateX(-16px); }
 .whatsapp-window { height: auto; min-height: 0; max-height: calc(100dvh - 38px); display: grid; grid-template-columns: 185px minmax(0,1fr); flex-direction: initial; overflow: hidden; }
 .whatsapp-side { min-width: 0; position: relative; overflow: hidden; padding: 32px 25px; color: #fff; background: var(--intelligent-app-navy); }
-.whatsapp-side::before,.whatsapp-side::after { content:""; position:absolute; width:370px; height:370px; border:1px solid rgba(36, 71, 98, .11); border-radius:50%; pointer-events:none; }
-.whatsapp-side::before { top:-190px; left:-125px; box-shadow:0 0 0 32px rgba(36, 71, 98, .035),0 0 0 72px rgba(36, 71, 98, .025); }
-.whatsapp-side::after { right:-205px; bottom:80px; width:330px; height:330px; background:rgba(36, 71, 98, .12); }
-.whatsapp-side-brand { position:relative; z-index:1; color:#e5eeff; font-size:13px; font-weight:600; line-height:1.5; letter-spacing:1.2px; }
-.whatsapp-side-accent { width:68px; height:5px; display:block; position:relative; z-index:1; margin-top:35px; border-radius:9px; background:#c3a16b; box-shadow:none; }
+.whatsapp-side::before,.whatsapp-side::after { content:""; position:absolute; width:370px; height:370px; border:1px solid rgba(248, 218, 143, .16); border-radius:50%; pointer-events:none; }
+.whatsapp-side::before { top:-190px; left:-125px; box-shadow:0 0 0 32px rgba(248, 218, 143, .045),0 0 0 72px rgba(248, 218, 143, .03); }
+.whatsapp-side::after { right:-205px; bottom:80px; width:330px; height:330px; background:rgba(248, 218, 143, .08); }
+.whatsapp-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:13px; font-weight:600; line-height:1.5; letter-spacing:1.2px; }
+.whatsapp-side-accent { width:68px; height:5px; display:block; position:relative; z-index:1; margin-top:35px; border-radius:9px; background:#e0b75e; box-shadow:none; }
 .whatsapp-side h3 { position:relative; z-index:1; margin:17px 0 0; color:#fff; font-size:30px; font-weight:600; line-height:1.13; letter-spacing:-1.2px; }
 .whatsapp-side-art { position:absolute; z-index:1; left:13px; right:13px; bottom:20px; height:255px; display:grid; place-items:center; }
 .whatsapp-side-art img { width:100%; height:100%; display:block; object-fit:contain; }
@@ -1606,11 +1606,11 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .workspace-chatgpt-dialog[open] { width:min(720px,calc(100vw - 40px)); max-height:calc(100dvh - 36px); }
 .workspace-chatgpt-window { height:min(520px,calc(100dvh - 38px)); min-height:min(440px,calc(100dvh - 38px)); display:grid; grid-template-columns:170px minmax(0,1fr); overflow:hidden; }
 .workspace-chatgpt-side { min-width:0; position:relative; overflow:hidden; padding:30px 22px; color:#fff; background:var(--intelligent-app-navy); }
-.workspace-chatgpt-side::before,.workspace-chatgpt-side::after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(36, 71, 98, .11); border-radius:50%; pointer-events:none; }
-.workspace-chatgpt-side::before { top:-160px; left:-110px; box-shadow:0 0 0 28px rgba(36, 71, 98, .035),0 0 0 62px rgba(36, 71, 98, .025); }
-.workspace-chatgpt-side::after { right:-190px; bottom:45px; width:280px; height:280px; background:rgba(36, 71, 98, .12); }
-.workspace-chatgpt-side-brand { position:relative; z-index:1; color:#e5eeff; font-size:11px; font-weight:600; line-height:1.5; letter-spacing:1px; }
-.workspace-chatgpt-side-accent { width:62px; height:5px; display:block; position:relative; z-index:1; margin-top:29px; border-radius:9px; background:#c3a16b; box-shadow:none; }
+.workspace-chatgpt-side::before,.workspace-chatgpt-side::after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(248, 218, 143, .16); border-radius:50%; pointer-events:none; }
+.workspace-chatgpt-side::before { top:-160px; left:-110px; box-shadow:0 0 0 28px rgba(248, 218, 143, .045),0 0 0 62px rgba(248, 218, 143, .03); }
+.workspace-chatgpt-side::after { right:-190px; bottom:45px; width:280px; height:280px; background:rgba(248, 218, 143, .08); }
+.workspace-chatgpt-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:11px; font-weight:600; line-height:1.5; letter-spacing:1px; }
+.workspace-chatgpt-side-accent { width:62px; height:5px; display:block; position:relative; z-index:1; margin-top:29px; border-radius:9px; background:#e0b75e; box-shadow:none; }
 .workspace-chatgpt-side h3 { position:relative; z-index:1; margin:16px 0 0; color:#fff; font-size:27px; font-weight:600; line-height:1.13; letter-spacing:-.8px; }
 .workspace-chatgpt-art { width:150px; height:220px; position:absolute; z-index:1; left:10px; bottom:22px; object-fit:contain; object-position:center bottom; }
 .workspace-chatgpt-main { min-width:0; min-height:0; display:flex; flex-direction:column; background:#fff; }
@@ -1661,11 +1661,11 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .workspace-translator-dialog[open] { width:min(820px,calc(100vw - 36px)); max-width:none; max-height:calc(100dvh - 32px); padding:0; overflow:hidden; }
 .workspace-translator-window { width:100%; height:min(490px,calc(100dvh - 34px)); min-height:0; display:grid; grid-template-columns:200px minmax(0,1fr); overflow:hidden; margin:0; border:1px solid #e1e2e0; border-radius:24px; color:#17234b; background:#fff; box-shadow:0 28px 90px rgba(10,25,65,.32); }
 .workspace-translator-side { min-width:0; position:relative; overflow:hidden; padding:30px 22px; color:#fff; background:var(--intelligent-app-navy); }
-.workspace-translator-side::before,.workspace-translator-side::after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(36, 71, 98, .11); border-radius:50%; pointer-events:none; }
-.workspace-translator-side::before { top:-160px; left:-110px; box-shadow:0 0 0 28px rgba(36, 71, 98, .035),0 0 0 62px rgba(36, 71, 98, .025); }
-.workspace-translator-side::after { right:-190px; bottom:35px; width:280px; height:280px; background:rgba(36, 71, 98, .12); }
-.workspace-translator-side-brand { position:relative; z-index:1; color:#e5eeff; font-size:11px; font-weight:600; line-height:1.5; letter-spacing:1px; }
-.workspace-translator-side-accent { width:62px; height:5px; display:block; position:relative; z-index:1; margin-top:29px; border-radius:9px; background:#c3a16b; box-shadow:none; }
+.workspace-translator-side::before,.workspace-translator-side::after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(248, 218, 143, .16); border-radius:50%; pointer-events:none; }
+.workspace-translator-side::before { top:-160px; left:-110px; box-shadow:0 0 0 28px rgba(248, 218, 143, .045),0 0 0 62px rgba(248, 218, 143, .03); }
+.workspace-translator-side::after { right:-190px; bottom:35px; width:280px; height:280px; background:rgba(248, 218, 143, .08); }
+.workspace-translator-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:11px; font-weight:600; line-height:1.5; letter-spacing:1px; }
+.workspace-translator-side-accent { width:62px; height:5px; display:block; position:relative; z-index:1; margin-top:29px; border-radius:9px; background:#e0b75e; box-shadow:none; }
 .workspace-translator-side h3 { position:relative; z-index:1; margin:16px 0 0; color:#fff; font-size:26px; font-weight:600; line-height:1.14; letter-spacing:-.8px; }
 .workspace-translator-art { width:174px; height:174px; position:absolute; z-index:1; left:22px; bottom:44px; object-fit:contain; object-position:center; }
 .workspace-translator-main { min-width:0; min-height:0; display:flex; flex-direction:column; margin:0; background:#fff; }
@@ -2020,8 +2020,8 @@ body:has(.app-shell) .site-assistant-launcher,
 
 /* Intelligent Apps dialogs are rendered outside the workspace shell. */
 .intelligent-app-dialog {
-  --intelligent-app-navy: linear-gradient(155deg, #193e5d, #061b30);
-  --intelligent-app-gold: #c3a16b;
+  --intelligent-app-navy: var(--workspace-purple-gradient);
+  --intelligent-app-gold: #e0b75e;
   --intelligent-app-text: #fff9ed;
   --intelligent-app-line: #e1e2e0;
 }
@@ -2328,7 +2328,7 @@ body:has(.app-shell) .site-assistant-launcher,
   content: "";
   position: absolute;
   inset: auto 0 0 auto;
-  z-index: -1;
+  z-index: 0;
   width: var(--module-wave-width, min(57%, 385px));
   height: auto;
   aspect-ratio: 1236 / 466;
