@@ -103,8 +103,8 @@ button { cursor:pointer; }
 .btn { min-height:41px; padding:0 16px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #e0e4ef; border-radius:12px; background:white; color:#3b4765; font-size:14px; font-weight:600; text-decoration:none; box-shadow:0 2px 5px #17275008; transition:transform .16s,box-shadow .16s,background .16s; }
 .btn svg { width:16px; height:16px; }
 .btn:hover { transform:translateY(-1px); box-shadow:0 4px 10px rgba(82, 59, 29, 0.0706); background:#f5f5f4; }
-.btn-primary { color:white; border-color:#244762; background:linear-gradient(105deg,#6535dc,#244762); box-shadow:0 4px 10px #6535dc2b; }
-.btn-primary:hover { color:white; background:#55432e; }
+.btn-primary { color:white; border-color:#d5a650; background:var(--workspace-purple-gradient); box-shadow:0 4px 10px #3d12682e; }
+.btn-primary:hover { color:white; background:linear-gradient(145deg,#5a2c86,#2b0b4c); }
 .form-message { min-height:0; margin:0; color:#53638d; font-size:14px; }
 .form-message:not(:empty) { margin-top:13px; padding:10px 12px; border-radius:9px; background:#f4f5ff; }
 .page-footer { min-height:55px; padding:12px clamp(20px,3.5vw,48px); display:flex; align-items:center; justify-content:center; gap:20px; border-top:1px solid #e8ebf4; background:rgba(255,255,255,.78); color:#74809c; font-size:11px; }
@@ -512,13 +512,13 @@ button { cursor:pointer; }
 .btn-primary {
   border-color: #d5a650;
   color: #fff9ed;
-  background: linear-gradient(155deg, #173d5d, #071f35);
-  box-shadow: 0 4px 10px #10263e30;
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 10px #3d12682e;
 }
 
 .btn-primary:hover {
   color: #fff9ed;
-  background: #55432e;
+  background: linear-gradient(145deg, #5a2c86, #2b0b4c);
 }
 
 .form-message:not(:empty) {

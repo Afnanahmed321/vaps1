@@ -4221,11 +4221,11 @@ a.ai-edge-app { text-decoration: none; }
 .school-calendar-navigation button { font-size: 19px; line-height: 1; }
 
 .school-calendar-dialog .school-calendar-primary {
-  border-color: #c3a16b;
+  border-color: #d5a650;
   color: #fff9ed;
-  background: #193e5d;
+  background: var(--workspace-purple-gradient);
 }
-.school-calendar-dialog .school-calendar-primary:hover { background: #10263e; }
+.school-calendar-dialog .school-calendar-primary:hover { background: linear-gradient(145deg, #5a2c86, #2b0b4c); }
 
 .school-calendar-month table {
   width: 100%;

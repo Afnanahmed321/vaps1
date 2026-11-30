@@ -226,7 +226,7 @@ body {
   min-width: 0;
   height: 44px;
   padding: 0;
-  border: 0;
+  border: 1px solid #d5a650;
   outline: 0;
   color: #263b60;
   background: transparent;
@@ -248,14 +248,15 @@ body {
   border: 0;
   border-radius: 14px;
   color: #fff;
-  background: linear-gradient(110deg, var(--report-navy), var(--report-blue));
-  box-shadow: 0 5px 12px rgba(38, 67, 117, .25);
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 10px #3d12682e;
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
 .report-query-box button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 16px rgba(82, 59, 29, 0.3);
+  background: linear-gradient(145deg, #5a2c86, #2b0b4c);
+  box-shadow: 0 6px 14px #3d126844;
 }
 
 .report-query-box button svg {

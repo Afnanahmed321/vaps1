@@ -1503,9 +1503,9 @@ select:focus-visible {
 }
 
 .settings-actions .button-primary {
-  border-color: #244762;
-  background: linear-gradient(110deg,#244762,#244762);
-  box-shadow: 0 4px 10px rgba(36, 71, 98, .2);
+  border-color: #d5a650;
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 10px #3d12682e;
 }
 
 .settings-actions .button-secondary {

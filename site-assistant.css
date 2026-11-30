@@ -1,5 +1,5 @@
 .site-assistant-root {
-  --assistant-navy: linear-gradient(155deg, #193e5d, #061b30);
+  --assistant-navy: var(--workspace-purple-gradient, linear-gradient(145deg, #6d409a, #3d1268 52%, #23083d));
   --assistant-ink: #152235;
   --assistant-muted: #536172;
   --assistant-ivory: #f5f5f4;
@@ -43,7 +43,7 @@
   border-radius: 22px;
   color: #fff;
   background: var(--assistant-navy);
-  box-shadow: 0 12px 30px #10263e42, inset 0 1px 0 rgba(255,255,255,.2);
+  box-shadow: 0 12px 30px #3d126842, inset 0 1px 0 rgba(255,255,255,.2);
   cursor: pointer;
   transition: width .22s ease, gap .22s ease, padding .22s ease, transform .2s ease, box-shadow .2s ease;
 }
@@ -53,7 +53,7 @@
   gap: 9px;
   padding: 0 14px 0 9px;
   transform: translateY(-3px);
-  box-shadow: 0 16px 35px rgba(82, 59, 29, 0.37), inset 0 1px 0 rgba(255,255,255,.2);
+  box-shadow: 0 16px 35px #3d126855, inset 0 1px 0 rgba(255,255,255,.2);
 }
 
 .site-assistant-launcher-avatar {
@@ -662,7 +662,7 @@
   border-radius: 12px;
   color: #fff3d8;
   background: var(--assistant-navy);
-  box-shadow: 0 4px 10px rgba(33, 59, 104, .2);
+  box-shadow: 0 4px 10px #3d12682e;
   cursor: pointer;
   transition: transform .16s ease, box-shadow .16s ease;
 }

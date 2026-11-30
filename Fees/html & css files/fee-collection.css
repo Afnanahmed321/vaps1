@@ -41,11 +41,11 @@ body { min-width: 320px; color: #152235; background: #f6f6f5; }
 .fee-form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 27px; padding-top: 22px; border-top: 1px solid var(--school-border); }
 .fee-cancel,.fee-submit { min-width: 150px; min-height: 44px; padding: 0 20px; display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform .16s, box-shadow .16s, background .16s; }
 .fee-cancel { border: 1px solid var(--school-border); color: var(--school-ink); background: #ffffff; }
-.fee-submit { border: 1px solid var(--school-gold); color: #fff9ed; background: linear-gradient(155deg, #193e5d, #061b30); box-shadow: 0 5px 13px #10263e26; }
+.fee-submit { border: 1px solid var(--school-gold); color: #fff9ed; background: var(--workspace-purple-gradient); box-shadow: 0 4px 10px #3d12682e; }
 .fee-submit svg { width: 17px; height: 17px; }
 .fee-cancel:hover,.fee-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(82, 59, 29, 0.16); }
 .fee-cancel:hover { border-color: #d6b273; background: var(--school-ivory); }
-.fee-submit:hover { background: #10263e; }
+.fee-submit:hover { background: linear-gradient(145deg, #5a2c86, #2b0b4c); }
 .fee-form-card :is(input, a, button):focus-visible { outline: 2px solid #b88d47; outline-offset: 3px; }
 
 @media(max-width:900px) {
