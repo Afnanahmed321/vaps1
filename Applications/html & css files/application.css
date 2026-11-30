@@ -47,13 +47,13 @@ button { cursor:pointer; }
 .profile strong { font-size:12px; color:#111; font-weight:600; }
 .profile small { font-size:12px; color:#65749a; }
 .profile > svg { width:16px; margin-left:3px; }
-.page-banner { min-height:154px; padding:28px clamp(24px,4vw,54px); display:flex; align-items:center; justify-content:space-between; overflow:hidden; position:relative; background:linear-gradient(105deg,#17234b 0%,#304c91 61%,#244762 100%); color:white; }
+.page-banner { min-height:154px; padding:28px clamp(24px,4vw,54px); display:flex; align-items:center; justify-content:space-between; overflow:hidden; position:relative; background:var(--workspace-purple-gradient); color:white; }
 .page-banner>div:first-child { position:relative; z-index:1; }
-.eyebrow { margin:0 0 9px; color:#d7def8; font-size:11px; font-weight:600; letter-spacing:1.2px; }
-.eyebrow span { padding:0 8px; color:#aab8ec; }
+.eyebrow { margin:0 0 9px; color:#ecd4a3; font-size:11px; font-weight:600; letter-spacing:1.2px; }
+.eyebrow span { padding:0 8px; color:#f8da8f; }
 .page-banner h1 { display:flex; align-items:center; gap:12px; margin:0; font-size:clamp(25px,3vw,35px); letter-spacing:-1px; font-weight:600; }
-.page-banner h1 svg { width:30px; height:30px; color:#c4d0ff; }
-.banner-subtitle { margin:8px 0 0; color:#dce3ff; font-size:14px; }
+.page-banner h1 svg { width:30px; height:30px; color:#f8da8f; }
+.banner-subtitle { margin:8px 0 0; color:#f7f1e5; font-size:14px; }
 .content-area { width:100%; max-width:1600px; margin:0 auto; padding:24px clamp(18px,3.5vw,48px) 30px; flex:1; }
 .register-card { background:rgba(255,255,255,.96); border:1px solid #e7eaf6; border-radius:20px; box-shadow:0 8px 28px #1b2d6110; overflow:hidden; }
 .card-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; padding:23px 26px 21px; border-bottom:1px solid #edf0f8; }
@@ -188,10 +188,10 @@ button { cursor:pointer; }
   min-height: 156px;
   margin: 12px clamp(14px, 1.5vw, 28px) 0;
   padding: 18px clamp(18px, 3vw, 42px);
-  border: 1px solid #1d3851;
+  border: 1px solid #d5a650;
   border-radius: 20px;
-  background: radial-gradient(ellipse at 78% 100%, #164663, #09253e 57%, #061b30);
-  box-shadow: 0 4px 12px #10263e16;
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 12px #3d12682e;
 }
 
 

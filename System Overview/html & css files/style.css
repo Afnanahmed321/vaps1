@@ -2823,7 +2823,7 @@ button {
 .module-main { width: 100%; min-height: 0; flex: 1 1 0%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d6c4a5 transparent; padding: 18px 28px 22px; }
 .module-main::-webkit-scrollbar { width: 8px; }
 .module-main::-webkit-scrollbar-thumb { border: 2px solid #fff; border-radius: 99px; background: #d6c4a5; }
-.module-heading { min-height: 128px; gap: 16px; margin-bottom: 10px; padding: 14px 24px; border-radius: 20px; position: relative; isolation: isolate; overflow: hidden; border: 1px solid #1d3851; background: radial-gradient(ellipse at 78% 100%, #164663, #09253e 57%, #061b30); }
+.module-heading { min-height: 128px; gap: 16px; margin-bottom: 10px; padding: 14px 24px; border-radius: 20px; position: relative; isolation: isolate; overflow: hidden; border: 1px solid #d5a650; background: var(--workspace-purple-gradient); }
 .module-heading > div:first-child { position: relative; z-index: 1; }
 .module-heading .module-eyebrow { display: none; }
 .module-eyebrow { gap: 10px; margin-bottom: 13px; color: var(--module-accent); font-size: 12px; letter-spacing: .4px; }
@@ -4168,7 +4168,8 @@ a.ai-edge-app { text-decoration: none; }
 .school-calendar-header {
   padding: 14px clamp(14px, 3vw, 24px);
   color: #fff9ed;
-  background: linear-gradient(155deg, #193e5d, #061b30);
+  border-bottom: 1px solid #d5a650;
+  background: var(--workspace-purple-gradient);
 }
 
 .school-calendar-header h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }

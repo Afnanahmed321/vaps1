@@ -60,9 +60,9 @@
   gap: 14px;
   min-height: 88px;
   padding: 12px 20px;
-  border-bottom: 1px solid #1d3851;
+  border-bottom: 1px solid #d5a650;
   color: #fff9ed;
-  background: radial-gradient(ellipse at 80% 100%, #164663, #09253e 57%, #061b30);
+  background: var(--workspace-purple-gradient);
 }
 .year-dialog-header h2 { margin: 0; color: inherit; font-size: 22px; }
 .year-dialog-header button {
@@ -74,9 +74,9 @@
   border: 1px solid #c3a16b88;
   border-radius: 10px;
   color: #fff9ed;
-  background: #10263e;
+  background: rgba(255, 255, 255, .1);
 }
-.year-dialog-header button:hover { border-color: #d5a650; background: #193e5d; }
+.year-dialog-header button:hover { border-color: #d5a650; background: rgba(255, 255, 255, .18); }
 .year-dialog-header svg { width: 17px; height: 17px; }
 .year-dialog-body { padding: 16px 18px; background: #f6f7f7; }
 .year-popup-panel {

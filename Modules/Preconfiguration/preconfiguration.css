@@ -17,11 +17,11 @@ body.preconfiguration-page {
   margin: 12px clamp(14px, 1.5vw, 28px) 0;
   padding: 18px clamp(18px, 3vw, 42px);
   isolation: isolate;
-  border: 1px solid #1d3851;
+  border: 1px solid var(--config-gold);
   border-radius: 20px;
   color: #fff9ed;
-  background: radial-gradient(ellipse at 78% 100%, #164663, #09253e 57%, #061b30);
-  box-shadow: 0 4px 12px #10263e16;
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 12px #3d12682e;
 }
 
 .preconfiguration-page :is(.page-banner, .admission-banner, .tn-banner) h1 {

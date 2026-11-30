@@ -393,11 +393,11 @@ button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #1d3851;
+  border: 1px solid #d5a650;
   border-radius: 20px;
   color: #fff9ed;
-  background: radial-gradient(ellipse at 78% 100%, #164663, #09253e 57%, #061b30);
-  box-shadow: 0 4px 12px #10263e16;
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 12px #3d12682e;
 }
 
 

@@ -39,15 +39,15 @@ body {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  color: #49689d;
+  color: #ecd4a3;
 }
 
 .reports-eyebrow span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #244762;
-  box-shadow: 0 0 0 4px #e6eefb;
+  background: #f8da8f;
+  box-shadow: 0 0 0 4px rgba(248, 218, 143, .16);
 }
 
 .reports-page-heading h1 {
@@ -1167,7 +1167,7 @@ body {
   overflow: hidden;
   border: 0;
   color: #fff;
-  background: radial-gradient(ellipse at 78% 95%, rgba(36, 71, 98, .6), transparent 29%), linear-gradient(112deg, #04183e, #08275e 60%, #172a78);
+  background: var(--workspace-purple-gradient);
 }
 
 .report-detail-header::before {
@@ -1184,11 +1184,11 @@ body {
 
 .report-detail-header > div:first-child { min-width: 0; position: relative; z-index: 2; }
 .report-detail-dialog .panel-eyebrow { margin: 0 0 10px; color: #fff; font-size: 12px; }
-.report-detail-dialog .report-type-tag { min-height: 28px; margin: 0 0 8px; padding: 6px 10px; border: 0; border-radius: 999px; color: #fff; background: #244762; font-size: 12px; font-weight: 600; }
+.report-detail-dialog .report-type-tag { min-height: 28px; margin: 0 0 8px; padding: 6px 10px; border: 1px solid rgba(248, 218, 143, .35); border-radius: 999px; color: #fff9ed; background: rgba(255, 255, 255, .12); font-size: 12px; font-weight: 600; }
 .report-detail-header h2 { margin: 0; color: #fff; font-size: clamp(28px,3vw,36px); letter-spacing: -1px; }
 .report-detail-question { margin: 6px 0 0; color: #e2ecff; font-size: 14px; }
 .report-detail-close { width: 42px; height: 42px; position: absolute; top: 15px; right: 17px; z-index: 4; border: 0; border-radius: 14px; color: #fff; background: transparent; }
-.report-detail-close:hover { background: #193e5d; }
+.report-detail-close:hover { background: rgba(255, 255, 255, .18); }
 .report-detail-close svg { width: 22px; height: 22px; }
 .report-detail-art { width: 240px; height: 155px; position: absolute; right: 84px; bottom: 0; z-index: 1; }
 .report-art-glow { width: 220px; height: 50px; position: absolute; right: 0; bottom: -7px; border-radius: 50%; background: #244762; filter: blur(20px); opacity: .5; }
@@ -1221,7 +1221,7 @@ body {
 .report-detail-dialog .report-table-heading h3::before { content: ""; width: 20px; height: 20px; display: inline-block; border-radius: 5px; background: linear-gradient(135deg,#244762,#244762); clip-path: polygon(0 65%,23% 65%,23% 100%,0 100%,38% 35%,61% 35%,61% 100%,38% 100%,76% 0,100% 0,100% 100%,76% 100%); }
 .report-detail-dialog .report-table-wrap { width: calc(100% - 48px); margin: 0 24px; border: 1px solid #c8d8f5; border-radius: 14px; box-shadow: 0 3px 7px rgba(30,73,154,.08); }
 .report-detail-dialog .report-table { color: #101f55; font-size: 14px; }
-.report-detail-dialog .report-table th { padding: 11px 12px; border: 0; color: #fff; background: linear-gradient(100deg,#092858,#071c48); font-size: 14px; }
+.report-detail-dialog .report-table th { padding: 11px 12px; border: 0; border-bottom: 1px solid #d5a650; color: #fff9ed; background: var(--workspace-purple-gradient); font-size: 14px; }
 .report-detail-dialog .report-table td { padding: 10px 12px; border-color: #d6e0f2; color: #101f55; font-size: 14px; }
 .report-detail-dialog .report-table td:first-child { color: #101f55; }
 .report-detail-dialog .report-summary { min-height: 54px; align-items: center; margin: 14px 24px 20px; padding: 9px 13px; border: 1px solid #a9c9ff; border-radius: 14px; color: #13448e; background: linear-gradient(110deg,#f4f8ff,#e0ecff); }
@@ -1261,11 +1261,11 @@ body {
   overflow: hidden;
   gap: 16px;
   padding: 18px clamp(18px, 3vw, 42px);
-  border: 1px solid #1d3851;
+  border: 1px solid #d5a650;
   border-radius: 20px;
   color: #fff9ed;
-  background: radial-gradient(ellipse at 78% 100%, #164663, #09253e 57%, #061b30);
-  box-shadow: 0 4px 12px #10263e16;
+  background: var(--workspace-purple-gradient);
+  box-shadow: 0 4px 12px #3d12682e;
 }
 
 
@@ -1805,7 +1805,8 @@ body {
   padding: 27px 36px 25px;
   overflow: hidden;
   border: 0;
-  background: radial-gradient(ellipse at 78% 100%, #164663, #09253e 57%, #061b30);
+  border-bottom: 1px solid #d5a650;
+  background: var(--workspace-purple-gradient);
 }
 
 .report-detail-header::after {
@@ -1815,9 +1816,9 @@ body {
   position: absolute;
   top: -275px;
   right: 110px;
-  border: 1px solid rgba(174, 205, 255, .15);
+  border: 1px solid rgba(248, 218, 143, .2);
   border-radius: 50%;
-  box-shadow: 0 0 0 34px rgba(174, 205, 255, .035), 0 0 0 72px rgba(174, 205, 255, .025);
+  box-shadow: 0 0 0 34px rgba(248, 218, 143, .045), 0 0 0 72px rgba(248, 218, 143, .03);
   pointer-events: none;
 }
 
@@ -1840,10 +1841,10 @@ body {
   align-items: center;
   margin: 0 0 8px;
   padding: 6px 12px;
-  border: 0;
+  border: 1px solid rgba(248, 218, 143, .35);
   border-radius: 11px;
   color: #fff;
-  background: #244762;
+  background: rgba(255, 255, 255, .12);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1877,7 +1878,7 @@ body {
 
 .report-detail-close:hover {
   border-color: rgba(255,255,255,.35);
-  background: #193e5d;
+  background: rgba(255, 255, 255, .18);
 }
 
 .report-detail-close svg { width: 20px; height: 20px; }
@@ -1988,7 +1989,7 @@ body {
 .report-detail-dialog .report-table-heading h3::before { content: ""; width: 20px; height: 20px; display: inline-block; border-radius: 5px; background: linear-gradient(135deg,#244762,#244762); clip-path: polygon(0 65%,23% 65%,23% 100%,0 100%,38% 35%,61% 35%,61% 100%,38% 100%,76% 0,100% 0,100% 100%,76% 100%); }
 .report-detail-dialog .report-table-wrap { width: calc(100% - 48px); margin: 0 24px; border: 1px solid #e8dece; border-radius: 14px; box-shadow: 0 3px 7px rgba(30,73,154,.08); }
 .report-detail-dialog .report-table { color: #101f55; font-size: 14px; }
-.report-detail-dialog .report-table th { padding: 11px 12px; border: 0; color: #fff; background: #10263e; font-size: 14px; }
+.report-detail-dialog .report-table th { padding: 11px 12px; border: 0; border-bottom: 1px solid #d5a650; color: #fff9ed; background: var(--workspace-purple-gradient); font-size: 14px; }
 .report-detail-dialog .report-table td { padding: 10px 12px; border-color: #e8dece; color: #101f55; font-size: 14px; }
 .report-detail-dialog .report-table td:first-child { color: #101f55; }
 .report-detail-dialog .report-summary { min-height: 54px; align-items: center; margin: 14px 24px 20px; padding: 9px 13px; border: 1px solid #e8dece; border-radius: 14px; color: #4b4338; background: #f5f5f4; }
