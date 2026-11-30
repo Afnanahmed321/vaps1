@@ -1815,9 +1815,6 @@
       renderModule(key);
       operationDialog.querySelector(".module-main").scrollTop = 0;
     };
-    button.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") preview();
-    });
     button.addEventListener("click", preview);
   });
 

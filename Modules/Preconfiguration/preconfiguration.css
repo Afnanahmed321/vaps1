@@ -6,7 +6,7 @@ body.preconfiguration-page {
   --config-line: #e5e0d7;
   --config-gold: #d5a650;
   --config-accent: #79521f;
-  --config-navy: linear-gradient(155deg, #193e5d, #061b30);
+  --config-primary: var(--workspace-purple-gradient);
   color: var(--config-ink);
   background: var(--config-ivory);
 }
@@ -82,31 +82,31 @@ body.preconfiguration-page {
 }
 
 .preconfiguration-page :is(.settings-option, .admission-option) input {
-  accent-color: #10263e;
+  accent-color: #3d1268;
 }
 
 .preconfiguration-page .setting-option input:checked {
-  border-color: #10263e;
-  background: #10263e;
+  border-color: #3d1268;
+  background: #3d1268;
 }
 
 .preconfiguration-page .tn-radio-option input:checked + .tn-radio-indicator {
-  border-color: #10263e;
+  border-color: #3d1268;
 }
 
 .preconfiguration-page .tn-radio-option input:checked + .tn-radio-indicator::after {
-  background: #10263e;
+  background: #3d1268;
 }
 
 .preconfiguration-page :is(.button-primary, .pagewise-add, .admission-save, .tn-button-primary, .tn-tab.is-active) {
   border: 1px solid var(--config-gold);
   color: #fff9ed;
-  background: var(--config-navy);
-  box-shadow: 0 4px 12px #10263e24;
+  background: var(--config-primary);
+  box-shadow: 0 4px 12px #3d12682e;
 }
 
 .preconfiguration-page :is(.button-primary, .pagewise-add, .admission-save, .tn-button-primary, .tn-tab.is-active):hover {
-  background: #10263e;
+  background: linear-gradient(145deg, #5a2c86, #2b0b4c);
 }
 
 .preconfiguration-page :is(.edit-dialog, .record-dialog, .tn-edit-dialog, .logo-preview-dialog) {

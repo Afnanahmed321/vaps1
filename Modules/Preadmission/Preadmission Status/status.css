@@ -4,8 +4,8 @@
 
 :root {
   color-scheme: light;
-  --status-blue: #244762;
-  --status-blue-dark: #244762;
+  --status-blue: #3d1268;
+  --status-blue-dark: #3d1268;
   --status-ink: #17213a;
   --status-muted: #78839a;
   --status-line: #e4e9f4;
@@ -563,8 +563,8 @@ select:focus-visible {
 }
 .status-type-switch input:checked+span {
   color:#fff;
-  background:linear-gradient(110deg,#244762,#244762);
-  box-shadow:0 4px 10px rgba(36, 71, 98, .2);
+  background:var(--workspace-purple-gradient);
+  box-shadow:0 4px 10px rgba(61, 18, 104, .2);
 }
 .status-type-switch input:focus-visible+span { outline:3px solid rgba(36, 71, 98, .22); outline-offset:2px; }
 .status-filter-panel {

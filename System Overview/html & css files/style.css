@@ -5548,12 +5548,16 @@ a.sidebar-module-button { text-decoration: none; }
 }
 
 :is(.configuration-view, .operation-dialog) .is-scrollable > .preadmission-tool-item {
-  flex: 0 0 var(--module-option-height);
+  flex: 0 0 auto;
   min-height: var(--module-option-height);
   padding-block: 3px;
 }
 
-:is(.configuration-view, .operation-dialog) .is-scrollable .preadmission-tool-label { line-height: 1.2; }
+:is(.configuration-view, .operation-dialog) .is-scrollable .preadmission-tool-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
 :is(.configuration-view, .operation-dialog) .is-scrollable:focus-visible {
   outline: 2px solid #b28a44;
   outline-offset: -2px;
