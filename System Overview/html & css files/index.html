@@ -7,8 +7,8 @@
   <title>Tunbridge High School | System Overview</title>
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=overview-gilroy-4" />
-  <script defer src="./quick-actions.js?v=themed-picker"></script>
+  <link rel="stylesheet" href="style.css?v=overview-gilroy-10" />
+  <script defer src="./quick-actions.js?v=scrollable-picker"></script>
   <script defer src="./insights-orb.js?v=motion"></script>
   <link rel="stylesheet" href="../../workspace-shell.css?v=workspace-header-5" />
   <link rel="stylesheet" href="../../gilroy.css?v=modules-gilroy-2" />
@@ -25,7 +25,7 @@
   <script defer src="../../workspace-pdf-converter.js"></script>
   <script defer src="../../workspace-media-compressor.js"></script>
   <link rel="stylesheet" href="../../workspace-operations.css" />
-  <link rel="stylesheet" href="overview-cards.css?v=12" />
+  <link rel="stylesheet" href="overview-cards.css?v=15" />
   <script src="../../workspace-operations.js"></script>
 </head>
 <body>
@@ -87,9 +87,6 @@
       </div>
 
       <div class="top-actions">
-        <button class="top-pill header-modules-trigger" type="button" aria-haspopup="dialog" aria-controls="operation-tools-dialog">
-          <i data-lucide="layout-grid" aria-hidden="true"></i><span>Modules</span>
-        </button>
         <div class="intelligent-apps-dropdown">
           <button class="top-pill" id="intelligent-apps-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intelligent-apps-menu">
             <i data-lucide="sparkles"></i>
@@ -370,10 +367,6 @@
               </nav>
             </details>
           </div>
-          <div class="quick-action-direct" role="group" aria-label="Direct actions">
-            <a href="#attendance-title" data-dashboard-roles="admin principal teacher"><i data-lucide="clipboard-check" aria-hidden="true"></i>Attendance</a>
-            <button type="button" id="quick-action-calendar" aria-haspopup="dialog" aria-controls="school-calendar"><i data-lucide="calendar-days" aria-hidden="true"></i>Calendar</button>
-          </div>
         </section>
         <dialog class="quick-action-editor" id="quick-action-editor" aria-labelledby="quick-action-editor-title">
           <div class="quick-action-editor-panel">
@@ -401,7 +394,6 @@
           <header class="overview-chart-heading">
             <div>
               <h2 id="overview-insights-title"><i data-lucide="sparkles" aria-hidden="true"></i>AI Insights</h2>
-              <span class="overview-insights-preview">Sample weekly highlights</span>
             </div>
             <img class="overview-insights-robot" src="../../assets/overview-insights-robot.png" alt="" width="120" height="120" decoding="async">
           </header>
@@ -2632,7 +2624,7 @@
     moduleSearch.focus();
   }
 
-  document.querySelector(".header-modules-trigger").addEventListener("click", openModulesDialog);
+  document.querySelector(".header-modules-trigger")?.addEventListener("click", openModulesDialog);
   operationClose?.addEventListener("click", () => operationDialog.close());
   operationDialog.addEventListener("click", (event) => {
     if (event.target === operationDialog) operationDialog.close();
@@ -2692,7 +2684,7 @@
     );
   </script>
   <script src="metrics-carousel.js?v=center-burst"></script>
-  <script src="../../workspace-module-menu.js?v=3" data-module-menu></script>
+  <script src="../../workspace-module-menu.js?v=6" data-module-menu></script>
   <script src="../../workspace-motion.js?v=7" data-workspace-motion></script>
 </body>
 </html>

@@ -261,7 +261,7 @@
   window.addEventListener("vaps:calendar-open-event", ({ detail }) => {
     if (events.some(({ date, title }) => date === detail.date && title === detail.title)) openCalendar(detail.date);
   });
-  document.querySelectorAll("#hero-date-calendar-btn, #quick-action-calendar, #quick-view-school-calendar, #updates-view-school-calendar").forEach((button) => {
+  document.querySelectorAll("#hero-date-calendar-btn, #quick-view-school-calendar, #updates-view-school-calendar").forEach((button) => {
     button.addEventListener("click", openUpcomingCalendar);
   });
   document.getElementById("quick-add-calendar-event")?.addEventListener("click", () => {

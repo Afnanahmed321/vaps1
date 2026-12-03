@@ -7,7 +7,7 @@
   if (!document.querySelector("link[data-module-menu]")) {
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = new URL("workspace-module-menu.css?v=3", siteRoot).href;
+    style.href = new URL("workspace-module-menu.css?v=5", siteRoot).href;
     style.dataset.moduleMenu = "";
     document.head.append(style);
   }
@@ -199,7 +199,9 @@
   const menus = new Set();
 
   function buildItem(moduleKey, title, note, icon, tone, index) {
-    const path = routes[moduleKey]?.[title];
+    // Pre Configuration: only Master Configuration is open for now; the rest show "Soon".
+    const open = moduleKey !== "pre-configuration" || title === "Master Configuration";
+    const path = open ? routes[moduleKey]?.[title] : undefined;
     const item = document.createElement("li");
     item.style.setProperty("--i", Math.min(index, 14));
     const node = document.createElement(path ? "a" : "span");
@@ -238,9 +240,31 @@
     requestAnimationFrame(() => wrapper.scrollIntoView({ block: "nearest" }));
   }
 
+  function markModuleSoon(link) {
+    if (link.classList.contains("is-soon")) return;
+    if (link.hasAttribute("href")) link.dataset.soonHref = link.getAttribute("href");
+    link.removeAttribute("href");
+    link.removeAttribute("aria-current");
+    link.classList.add("is-soon");
+    link.setAttribute("aria-disabled", "true");
+    link.setAttribute("tabindex", "-1");
+    link.dataset.wmOff = "";
+    const label = link.textContent.trim() || "This module";
+    link.title = `${label} · Coming soon`;
+    const pill = document.createElement("em");
+    pill.className = "nav-soon";
+    pill.textContent = "Soon";
+    link.append(pill);
+  }
+
   function enhance(link) {
     const key = link.dataset.workspacePage;
-    if (!key || link.closest(".module-menu") || (key !== "pre-configuration" && !catalog[key])) return;
+    if (!key || link.closest(".module-menu")) return;
+    // Only Pre Configuration is open for now; every other module is shown as "Soon".
+    if (key !== "pre-configuration") {
+      markModuleSoon(link);
+      return;
+    }
 
     const wrapper = document.createElement("div");
     wrapper.className = "module-menu";
@@ -281,7 +305,8 @@
         onModulePage ||= active;
         list.append(item);
       });
-      total = ready = preconfiguration.length;
+      total = preconfiguration.length;
+      ready = list.querySelectorAll("a.module-menu-item").length;
       card.append(list);
     } else {
       let index = 0;
@@ -412,7 +437,7 @@
     });
   };
   document.addEventListener("click", (event) => {
-    const item = event.target.closest?.(".sidebar .nav-item.is-soon");
+    const item = event.target.closest?.(".sidebar :is(.nav-item, .sidebar-module-button, [data-workspace-page]).is-soon");
     if (!item) return;
     event.preventDefault();
     event.stopImmediatePropagation();

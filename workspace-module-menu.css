@@ -346,3 +346,18 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
   text-transform: uppercase;
 }
 .app-shell.sidebar-collapsed:not([data-mobile-menu-open]) > .sidebar .nav-soon { display: none; }
+
+/* Modules that are not open yet (everything except Pre Configuration) */
+.sidebar-modules .is-soon[data-workspace-page] {
+  pointer-events: none;
+  opacity: .5;
+  filter: saturate(.35);
+  box-shadow: none;
+}
+.sidebar-modules .is-soon[data-workspace-page] .nav-soon { margin-left: auto; }
+
+/* Keep rows (and their Soon tags) inside the dropdown card */
+.module-menu-list { grid-template-columns: minmax(0, 1fr); }
+.module-menu-list li { min-width: 0; }
+.module-menu-item { min-width: 0; max-width: 100%; }
+.module-menu-item .module-menu-soon { flex: none; }

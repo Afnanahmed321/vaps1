@@ -163,6 +163,8 @@
         replacement.hidden = false;
         status.textContent = `Choose one of your ${selected.length} shortcuts to replace with “${item.title}”.`;
         renderReplacementOptions();
+        replacement.scrollIntoView({ block: "nearest" });
+        replacementOptions.firstElementChild?.focus({ preventScroll: true });
         return;
       }
       selected.push(item);
@@ -208,6 +210,7 @@
         const saved = persistSelection();
         renderShortcuts();
         renderOptions();
+        search.focus();
         status.textContent = saved
           ? `${replacedTitle} was replaced with ${addedTitle}.`
           : "Your browser could not save these shortcuts. They will reset when you leave this page.";
@@ -230,6 +233,7 @@
     pendingItem = null;
     replacement.hidden = true;
     renderOptions();
+    search.focus();
   });
 
   renderShortcuts();

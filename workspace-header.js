@@ -9,7 +9,7 @@
   }
   if (!document.querySelector("script[data-module-menu]")) {
     const moduleMenu = document.createElement("script");
-    moduleMenu.src = new URL("workspace-module-menu.js?v=3", currentScript.src).href;
+    moduleMenu.src = new URL("workspace-module-menu.js?v=6", currentScript.src).href;
     moduleMenu.dataset.moduleMenu = "";
     document.head.append(moduleMenu);
   }
@@ -47,9 +47,6 @@
       <kbd class="global-search-kbd" aria-hidden="true">/</kbd>
     </label>
     <div class="top-actions">
-      <button class="top-pill header-modules-trigger" type="button" data-workspace-dialog="operation-tools" aria-haspopup="dialog">
-        <i data-lucide="layout-grid" aria-hidden="true"></i><span>Modules</span>
-      </button>
       <div class="intelligent-apps-dropdown">
         <button class="top-pill" id="intelligent-apps-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intelligent-apps-menu">
           <i data-lucide="sparkles" aria-hidden="true"></i><span>Intelligent Apps</span><i data-lucide="chevron-down" class="tiny-chevron" aria-hidden="true"></i>

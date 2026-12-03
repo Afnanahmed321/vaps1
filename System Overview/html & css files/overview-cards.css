@@ -384,12 +384,12 @@
 
 .app-shell.system-overview .overview-updates-grid .recent-activity-copy strong {
   color: var(--card-ink);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 650;
 }
 .app-shell.system-overview .overview-updates-grid .recent-activity-copy time {
   color: #7d8ea0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 
@@ -447,6 +447,7 @@
   border-radius: 10px;
   background: #fffaf5;
   color: var(--card-ink);
+  font-size: 15px;
   font-weight: 600;
   box-shadow: 0 2px 6px rgb(150 85 30 / 6%);
   transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .2s ease, box-shadow .25s ease;
@@ -469,7 +470,7 @@
   border-radius: 6px;
   background: #ffe9d5;
   color: #87501c;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -917,3 +918,17 @@ body dialog.quick-action-editor .quick-action-option-icon svg { color: currentCo
 body dialog.quick-action-editor .quick-action-editor-close svg { color: #fff !important; stroke: currentColor !important; }
 body dialog.quick-action-editor .quick-action-editor-close:hover svg { color: #ffe2a3 !important; }
 body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3 !important; stroke: currentColor !important; }
+
+/* AI Insights item titles: real Gilroy Bold (not the ExtraBold fallback for 700) */
+@font-face {
+  font-family: "Overview Gilroy Bold";
+  src: local("Gilroy Bold"), local("Gilroy-Bold"), url("../../assets/fonts/Gilroy-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.app-shell.system-overview .overview-insights-list li > span {
+  font-family: "Overview Gilroy Bold", "Overview Gilroy", sans-serif !important;
+  font-weight: 700 !important;
+  font-synthesis: none;
+  letter-spacing: -.008em;
+}
