@@ -457,28 +457,28 @@ button {
 }
 
 .record-search {
-  width: min(290px, 26vw);
-  height: 42px;
+  width: min(330px, 30vw);
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 9px;
   padding: 0 12px;
-  border: 1px solid #e3e7f1;
+  border: 1px solid #a9a2b7;
   border-radius: 12px;
   background: #fff;
   transition: border-color .16s, box-shadow .16s;
 }
 
 .record-search:focus-within {
-  border-color: #aabcfb;
-  box-shadow: 0 0 0 3px rgba(36, 71, 98, .1);
+  border-color: #70439a;
+  box-shadow: 0 0 0 3px #70439a26;
 }
 
 .record-search svg {
   width: 17px;
   height: 17px;
   flex: none;
-  color: #8a96ad;
+  color: #625078;
 }
 
 .record-search input {
@@ -486,13 +486,15 @@ button {
   min-width: 0;
   border: 0;
   outline: 0;
-  color: #273453;
+  color: #20283e;
   background: transparent;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .record-search input::placeholder {
-  color: #929bb0;
+  color: #5c5369;
+  opacity: 1;
 }
 
 .button {
@@ -570,6 +572,8 @@ button {
   border: 0;
   color: inherit;
   background: transparent;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .sort-button svg {
@@ -591,9 +595,10 @@ button {
   height: 63px;
   padding: 10px 18px;
   border-bottom: 1px solid #edf0f5;
-  color: #34405d;
-  font-size: 14px;
-  white-space: nowrap;
+  color: #20283e;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .master-table tbody tr:last-child td {
@@ -606,7 +611,7 @@ button {
 
 .master-table .serial-cell {
   width: 95px;
-  color: #65749a;
+  color: #495672;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1392,10 +1397,16 @@ select:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  color: #303c58;
-  font-size: 14px;
-  line-height: 1.45;
+  color: #20283e;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
   cursor: pointer;
+}
+
+.setting-option > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .setting-option input {
@@ -1588,7 +1599,7 @@ select:focus-visible {
   }
 
   .setting-option {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .number-setting {

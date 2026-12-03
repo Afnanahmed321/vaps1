@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17234b" />
   <title>Master Configuration | Tunbridge High School</title>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="master.css" />
+  <link rel="stylesheet" href="master.css?v=configuration-readability" />
   <link rel="stylesheet" href="../../../workspace-shell.css?v=workspace-header-5" />
   <link rel="stylesheet" href="../../../site-assistant.css" />
   <link rel="stylesheet" href="../../../gilroy.css?v=modules-gilroy-2" />
@@ -81,7 +81,7 @@
             <div class="toolbar-actions">
               <label class="record-search">
                 <i data-lucide="search"></i>
-                <input id="record-search" type="search" placeholder="Search configurations..." aria-label="Search configuration records" />
+                <input id="record-search" type="search" placeholder="Search configurations…" aria-label="Search configurations by serial number, trust, institute, or academic year" />
               </label>
               <button class="button button-primary" id="add-record" type="button"><i data-lucide="plus"></i>Add Master Configuration</button>
             </div>
@@ -293,10 +293,18 @@
     let nextId = 4;
     let toastTimer;
 
+    function normalizeRecordSearch(value) {
+      return value.toLocaleLowerCase().trim().replace(/\s*[\u2010-\u2015\u2212-]\s*/g, "-").replace(/\s+/g, " ");
+    }
+
     function filteredRecords() {
-      const query = searchInput.value.trim().toLocaleLowerCase();
+      const terms = normalizeRecordSearch(searchInput.value).split(" ");
       return records
-        .filter((record) => `${record.serial} ${record.trust} ${record.institute} ${record.academicYear}`.toLocaleLowerCase().includes(query))
+        .filter((record) => {
+          const serial = String(record.serial).padStart(2, "0");
+          const searchableText = normalizeRecordSearch(`${serial} ${record.trust} ${record.institute} ${record.academicYear}`);
+          return terms.every((term) => searchableText.includes(term));
+        })
         .sort((first, second) => {
           const firstValue = first[sortKey];
           const secondValue = second[sortKey];
