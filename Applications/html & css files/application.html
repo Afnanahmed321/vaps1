@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admission Register | Tunbridge High School</title>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="application.css" />
+  <link rel="stylesheet" href="application.css?v=one-screen-register" />
   <link rel="stylesheet" href="../../workspace-shell.css?v=workspace-purple-gold-2" />
   <link rel="stylesheet" href="../../site-assistant.css" />
   <link rel="stylesheet" href="../../gilroy.css" />
@@ -18,7 +18,7 @@
   <script defer src="../../workspace-pdf-converter.js"></script>
   <script defer src="../../workspace-media-compressor.js"></script>
 </head>
-<body>
+<body class="admission-register-page">
   <div class="app-shell report-builder-shell">
     <aside class="sidebar">
       <a class="brand" href="../../System%20Overview/html%20%26%20css%20files/index.html">
@@ -32,7 +32,7 @@
         <a class="nav-item" href="../../Reports/html%20%26%20css%20files/reports.html"><i data-lucide="chart-no-axes-column-increasing"></i><span>Reports</span></a>
         <a class="nav-item" href="../../Fees/html%20%26%20css%20files/fee-collection.html"><i data-lucide="wallet"></i><span>Fee Collection</span></a>
       </nav>
-      <button class="academic-year" type="button"><i data-lucide="graduation-cap"></i><span><small>Academic Year</small><strong>2026 – 2027</strong></span><i class="year-chevron" data-lucide="chevron-down"></i></button>
+      <button class="academic-year" id="register-year-link" type="button"><i data-lucide="graduation-cap"></i><span><small>Academic Year</small><strong id="register-sidebar-year">Loading…</strong></span><i class="year-chevron" data-lucide="chevron-down"></i></button>
       <div class="sidebar-waves"><span></span><span></span></div>
     </aside>
 
@@ -50,123 +50,150 @@
 
       <section class="page-banner module-banner">
         <div class="banner-copy">
-          <h1>Admission Register</h1>
-          <p class="banner-subtitle">Build a clear, custom register from the classes and student details you need.</p>
+          <h1><span class="register-title-admission">Admission</span> Register</h1>
+          <p class="banner-subtitle">View and export student admission records by academic year.</p>
           <div class="banner-highlights" aria-label="Available report data">
-            <span><i data-lucide="layers-3"></i><strong id="class-total">15</strong> classes</span>
-            <span><i data-lucide="list-checks"></i><strong id="field-total">13</strong> report fields</span>
+            <span><i data-lucide="layers-3"></i><strong id="class-total">0</strong> classes</span>
+            <span><i data-lucide="list-checks"></i><strong id="field-total">0</strong> report fields</span>
+            <span class="demo-data-badge" id="demo-data-badge" hidden><i data-lucide="flask-conical"></i> Demo data</span>
           </div>
         </div>
       </section>
 
       <section class="content-area">
-        <form class="register-card" id="register-form">
-          <div class="register-body" id="register-body">
-            <div class="filters-row">
-              <label class="year-field"><span>Academic Year <b>*</b></span><select id="academic-year" required><option value="">Select Academic Year</option><option>2026 – 2027</option><option>2025 – 2026</option><option>2024 – 2025</option></select></label>
-              <fieldset class="status-options"><legend class="sr-only">Admission status</legend>
-                <label><input type="radio" name="status" value="all" checked><span>All</span></label>
-                <label><input type="radio" name="status" value="present"><span>Present</span></label>
-                <label><input type="radio" name="status" value="left"><span>Left</span></label>
-                <label><input type="radio" name="status" value="deactive"><span>Deactive</span></label>
-              </fieldset>
+        <form class="register-card register-body" id="register-form">
+          <div class="register-builder-header">
+            <div>
+              <h2>Report Builder</h2>
+              <p>Choose the students and fields to include in your Admission Register.</p>
             </div>
-
-            <div class="choice-columns">
-              <section class="choice-group" aria-labelledby="classes-heading">
-                <div class="choice-heading"><h3 id="classes-heading">Classes <small id="class-count">0 selected</small></h3><span>Choose one or more classes</span></div>
-                <label class="search-field"><i data-lucide="search"></i><input type="search" data-filter="classes" placeholder="Search classes..." aria-label="Search classes"></label>
-                <label class="select-all"><input type="checkbox" data-select-all="classes"><span>Select all classes</span></label>
-                <div class="choice-list" id="classes-list">
-                  <label class="choice-item"><input type="checkbox" name="classes" value="Pre Nursery"><span>Pre Nursery</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="Lower Nursery"><span>Lower Nursery</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="Upper Nursery"><span>Upper Nursery</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="II"><span>II</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="I"><span>I</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="III"><span>III</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="IV"><span>IV</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="V"><span>V</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="VI"><span>VI</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="VII"><span>VII</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="VIII"><span>VIII</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="IX"><span>IX</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="X"><span>X</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="XI"><span>XI</span></label>
-                  <label class="choice-item"><input type="checkbox" name="classes" value="XII"><span>XII</span></label>
-                </div>
-              </section>
-
-              <section class="choice-group" aria-labelledby="fields-heading">
-                <div class="choice-heading"><h3 id="fields-heading">Report fields <small id="field-count">0 selected</small></h3><span>Choose the details to include</span></div>
-                <label class="search-field"><i data-lucide="search"></i><input type="search" data-filter="fields" placeholder="Search fields..." aria-label="Search report fields"></label>
-                <label class="select-all"><input type="checkbox" data-select-all="fields"><span>Select all fields</span></label>
-                <div class="choice-list" id="fields-list">
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Adm No"><span>Adm No</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="First Name"><span>First Name</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Middle Name"><span>Middle Name</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Last Name"><span>Last Name</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Adm Date"><span>Adm Date</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Registration No"><span>Registration No</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Class"><span>Class</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Section"><span>Section</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Date of Birth"><span>Date of Birth</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Gender"><span>Gender</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Father Name"><span>Father Name</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Contact Number"><span>Contact Number</span></label>
-                  <label class="choice-item"><input type="checkbox" name="fields" value="Address"><span>Address</span></label>
-                </div>
-              </section>
-            </div>
-            <div class="form-actions"><p class="form-note"><i data-lucide="info"></i> Select at least one class and one report field.</p><div class="action-buttons"><button class="btn btn-primary" type="submit"><i data-lucide="file-text"></i> Generate Report</button><button class="btn" type="reset"><i data-lucide="rotate-ccw"></i> Reset</button><a class="btn" href="../../System%20Overview/html%20%26%20css%20files/index.html"><i data-lucide="x"></i> Cancel</a></div></div>
-            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
           </div>
+          <ol class="register-stepper" id="register-stepper" aria-label="Report setup steps">
+            <li aria-current="step"><span class="register-step-number">1</span><span>Students</span></li>
+            <li><span class="register-step-number">2</span><span>Report fields</span></li>
+            <li><span class="register-step-number">3</span><span>Layout</span></li>
+            <li><span class="register-step-number">4</span><span>Templates</span></li>
+          </ol>
+          <fieldset id="register-student-filters" data-wizard-step="1">
+            <legend>Student filters</legend>
+            <div class="register-grid">
+              <label class="register-year" for="academic-year">Academic year <select id="academic-year" required disabled><option value="">Loading academic years…</option></select></label>
+              <label>Student status <select id="status"><option value="">All statuses</option><option>Active</option><option>Withdrawn</option><option>Transferred</option><option>Deactivated</option><option>Left (unspecified)</option></select></label>
+              <label>Student search <input id="student-query" type="search" placeholder="Name or student ID"></label>
+              <label>Gender <select id="gender"><option value="">All genders</option></select></label>
+              <label>Category <select id="category"><option value="">All categories</option></select></label>
+              <label>Admission from <input id="admit-from" type="date"></label>
+              <label>Admission through <input id="admit-to" type="date"></label>
+              <label>Leaving from <input id="leave-from" type="date"></label>
+              <label>Leaving through <input id="leave-to" type="date"></label>
+              <label>Match optional filters <select id="logic"><option value="and">All (AND)</option><option value="or">Any (OR)</option></select></label>
+            </div>
+            <p class="register-hint">Academic year and class/section always apply. Search checks names and both ID fields. Active includes legacy Present records. Legacy Left records with no reason stay under Left (unspecified).</p>
+            <div class="register-actions register-search-actions">
+              <button class="btn" type="button" id="clear-search">Clear search</button>
+              <strong id="match-count" role="status"></strong>
+            </div>
+          </fieldset>
+          <fieldset id="register-class-sections" data-wizard-step="1">
+            <legend>Classes and sections</legend>
+            <div class="register-grid register-selection-grid">
+              <div>
+                <h3>Classes <small id="class-count"></small></h3>
+                <div class="register-actions"><button type="button" class="btn" data-all="classes">Select all</button><button type="button" class="btn" data-clear="classes">Clear selection</button></div>
+                <div id="classes-list" class="choice-list"></div>
+              </div>
+              <div>
+                <h3>Sections <small id="section-count"></small></h3>
+                <div class="register-actions"><button type="button" class="btn" data-all="sections">Select all</button><button type="button" class="btn" data-clear="sections">Clear selection</button></div>
+                <div id="sections-list" class="choice-list"></div>
+                <p class="register-hint">With no sections selected, the report includes all sections in the selected classes.</p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset id="register-report-fields" data-wizard-step="2" hidden>
+            <legend>Report fields</legend>
+            <div class="register-actions register-field-tools">
+              <label>Find fields <input id="field-query" type="search" placeholder="Search field names"></label>
+              <button type="button" class="btn" data-all="fields">Select all</button>
+              <button type="button" class="btn" data-clear="fields">Clear all</button>
+              <strong id="field-count"></strong>
+            </div>
+            <div id="fields-list" class="choice-list register-fields"></div>
+            <div id="columns-list"></div>
+          </fieldset>
+          <fieldset id="register-report-layout" data-wizard-step="3" hidden>
+            <legend>Report layout</legend>
+            <div class="register-grid">
+              <label>Sort by <select id="sort"></select></label>
+              <label>Order <select id="order"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label>
+              <label>Group by <select id="group"><option value="">No grouping</option></select></label>
+              <label>Page layout <select id="layout"><option>Landscape</option><option>Portrait</option></select></label>
+              <label>School name <input id="school" value="Tunbridge High School"></label>
+              <label>Report title <input id="report-title" value="Admission Register"></label>
+              <label>Report date <input id="report-date" type="date"></label>
+              <label>Authorised signatory <input id="signatory"></label>
+              <label class="register-logo-choice"><input id="show-logo" type="checkbox" checked> Include school logo</label>
+            </div>
+          </fieldset>
+          <fieldset id="register-templates" data-wizard-step="4" hidden>
+            <legend>Templates and history</legend>
+            <div class="register-actions register-template-inputs">
+              <label>Saved template <select id="templates"><option value="">Select a template</option></select></label>
+              <label>Template name <input id="template-name" maxlength="80"></label>
+            </div>
+            <div class="register-actions register-template-buttons">
+              <button type="button" class="btn" id="load-template">Load</button>
+              <button type="button" class="btn" id="save-template">Save new or duplicate</button>
+              <button type="button" class="btn" id="update-template">Update or rename</button>
+              <button type="button" class="btn" id="delete-template">Delete</button>
+            </div>
+            <details><summary>Recent report activity on this browser</summary><ol id="register-history"></ol></details>
+          </fieldset>
+          <div class="register-step-controls">
+            <button type="button" class="btn" id="register-back" disabled><i data-lucide="arrow-left" aria-hidden="true"></i> Back</button>
+            <p id="register-step-copy" aria-live="polite">Step 1 of 4: Students</p>
+            <button type="button" class="btn btn-primary" id="register-next">Next <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <p id="register-step-error" role="alert" tabindex="-1" hidden></p>
+          <div class="register-actions register-final-actions" hidden>
+            <button type="submit" class="btn btn-primary" id="preview-button" disabled><i data-lucide="file-text" aria-hidden="true"></i> Preview Report</button>
+            <button type="reset" class="btn"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset</button>
+            <a class="btn" href="../../System%20Overview/html%20%26%20css%20files/index.html"><i data-lucide="x" aria-hidden="true"></i> Cancel</a>
+          </div>
+          <p id="form-message" role="status"></p>
         </form>
+        <section id="register-preview" class="register-card register-body" aria-labelledby="preview-title" hidden>
+          <div class="register-actions register-export">
+            <button class="btn" type="button" id="edit-config">Edit configuration</button>
+            <button class="btn" type="button" data-export="xlsx">Excel</button>
+            <button class="btn" type="button" data-export="csv">CSV</button>
+            <button class="btn" type="button" data-export="pdf">Save as PDF</button>
+            <button class="btn" type="button" data-export="print">Print</button>
+          </div>
+          <div id="report-content">
+            <img id="report-logo" src="../../assets/logo.jpg" alt="" width="64" height="64">
+            <p id="preview-school"></p>
+            <h2 id="preview-title" tabindex="-1"></h2>
+            <p class="register-report-year"><span>Academic Year</span><strong id="preview-year"></strong></p>
+            <p id="preview-meta"></p>
+            <p id="preview-filters"></p>
+            <div id="preview-table" tabindex="0" role="region" aria-label="Report records"></div>
+            <p id="preview-signatory"></p>
+          </div>
+          <p id="export-message" role="status"></p>
+        </section>
       </section>
       <footer class="page-footer"><span><i data-lucide="shield"></i> © Tunbridge High School</span><span>VAPS Digital Campus</span><span><i data-lucide="phone"></i> School ERP</span></footer>
     </main>
   </div>
-  <script>
-    if (window.lucide) lucide.createIcons();
-    const form = document.querySelector('#register-form');
-    const message = document.querySelector('#form-message');
-    const countSelected = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].length;
-    function updateCounts() {
-      document.querySelector('#class-count').textContent = `${countSelected('classes')} selected`;
-      document.querySelector('#field-count').textContent = `${countSelected('fields')} selected`;
-      ['classes', 'fields'].forEach((group) => {
-        const items = [...form.querySelectorAll(`input[name="${group}"]`)];
-        const selectAll = form.querySelector(`[data-select-all="${group}"]`);
-        selectAll.checked = items.length > 0 && items.every((item) => item.checked);
-        selectAll.indeterminate = items.some((item) => item.checked) && !selectAll.checked;
-      });
-    }
-    document.querySelector('#class-total').textContent = form.querySelectorAll('input[name="classes"]').length;
-    document.querySelector('#field-total').textContent = allFields.length;
-    form.addEventListener('change', (event) => {
-      if (event.target.matches('[data-select-all]')) {
-        const group = event.target.dataset.selectAll;
-        form.querySelectorAll(`input[name="${group}"]`).forEach((item) => { if (!item.closest('.choice-item').hidden) item.checked = event.target.checked; });
-      }
-      updateCounts();
-      message.textContent = '';
-    });
-    document.querySelectorAll('[data-filter]').forEach((search) => search.addEventListener('input', () => {
-      const list = document.querySelector(`#${search.dataset.filter}-list`);
-      const query = search.value.trim().toLocaleLowerCase();
-      list.querySelectorAll('.choice-item').forEach((item) => { item.hidden = !item.textContent.toLocaleLowerCase().includes(query); });
-    }));
-    form.addEventListener('reset', () => setTimeout(() => { document.querySelectorAll('[data-filter]').forEach((input) => { input.value = ''; }); document.querySelectorAll('.choice-item').forEach((item) => { item.hidden = false; }); updateCounts(); message.textContent = ''; }, 0));
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!document.querySelector('#academic-year').value) { message.textContent = 'Please select an academic year.'; document.querySelector('#academic-year').focus(); return; }
-      if (!countSelected('classes') || !countSelected('fields')) { message.textContent = 'Select at least one class and one report field to generate the report.'; return; }
-      message.textContent = 'Your report selections are ready. Report generation will be available when connected to school data.';
-    });
-    updateCounts();
-  </script>
+  <style id="register-print-layout"></style>
+  <script src="../../Modules/Admission/Masters/admission-options.js"></script>
+  <script src="../../Modules/Admission/admission-records.js"></script>
+  <script src="../../Modules/Admission/Masters/academic-year-export.js"></script>
+  <script src="application.js?v=one-screen-register"></script>
   <script src="../../workspace-metric-motion.js"></script>
   <script>
-    window.observeWorkspaceMetrics?.(document, "#class-total, #field-total");
+    window.observeWorkspaceMetrics?.(document, "#class-total, #field-total", "#register-form > fieldset");
   </script>
   <script src="../../site-assistant.js"></script>
 </body>

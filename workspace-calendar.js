@@ -3,7 +3,6 @@
   if (!calendar) return;
 
   const today = document.getElementById("welcome-date").dateTime;
-  const openButton = document.getElementById("view-school-calendar");
   const addButton = document.getElementById("calendar-add");
   const importInput = document.getElementById("calendar-import");
   const importTrigger = document.getElementById("calendar-import-trigger");
@@ -15,20 +14,12 @@
   const notesInput = editor.elements.namedItem("notes");
   const days = document.getElementById("calendar-days");
   const agenda = document.getElementById("calendar-events");
-  const upcoming = document.querySelector(".important-dates-list");
   const status = document.getElementById("calendar-status");
   const storageKey = "vaps-school-calendar";
   const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const monthFormat = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   const isoDate = (date) => date.toISOString().slice(0, 10);
   const dateLabel = (date) => dayFormat.format(new Date(date));
-
-  const sampleEvents = ["Parent–teacher meeting", "Fee payment deadline", "Term assessment begins"]
-    .map((title, index) => {
-      const date = new Date(today);
-      date.setUTCDate(date.getUTCDate() + (index + 1) * 7);
-      return { id: `sample-${index}`, title, date: isoDate(date), notes: "", sample: true };
-    });
 
   function saveEvents() {
     try {
@@ -39,12 +30,14 @@
     }
   }
 
-  let events = sampleEvents;
+  let events = [];
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(stored)) events = stored;
+    if (Array.isArray(stored)) {
+      events = stored.filter((event) => event && !event.sample);
+      if (events.length !== stored.length) saveEvents();
+    }
   } catch {}
-  if (events === sampleEvents) saveEvents();
 
   let month;
   let editingId;
@@ -59,18 +52,22 @@
   }
 
   function renderUpcoming() {
-    const next = sorted().filter(({ date }) => date >= today).slice(0, 5);
-    upcoming.replaceChildren(...next.map((event) => {
+    const list = document.getElementById("important-dates-upcoming");
+    if (!list) return;
+
+    const next = sorted().filter(({ date }) => date >= today).slice(0, 8);
+    const published = document.getElementById("important-dates-published");
+    list.hidden = !next.length;
+    published.hidden = next.length > 0;
+    list.replaceChildren(...next.map((event) => {
       const item = element("li");
-      const date = element("time", dateLabel(event.date));
+      const date = element("time", dateLabel(event.date), "important-dates-month");
       date.dateTime = event.date;
       const label = element("span", event.title);
-      if (event.sample || event.type) label.append(element("small", event.sample ? "Demo" : eventTypes[event.type], "school-calendar-sample"));
+      if (event.type) label.append(element("small", eventTypes[event.type], "school-calendar-sample"));
       item.append(date, label);
-      if (!event.sample) item.append(announcementButton(event));
       return item;
     }));
-    if (!next.length) upcoming.append(element("li", "No upcoming events.", "important-dates-empty"));
   }
 
   function showEditor(date, event, trigger) {
@@ -120,10 +117,10 @@
           typeof record.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(record.date) ||
           !Number.isFinite(Date.parse(record.date)) || isoDate(new Date(record.date)) !== record.date ||
           (record.notes != null && (typeof record.notes !== "string" || record.notes.length > 500))) throw new Error();
-      return { title: record.title.trim(), date: record.date, type: record.type, notes: record.notes?.trim() ?? "", sample: false };
+      return { title: record.title.trim(), date: record.date, type: record.type, notes: record.notes?.trim() ?? "" };
     });
     const eventKey = ({ date, title }) => `${date}|${title.toLocaleLowerCase()}`;
-    const existingKeys = new Set(events.filter((event) => !event.sample).map(eventKey));
+    const existingKeys = new Set(events.map(eventKey));
     const additions = imported.filter((event) => {
       const key = eventKey(event);
       if (existingKeys.has(key)) return false;
@@ -131,9 +128,8 @@
       return true;
     });
     if (!additions.length) return additions;
-    const addedKeys = new Set(additions.map(eventKey));
     events = [
-      ...events.filter((event) => !event.sample || !addedKeys.has(eventKey(event))),
+      ...events,
       ...additions.map((event) => ({ ...event, id: `schedule-${eventKey(event)}` }))
     ];
     return additions;
@@ -188,7 +184,7 @@
       const time = element("time", dateLabel(event.date));
       time.dateTime = event.date;
       details.append(time, element("strong", event.title));
-      if (event.sample || event.type) details.append(element("small", event.sample ? "Demo event" : eventTypes[event.type], "school-calendar-sample"));
+      if (event.type) details.append(element("small", eventTypes[event.type], "school-calendar-sample"));
       if (event.notes) details.append(element("p", event.notes));
 
       const actions = element("div", "", "school-calendar-event-actions");
@@ -206,7 +202,7 @@
         announce("Event removed.", event);
         addButton.focus();
       });
-      if (!event.sample) actions.append(announcementButton(event));
+      actions.append(announcementButton(event));
       actions.append(edit, remove);
       item.append(details, actions);
       return item;
@@ -265,8 +261,9 @@
   window.addEventListener("vaps:calendar-open-event", ({ detail }) => {
     if (events.some(({ date, title }) => date === detail.date && title === detail.title)) openCalendar(detail.date);
   });
-  openButton.addEventListener("click", openUpcomingCalendar);
-  document.getElementById("quick-view-school-calendar")?.addEventListener("click", openUpcomingCalendar);
+  document.querySelectorAll("#hero-date-calendar-btn, #quick-action-calendar, #quick-view-school-calendar, #updates-view-school-calendar").forEach((button) => {
+    button.addEventListener("click", openUpcomingCalendar);
+  });
   document.getElementById("quick-add-calendar-event")?.addEventListener("click", () => {
     openCalendar(today);
     showEditor(today, undefined, addButton);
@@ -300,8 +297,7 @@
       title,
       date: dateInput.value,
       notes: notesInput.value.trim(),
-      type: events.find(({ id }) => id === editingId)?.type,
-      sample: false
+      type: events.find(({ id }) => id === editingId)?.type
     };
     events = edited ? events.map((item) => item.id === event.id ? event : item) : [...events, event];
     closeEditor();

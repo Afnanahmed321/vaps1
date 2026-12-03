@@ -4,6 +4,8 @@
 
   const notifications = document.getElementById("recent-notifications-list");
   const notificationTitle = document.getElementById("recent-notifications-title");
+  const calendarUpdateCount = document.getElementById("recent-calendar-update-count");
+  const savedReportCount = document.getElementById("recent-saved-report-count");
   const bell = document.getElementById("activity-notification-trigger");
   const today = document.getElementById("welcome-date").dateTime;
   const activityKey = "vaps-dashboard-activity";
@@ -42,18 +44,18 @@
     return element;
   }
 
-  function renderList(list, entries, emptyMessage, numbered = false) {
+  function renderList(list, entries, emptyMessage, timeline = false) {
     if (!entries.length) {
       list.replaceChildren(node("li", "recent-activity-empty", emptyMessage));
       return;
     }
 
-    list.replaceChildren(...entries.map((entry, index) => {
+    list.replaceChildren(...entries.map((entry) => {
       const row = node("li", "recent-activity-row");
-      const label = numbered
-        ? node("span", "recent-activity-number", String(index + 1))
+      const label = timeline
+        ? node("span", "recent-activity-marker")
         : node("span", "recent-activity-category", entry.category);
-      if (numbered) label.setAttribute("aria-hidden", "true");
+      if (timeline) label.setAttribute("aria-hidden", "true");
       const copy = node("div", "recent-activity-copy");
       const title = node("strong", "", entry.title);
       const time = node("time", "", entry.displayTime);
@@ -78,6 +80,9 @@
         date: createdAt,
         href: "../../Reports/html%20%26%20css%20files/reports.html?report=" + encodeURIComponent(id)
       }));
+
+    if (calendarUpdateCount) calendarUpdateCount.textContent = String(calendarUpdates.length);
+    if (savedReportCount) savedReportCount.textContent = String(reports.length);
 
     const recent = [...calendarUpdates, ...reports, ...announcements]
       .filter(({ date, title }) => typeof title === "string" && Number.isFinite(Date.parse(date)))

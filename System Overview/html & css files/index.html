@@ -7,14 +7,15 @@
   <title>Tunbridge High School | System Overview</title>
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=module-banner-wave-14" />
+  <link rel="stylesheet" href="style.css?v=overview-folder-fixed-height" />
+  <script defer src="./quick-actions.js?v=folder-labels"></script>
+  <script defer src="./insights-orb.js?v=motion"></script>
   <link rel="stylesheet" href="../../workspace-shell.css?v=workspace-purple-gold-2" />
-  <link rel="stylesheet" href="../../site-assistant.css" />
   <link rel="stylesheet" href="../../gilroy.css" />
-  <script defer src="../../workspace-roles.js"></script>
+  <script defer src="../../workspace-roles.js?v=performance-first"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
-  <script defer src="../../workspace-activity.js"></script>
-  <script defer src="../../workspace-calendar.js"></script>
+  <script defer src="../../workspace-activity.js?v=activity-totals"></script>
+  <script defer src="../../workspace-calendar.js?v=quick-calendar"></script>
   <script defer src="../../workspace-record-assistant.js?v=query-cards"></script>
   <script defer src="../../workspace-whatsapp.js"></script>
   <script defer src="../../workspace-chatgpt.js"></script>
@@ -65,10 +66,23 @@
       <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="app-sidebar" title="Collapse sidebar">
         <i data-lucide="panel-left-close" aria-hidden="true"></i>
       </button>
-      <label class="global-search">
-        <i data-lucide="search"></i>
-        <input type="search" placeholder="Search pages, students, teachers, reports..." />
-      </label>
+      <div class="global-search">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <div class="global-search-field">
+          <input id="global-search-input" type="search" placeholder="Search pages, modules, actions, queries..." aria-label="Search pages, modules, actions, and queries" autocomplete="off" />
+          <div class="global-search-prompt" aria-hidden="true">
+            <span>Search</span>
+            <span class="global-search-prompt-words">
+              <span>pages</span>
+              <span>modules</span>
+              <span>actions</span>
+              <span>queries</span>
+            </span>
+          </div>
+        </div>
+        <kbd class="global-search-kbd" aria-hidden="true">/</kbd>
+        <div class="global-search-results" id="global-search-results" role="listbox" aria-label="Search results" hidden></div>
+      </div>
 
       <div class="top-actions">
         <button class="top-pill header-modules-trigger" type="button" aria-haspopup="dialog" aria-controls="operation-tools-dialog">
@@ -82,13 +96,13 @@
           </button>
           <div class="intelligent-apps-menu" id="intelligent-apps-menu" role="menu" aria-labelledby="intelligent-apps-trigger">
             <div class="intelligent-apps-menu-panel">
-              <button type="button" role="menuitem">WhatsApp</button>
-              <button type="button" role="menuitem">ChatGPT</button>
-              <button type="button" role="menuitem">Language Translator</button>
-              <button type="button" role="menuitem">Text-to-Speech</button>
-              <button type="button" role="menuitem">PDF Converter</button>
-              <button type="button" role="menuitem">Media Compressor</button>
-              <button type="button" role="menuitem">360 Degree Tour</button>
+              <button type="button" role="menuitem"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></button>
+              <button type="button" role="menuitem"><i data-lucide="messages-square" aria-hidden="true"></i><span>ChatGPT</span></button>
+              <button type="button" role="menuitem"><i data-lucide="languages" aria-hidden="true"></i><span>Language Translator</span></button>
+              <button type="button" role="menuitem"><i data-lucide="audio-lines" aria-hidden="true"></i><span>Text-to-Speech</span></button>
+              <button type="button" role="menuitem"><i data-lucide="file-text" aria-hidden="true"></i><span>PDF Converter</span></button>
+              <button type="button" role="menuitem"><i data-lucide="minimize-2" aria-hidden="true"></i><span>Media Compressor</span></button>
+              <button type="button" role="menuitem"><i data-lucide="scan" aria-hidden="true"></i><span>360 Degree Tour</span></button>
             </div>
           </div>
         </div>
@@ -153,14 +167,14 @@
 
     <section class="welcome-hero" aria-labelledby="welcome-title">
       <div class="hero-copy">
-        <p class="hero-greeting">Welcome back, Admin <span aria-hidden="true">👋</span></p>
-        <h1 id="welcome-title">Tunbridge High School</h1>
+        <p class="hero-greeting">Welcome back, <span id="hero-role-name">Admin</span> <span aria-hidden="true">👋</span></p>
+        <h1 id="welcome-title">Tunbridge <span class="hero-school-name-accent">High School</span></h1>
         <p class="hero-description">A unified platform to manage academics, students, staff and school operations.</p>
         <div class="hero-details">
-          <div class="hero-badge">
+          <button type="button" class="hero-badge hero-badge-interactive" id="hero-date-calendar-btn" title="Open School Calendar">
             <i data-lucide="calendar-days" aria-hidden="true"></i>
             <time id="welcome-date"></time>
-          </div>
+          </button>
           <div class="hero-badge">
             <i data-lucide="graduation-cap" aria-hidden="true"></i>
             <span>Academic Year: <span id="welcome-academic-year">2026 – 2027</span></span>
@@ -183,44 +197,74 @@
         });
         const academicYear = document.querySelector(".academic-year strong")?.textContent.trim();
         if (academicYear) document.getElementById("welcome-academic-year").textContent = academicYear;
+
+        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+        function typeBannerText(element, start, interval) {
+          const text = element.textContent.trim();
+          const accessible = document.createElement("span");
+          accessible.className = "hero-typed-accessible";
+          accessible.textContent = text;
+
+          const visual = document.createElement("span");
+          visual.setAttribute("aria-hidden", "true");
+          let delay = start;
+          for (const part of element.childNodes) {
+            const segment = part.nodeType === Node.ELEMENT_NODE
+              ? part.cloneNode(false)
+              : document.createDocumentFragment();
+            for (const character of part.textContent) {
+              if (/\s/.test(character)) {
+                segment.append(character);
+                continue;
+              }
+              const letter = document.createElement("span");
+              letter.className = "hero-typed-letter";
+              letter.textContent = character;
+              letter.style.setProperty("--hero-letter-delay", `${delay}ms`);
+              segment.append(letter);
+              delay += interval;
+            }
+            visual.append(segment);
+          }
+          element.replaceChildren(accessible, visual);
+        }
+
+        const title = document.getElementById("welcome-title");
+        typeBannerText(title, 250, 95);
+        typeBannerText(title.parentElement.querySelector(".hero-description"), 2800, 38);
       })();
     </script>
 
     <section class="dashboard">
-      <div class="section-heading">
-        <strong>METRICS &amp; ANALYTICS</strong>
-        <span></span>
-        <small>Illustrative metrics and activity.</small>
-      </div>
-
       <div class="metrics-grid students-overview-grid">
 
         <a href="../../Applications/html%20%26%20css%20files/application.html#register-form" class="metric-card overview-stat-card blue" data-dashboard-roles="admin principal">
           <div class="metric-icon"><img src="../../assets/application.png" alt="" aria-hidden="true" /></div>
           <span class="metric-divider" aria-hidden="true"></span>
           <div class="metric-content"><span>Applications</span><strong>6,183</strong><small class="operations-kpi-trend" data-current="6183" data-previous="5945"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="graduation-cap"></i></div>
+          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
         </a>
 
         <a href="../../Students/html%20%26%20css%20files/students.html#student-form" class="metric-card overview-stat-card orange" data-dashboard-roles="admin principal teacher">
           <div class="metric-icon"><img src="../../assets/students.png" alt="" aria-hidden="true" /></div>
           <span class="metric-divider" aria-hidden="true"></span>
           <div class="metric-content"><span>Students</span><strong>104</strong><small class="operations-kpi-trend" data-current="104" data-previous="100"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="graduation-cap"></i></div>
+          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
         </a>
 
         <a href="../../Teachers/html%20%26%20css%20files/teachers.html" class="metric-card overview-stat-card green" data-dashboard-roles="admin principal">
           <div class="metric-icon"><img src="../../assets/teachers.png" alt="" aria-hidden="true" /></div>
           <span class="metric-divider" aria-hidden="true"></span>
           <div class="metric-content"><span>Teachers</span><strong>80</strong><small class="operations-kpi-trend" data-current="80" data-previous="81"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="graduation-cap"></i></div>
+          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
         </a>
 
         <a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-operations" class="metric-card overview-stat-card purple" data-dashboard-roles="admin principal accountant">
           <div class="metric-icon"><img src="../../assets/fee-collection.png" alt="" aria-hidden="true" /></div>
           <span class="metric-divider" aria-hidden="true"></span>
-          <div class="metric-content"><span>Fee Collection</span><strong>₹36,140</strong><small class="operations-kpi-trend" data-current="36140" data-previous="34750"></small><progress class="operations-fee-progress" value="36140" max="44300" aria-label="Fees collected against target"></progress><small class="operations-fee-caption" id="operations-fee-caption"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="graduation-cap"></i></div>
+          <div class="metric-content"><span>Fee Collection</span><strong>₹36,140</strong><small class="operations-kpi-trend" data-current="36140" data-previous="34750"></small></div>
+          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
         </a>
 
         <a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-operations" class="metric-card overview-stat-card annual-revenue-metric" data-dashboard-roles="accountant" hidden>
@@ -231,33 +275,132 @@
             <strong title="Example annual revenue">₹4,82,750</strong>
             <small class="operations-kpi-trend" data-current="482750" data-previous="466350"></small><small id="annual-revenue-year"></small>
           </div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="calendar-days"></i></div>
+          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
         </a>
 
       </div>
 
-      <section class="overview-chart quick-actions" aria-labelledby="quick-actions-title">
-        <header class="overview-chart-heading">
-          <h2 id="quick-actions-title"><i data-lucide="zap" aria-hidden="true"></i>Quick Actions</h2>
-        </header>
-        <ul class="quick-actions-grid">
-          <li data-dashboard-roles="admin"><a href="../../Teachers/html%20%26%20css%20files/teachers.html?open=add-employee"><i data-lucide="user-round-plus" aria-hidden="true"></i><span>Add Employee</span></a></li>
-          <li data-dashboard-roles="principal" hidden><a href="#staff-attendance-title"><i data-lucide="users-round" aria-hidden="true"></i><span>View Staff Attendance</span></a></li>
-          <li data-dashboard-roles="teacher" hidden><a href="#attendance-title"><i data-lucide="users-round" aria-hidden="true"></i><span>View Student Attendance</span></a></li>
-          <li data-dashboard-roles="principal teacher" hidden><a href="#performance-title"><i data-lucide="trending-up" aria-hidden="true"></i><span>View Academic Performance</span></a></li>
-          <li data-dashboard-roles="admin principal"><a href="../../Applications/html%20%26%20css%20files/application.html#register-form"><i data-lucide="clipboard-list" aria-hidden="true"></i><span>Build Admission Register</span></a></li>
-          <li data-dashboard-roles="admin principal teacher"><a href="../../Students/html%20%26%20css%20files/students.html#student-form"><i data-lucide="file-chart-column" aria-hidden="true"></i><span>Build Student Report</span></a></li>
-          <li data-dashboard-roles="admin"><a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-report-form"><i data-lucide="wallet-cards" aria-hidden="true"></i><span>View Fee Collection</span></a></li>
-          <li data-dashboard-roles="accountant" hidden><a href="#fee-overview-title"><i data-lucide="wallet-cards" aria-hidden="true"></i><span>View Fee Summary</span></a></li>
-          <li data-dashboard-roles="accountant" hidden><a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-report-form"><i data-lucide="file-chart-column" aria-hidden="true"></i><span>Build Fee Report</span></a></li>
-          <li data-dashboard-roles="admin principal"><button type="button" id="quick-add-calendar-event" aria-haspopup="dialog"><i data-lucide="calendar-plus" aria-hidden="true"></i><span>Add Calendar Event</span></button></li>
-          <li data-dashboard-roles="teacher accountant" hidden><button type="button" id="quick-view-school-calendar" aria-haspopup="dialog"><i data-lucide="calendar-days" aria-hidden="true"></i><span>View School Calendar</span></button></li>
-          <li><button type="button" id="quick-open-whatsapp" aria-haspopup="dialog"><i data-lucide="message-circle" aria-hidden="true"></i><span>Open WhatsApp Sender</span></button></li>
-          <li><a href="../../Reports/html%20%26%20css%20files/reports.html#saved-reports-title"><i data-lucide="archive" aria-hidden="true"></i><span>View Saved Reports</span></a></li>
-        </ul>
-      </section>
+      <div class="overview-primary-grid">
+        <article class="overview-chart" aria-labelledby="performance-title" data-dashboard-roles="admin principal teacher">
+          <header class="overview-chart-heading">
+            <h2 id="performance-title" tabindex="-1"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i>Academic Performance</h2>
+            <details class="performance-term-picker" id="performance-term-picker">
+              <summary><i data-lucide="calendar-days" aria-hidden="true"></i><span id="performance-term-label">Term 1</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+              <fieldset class="performance-term-panel">
+                <legend>Academic period</legend>
+                <label><input type="radio" name="performance-term" value="term1" data-label="Term 1" checked><span><strong>Term 1</strong><small>Apr 2026 – Jul 2026</small></span></label>
+                <label><input type="radio" name="performance-term" value="term2" data-label="Term 2"><span><strong>Term 2</strong><small>Aug 2026 – Dec 2026</small></span></label>
+                <label><input type="radio" name="performance-term" value="term3" data-label="Term 3"><span><strong>Term 3</strong><small>Jan 2027 – Mar 2027</small></span></label>
+                <label><input type="radio" name="performance-term" value="year" data-label="Full year"><span><strong>Full academic year</strong><small>2026–2027</small></span></label>
+              </fieldset>
+            </details>
+          </header>
+          <div class="performance-controls" role="group" aria-label="Academic performance controls">
+            <label class="attendance-filter"><span>Class</span><select id="performance-class"><option value="">All classes</option></select></label>
+            <label class="attendance-filter"><span>Subject</span><select id="performance-subject"><option value="">All subjects</option><option>English</option><option>Mathematics</option><option>Science</option><option>Hindi</option><option>Social Studies</option></select></label>
+            <label class="attendance-filter"><span>Sort by score</span><select id="performance-sort"><option value="class">Class order</option><option value="ascending">Ascending</option><option value="descending">Descending</option></select></label>
+          </div>
+          <div class="performance-key">
+            <span class="performance-series-key performance-result">Result %</span>
+            <span class="performance-series-key performance-attendance">Attendance %</span>
+          </div>
+          <p id="performance-status" class="sr-only" role="status"></p>
+          <div class="performance-chart" tabindex="0" role="region" aria-label="Class results and attendance">
+            <div class="performance-axis" aria-hidden="true">
+              <span>100%</span><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0%</span>
+            </div>
+            <dl class="performance-bars">
+              <div style="--score:87%; --attendance:95%; --delay:0ms">
+                <dt>Class 1</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">87%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">95%</span></dd>
+              </div>
+              <div style="--score:89%; --attendance:96%; --delay:35ms">
+                <dt>Class 2</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">89%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">96%</span></dd>
+              </div>
+              <div style="--score:90%; --attendance:93%; --delay:70ms">
+                <dt>Class 3</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">90%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">93%</span></dd>
+              </div>
+              <div style="--score:85%; --attendance:94%; --delay:105ms">
+                <dt>Class 4</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">85%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">94%</span></dd>
+              </div>
+              <div style="--score:92%; --attendance:95%; --delay:140ms">
+                <dt>Class 5</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">92%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">95%</span></dd>
+              </div>
+              <div style="--score:88%; --attendance:93%; --delay:175ms">
+                <dt>Class 6</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">88%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">93%</span></dd>
+              </div>
+            </dl>
+          </div>
+        </article>
 
-      <section class="overview-charts" aria-label="Attendance and important dates">
+        <section class="overview-chart quick-actions" aria-labelledby="quick-actions-title">
+          <header class="overview-chart-heading">
+            <h2 id="quick-actions-title"><i data-lucide="zap" aria-hidden="true"></i>Quick Actions</h2>
+          </header>
+          <div class="quick-action-content">
+            <details class="quick-action-folder">
+              <summary aria-label="Browse quick action shortcuts">
+                <span class="quick-action-folder-art"><img src="../Assets/quick-action-folder.png" alt="" width="1536" height="1024"></span>
+                <span class="quick-action-folder-label">Browse shortcuts<span class="quick-action-folder-arrow" aria-hidden="true"><i data-lucide="chevron-down"></i></span></span>
+                <span class="quick-action-folder-arrow quick-action-folder-arrow-close" aria-hidden="true"><i data-lucide="chevron-left"></i></span>
+              </summary>
+              <nav class="quick-action-shortcuts" aria-label="Quick action shortcuts">
+                <a href="../../Students/html%20%26%20css%20files/students.html"><i data-lucide="users-round" aria-hidden="true"></i>Students</a>
+                <a href="../../Teachers/html%20%26%20css%20files/teachers.html"><i data-lucide="graduation-cap" aria-hidden="true"></i>Teachers</a>
+                <a href="../../Applications/html%20%26%20css%20files/application.html"><i data-lucide="layout-grid" aria-hidden="true"></i>Applications</a>
+                <a href="../../Reports/html%20%26%20css%20files/reports.html"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i>Reports</a>
+                <a href="../../Fees/html%20%26%20css%20files/fee-collection.html"><i data-lucide="wallet" aria-hidden="true"></i>Fees</a>
+                <a href="#important-dates-title"><i data-lucide="calendar-days" aria-hidden="true"></i>Important Dates</a>
+              </nav>
+            </details>
+          </div>
+          <div class="quick-action-direct" role="group" aria-label="Direct actions">
+            <a href="#attendance-title" data-dashboard-roles="admin principal teacher"><i data-lucide="clipboard-check" aria-hidden="true"></i>Attendance</a>
+            <button type="button" id="quick-action-calendar" aria-haspopup="dialog" aria-controls="school-calendar"><i data-lucide="calendar-days" aria-hidden="true"></i>Calendar</button>
+          </div>
+        </section>
+        <section class="overview-chart overview-insights" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal">
+          <header class="overview-chart-heading">
+            <div>
+              <h2 id="overview-insights-title"><i data-lucide="sparkles" aria-hidden="true"></i>AI Insights</h2>
+              <span class="overview-insights-preview">Sample weekly highlights</span>
+            </div>
+            <img class="overview-insights-robot" src="../../assets/overview-insights-robot.png" alt="" width="120" height="120" decoding="async">
+          </header>
+          <ul class="overview-insights-list">
+            <li><span>Attendance <small>Up 2 percentage points from last week</small></span> <strong>94.5%</strong></li>
+            <li><span>Pending fees <small>Follow up with parents</small></span> <strong>₹4.5 lakh</strong></li>
+            <li><span>Class 10 <small>Academic result</small></span> <strong>98%</strong></li>
+          </ul>
+          <div class="overview-insights-ask">
+            <button class="overview-insights-ask-trigger" type="button" aria-controls="overview-insights-form"><i data-lucide="sparkles" aria-hidden="true"></i>Ask</button>
+            <form class="overview-insights-form" id="overview-insights-form" hidden>
+              <div class="overview-insights-input">
+                <span class="overview-insights-orb" aria-hidden="true"></span>
+                <div class="overview-insights-field">
+                  <input type="text" id="overview-insights-question" aria-label="Ask about attendance, fees, or results" placeholder=" " required maxlength="160">
+                  <span class="overview-insights-placeholder" aria-hidden="true">Ask <span class="overview-insights-topics"><span>Attendance</span><span>Fees</span><span>Results</span></span></span>
+                </div>
+                <button type="submit" aria-label="Ask about insights"><i data-lucide="send" aria-hidden="true"></i></button>
+              </div>
+              <p class="overview-insights-answer" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section class="overview-charts" aria-label="Attendance and fee collection">
         <article class="overview-chart" aria-labelledby="attendance-title" data-dashboard-roles="admin principal teacher">
           <header class="overview-chart-heading">
             <h2 id="attendance-title" tabindex="-1"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i>Student Attendance</h2>
@@ -300,34 +443,19 @@
             </label>
           </div>
           <div class="attendance-summary">
-            <div class="attendance-summary-value" aria-hidden="true"><strong>92.4%</strong><span>Present</span></div>
-            <div class="attendance-meter" aria-hidden="true"></div>
+            <div class="attendance-donut" aria-hidden="true">
+              <div class="attendance-summary-value"><strong>92.4%</strong><span>Present</span></div>
+            </div>
             <dl class="attendance-legend" aria-live="polite">
               <div><dt>Present</dt><dd>92.4%</dd></div>
               <div><dt>Absent</dt><dd>5.1%</dd></div>
               <div><dt>Leave</dt><dd>2.5%</dd></div>
             </dl>
           </div>
-          <section class="operations-attendance" aria-labelledby="attendance-trend-title">
-            <div class="operations-trend-heading">
-              <div><h3 id="attendance-trend-title">Attendance trend</h3><p class="operations-note">Daily attendance · Demo data</p></div>
-              <select id="attendance-range" aria-label="Attendance trend range"><option value="7">7 days</option><option value="30">30 days</option></select>
-            </div>
-            <div class="attendance-trend-plot" aria-hidden="true">
-              <div class="attendance-trend-scale"><span>100%</span><span>85%</span><span>75%</span></div>
-              <svg viewBox="0 0 500 100" preserveAspectRatio="none">
-                <path class="attendance-trend-threshold" d="M0 60H500" />
-                <path class="attendance-trend-area" />
-                <polyline class="attendance-trend-line" />
-              </svg>
-              <div class="attendance-trend-dates"><span id="attendance-first-day"></span><span id="attendance-last-day"></span></div>
-            </div>
-            <details class="attendance-values"><summary>View daily values</summary><ul id="attendance-trend"></ul></details>
-            <div class="attendance-follow-up">
-              <span id="attendance-low-classes" role="status"></span>
-              <button class="operations-button secondary" type="button" id="attendance-alert" aria-haspopup="dialog"><i data-lucide="message-circle" aria-hidden="true"></i>Alert parent</button>
-            </div>
-          </section>
+          <div class="attendance-follow-up">
+            <span id="attendance-low-classes" role="status"></span>
+            <button class="operations-button secondary" type="button" id="attendance-alert" aria-haspopup="dialog"><i data-lucide="message-circle" aria-hidden="true"></i>Alert parent</button>
+          </div>
         </article>
 
         <article class="overview-chart staff-attendance" aria-labelledby="staff-attendance-title" data-dashboard-roles="admin principal">
@@ -343,9 +471,10 @@
               <option>Support Staff</option>
             </select></label>
           </div>
-          <div class="attendance-summary">
-            <div class="attendance-summary-value" aria-hidden="true"><strong>95.0%</strong><span>Present</span></div>
-            <div class="attendance-meter" aria-hidden="true"></div>
+          <div class="attendance-summary" style="--attendance-present:95%; --attendance-absent-end:98.5%">
+            <div class="attendance-donut" aria-hidden="true">
+              <div class="attendance-summary-value"><strong>95.0%</strong><span>Present</span></div>
+            </div>
             <dl class="attendance-legend" aria-live="polite">
               <div><dt>Present</dt><dd>95.0%</dd></div>
               <div><dt>Absent</dt><dd>3.5%</dd></div>
@@ -364,19 +493,10 @@
             </div>
           </details>
         </article>
-        <article class="overview-chart important-dates" aria-labelledby="important-dates-title">
-          <header class="overview-chart-heading">
-            <h2 id="important-dates-title"><i data-lucide="calendar-days" aria-hidden="true"></i>Important Dates</h2>
-            <button class="important-dates-calendar" type="button" id="view-school-calendar" aria-haspopup="dialog" aria-controls="school-calendar">View Calendar</button>
-          </header>
-          <ul class="important-dates-list" aria-live="polite"></ul>
-        </article>
-      </section>
-
-      <div class="overview-detail-grid" data-dashboard-roles="admin principal">
         <article class="overview-chart fee-overview" aria-labelledby="fee-overview-title" data-dashboard-roles="admin accountant">
           <header class="overview-chart-heading">
             <h2 id="fee-overview-title" tabindex="-1"><i data-lucide="wallet-cards" aria-hidden="true"></i>Fee Collection</h2>
+            <a class="fee-overview-open" href="../../Fees/html%20%26%20css%20files/fee-collection.html">Open Collection <i data-lucide="arrow-right" aria-hidden="true"></i></a>
           </header>
           <div class="attendance-filters" role="group" aria-label="Fee collection filters">
             <label class="attendance-filter attendance-date-field"><span>Date</span><input type="date" id="fee-overview-date" required></label>
@@ -384,12 +504,8 @@
             <label class="attendance-filter"><span>Section</span><select id="fee-overview-section"><option>All Sections</option></select></label>
           </div>
           <div class="fee-overview-body">
-            <div class="fee-collection-visual">
-              <div class="fee-collection-summary">
-                <div><span>Collected</span><strong id="fee-overview-collected">₹36,140</strong></div>
-                <span id="fee-overview-percentage">82% of assessed fees</span>
-              </div>
-              <div class="fee-collection-meter" id="fee-overview-meter" aria-hidden="true"></div>
+            <div class="attendance-donut" id="fee-overview-donut" style="--attendance-present:81.6%; --attendance-absent-end:97.2%">
+              <div class="attendance-summary-value"><strong id="fee-overview-percentage">82%</strong><span id="fee-overview-caption">Collected</span></div>
             </div>
             <dl class="attendance-legend fee-overview-legend" aria-live="polite">
               <div><dt>Collected</dt><dd>₹36,140</dd></div>
@@ -398,76 +514,8 @@
               <div class="fee-overview-total"><dt>Total assessed</dt><dd>₹44,300</dd></div>
             </dl>
           </div>
-          <footer class="fee-overview-footer">
-            <a href="../../Fees/html%20%26%20css%20files/fee-collection.html">Open Fee Collection <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-          </footer>
         </article>
-        <article class="overview-chart" aria-labelledby="performance-title">
-          <header class="overview-chart-heading">
-            <h2 id="performance-title" tabindex="-1"><i data-lucide="trending-up" aria-hidden="true"></i>Academic Performance</h2>
-            <details class="performance-term-picker" id="performance-term-picker">
-              <summary><i data-lucide="calendar-days" aria-hidden="true"></i><span id="performance-term-label">Term 1</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
-              <fieldset class="performance-term-panel">
-                <legend>Academic period</legend>
-                <label><input type="radio" name="performance-term" value="term1" data-label="Term 1" checked><span><strong>Term 1</strong><small>Apr 2026 – Jul 2026</small></span></label>
-                <label><input type="radio" name="performance-term" value="term2" data-label="Term 2"><span><strong>Term 2</strong><small>Aug 2026 – Dec 2026</small></span></label>
-                <label><input type="radio" name="performance-term" value="term3" data-label="Term 3"><span><strong>Term 3</strong><small>Jan 2027 – Mar 2027</small></span></label>
-                <label><input type="radio" name="performance-term" value="year" data-label="Full year"><span><strong>Full academic year</strong><small>2026–2027</small></span></label>
-              </fieldset>
-            </details>
-          </header>
-          <div class="performance-controls" role="group" aria-label="Academic performance controls">
-            <label class="attendance-filter"><span>Class</span><select id="performance-class"><option value="">All classes</option></select></label>
-            <label class="attendance-filter"><span>Subject</span><select id="performance-subject"><option value="">All subjects</option><option>English</option><option>Mathematics</option><option>Science</option><option>Hindi</option><option>Social Studies</option></select></label>
-            <label class="attendance-filter"><span>Compare with</span><select id="performance-compare"><option value="">No comparison</option><option value="term1">Term 1</option><option value="term2">Term 2</option><option value="term3">Term 3</option></select></label>
-            <fieldset class="performance-sort" id="performance-sort">
-              <legend>Sort by score</legend>
-              <div class="performance-sort-toggle">
-                <label><input type="radio" name="performance-sort" value="ascending" checked><span>Ascending</span></label>
-                <label><input type="radio" name="performance-sort" value="descending"><span>Descending</span></label>
-              </div>
-            </fieldset>
-          </div>
-          <div class="performance-key"><span>Demo scores</span><span class="score-key low">Below 75%</span><span class="score-key mid">75–85%</span><span class="score-key high">Above 85%</span></div>
-          <div class="performance-comparison" id="performance-comparison" hidden>
-            <p id="performance-comparison-summary"></p>
-            <span class="performance-marker-key" id="performance-marker-key"></span>
-          </div>
-          <p id="performance-status" class="sr-only" role="status"></p>
-          <div class="performance-chart">
-            <div class="performance-axis" aria-hidden="true">
-              <span>100%</span><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0%</span>
-            </div>
-            <dl class="performance-bars">
-              <div style="--score:87%; --delay:0ms"><dt><span>Class</span> 1</dt><dd>87%</dd></div>
-              <div style="--score:89%; --delay:35ms"><dt><span>Class</span> 2</dt><dd>89%</dd></div>
-              <div style="--score:90%; --delay:70ms"><dt><span>Class</span> 3</dt><dd>90%</dd></div>
-              <div style="--score:85%; --delay:105ms"><dt><span>Class</span> 4</dt><dd>85%</dd></div>
-              <div style="--score:92%; --delay:140ms"><dt><span>Class</span> 5</dt><dd>92%</dd></div>
-              <div style="--score:88%; --delay:175ms"><dt><span>Class</span> 6</dt><dd>88%</dd></div>
-              <div style="--score:91%; --delay:210ms"><dt><span>Class</span> 7</dt><dd>91%</dd></div>
-              <div style="--score:86%; --delay:245ms"><dt><span>Class</span> 8</dt><dd>86%</dd></div>
-              <div style="--score:90%; --delay:280ms"><dt><span>Class</span> 9</dt><dd>90%</dd></div>
-              <div style="--score:93%; --delay:315ms"><dt><span>Class</span> 10</dt><dd>93%</dd></div>
-            </dl>
-          </div>
-          <details class="performance-comparison-details" id="performance-comparison-details" hidden>
-            <summary>View scores by class</summary>
-            <table>
-              <thead><tr><th scope="col">Class</th><th scope="col" id="performance-current-column"></th><th scope="col" id="performance-compare-column"></th></tr></thead>
-              <tbody id="performance-comparison-rows"></tbody>
-            </table>
-          </details>
-          <section class="performance-students" aria-labelledby="performance-students-title">
-            <h3 id="performance-students-title">Student results</h3>
-            <p class="operations-note" id="performance-student-note">Select a class to see example student results.</p>
-            <div class="performance-student-lists" id="performance-student-lists" hidden>
-              <div><h4>Top scores</h4><ol id="performance-top"></ol></div>
-              <div><h4>Needs support</h4><ol id="performance-support"></ol></div>
-            </div>
-          </section>
-        </article>
-      </div>
+      </section>
 
       <div class="overview-updates-grid">
         <section class="overview-chart timetable-card" aria-labelledby="timetable-title">
@@ -518,7 +566,11 @@
           <header class="overview-chart-heading">
             <h2 id="recent-activities-title"><i data-lucide="activity" aria-hidden="true"></i>Recent Activities</h2>
           </header>
-          <div class="recent-activities-grid">
+          <div class="recent-activities-grid" tabindex="0" role="region" aria-label="Activity feed and totals">
+            <dl class="recent-activity-totals" aria-label="Workspace activity totals">
+              <div><dt>Calendar updates</dt><dd id="recent-calendar-update-count">0</dd></div>
+              <div><dt>Saved reports</dt><dd id="recent-saved-report-count">0</dd></div>
+            </dl>
             <section aria-labelledby="recent-updates-title">
               <h3 id="recent-updates-title">Latest updates</h3>
               <ol class="recent-activities-list" id="recent-updates-list" aria-live="polite"><li>No recent updates yet.</li></ol>
@@ -527,6 +579,27 @@
               <h3 id="recent-notifications-title" tabindex="-1">System notifications</h3>
               <ul class="recent-activities-list" id="recent-notifications-list" aria-live="polite"><li>No notifications right now.</li></ul>
             </section>
+          </div>
+        </section>
+        <section class="overview-chart important-dates" aria-labelledby="important-dates-title">
+          <header class="overview-chart-heading">
+            <h2 id="important-dates-title" tabindex="-1"><i data-lucide="calendar-days" aria-hidden="true"></i>Important Dates</h2>
+            <button class="important-dates-calendar" type="button" id="updates-view-school-calendar" aria-haspopup="dialog" aria-controls="school-calendar">View Calendar</button>
+          </header>
+          <div class="important-dates-content" tabindex="0" role="region" aria-label="School events">
+            <ul class="important-dates-list" id="important-dates-upcoming" aria-label="Upcoming scheduled events" aria-live="polite" hidden></ul>
+            <div id="important-dates-published">
+              <h3>Published annual events</h3>
+              <ul class="important-dates-list">
+                <li><span class="important-dates-month">Dec</span><span>Founder’s Day</span></li>
+                <li><span class="important-dates-month">Jan</span><span>Tunbridge Day</span></li>
+                <li><span class="important-dates-month">Feb</span><span>Valedictory (Graduation)</span></li>
+                <li><span class="important-dates-month">Apr</span><span>Annual Speech and Prize Day</span></li>
+                <li><span class="important-dates-month">Jun</span><span>Investiture of School Leaders</span></li>
+                <li><span class="important-dates-month">Aug</span><span>Independence Day</span></li>
+              </ul>
+              <a class="important-dates-source" href="https://www.tunbridgehs.com/calendar">Published calendar <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </div>
           </div>
         </section>
       </div>
@@ -549,9 +622,15 @@
 
         <div class="queries-heading">
           <h3>Administrative Queries <span id="queries-count">17</span></h3>
-          <button class="collapse-btn" type="button" aria-expanded="true" aria-controls="administrative-queries-grid">
-            <span>Collapse</span><i data-lucide="chevron-up" aria-hidden="true"></i>
-          </button>
+          <div class="queries-heading-controls">
+            <label class="queries-search">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input id="queries-search-input" type="search" placeholder="Filter queries..." aria-label="Filter administrative queries by keyword" />
+            </label>
+            <button class="collapse-btn" type="button" aria-expanded="true" aria-controls="administrative-queries-grid">
+              <span>Collapse</span><i data-lucide="chevron-up" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
         <div class="query-grid" id="administrative-queries-grid">
@@ -671,9 +750,18 @@
           </div>
 
         </div>
+        <div class="queries-empty-state" id="queries-empty-state" hidden>
+          <p>No administrative queries match your current filter.</p>
+          <button type="button" id="queries-reset-filter">Reset filter</button>
+        </div>
       </section>
 
     </section>
+    <footer class="page-footer">
+      <span><i data-lucide="shield" aria-hidden="true"></i> © Tunbridge High School</span>
+      <span>VAPS Digital Campus</span>
+      <span><i data-lucide="phone" aria-hidden="true"></i> School ERP</span>
+    </footer>
   </main>
 </div>
 
@@ -943,15 +1031,47 @@
     lucide.createIcons();
   }
 
+  const insightsForm = document.getElementById("overview-insights-form");
+  const insightsQuestion = document.getElementById("overview-insights-question");
+  const insightsAsk = insightsForm.closest(".overview-insights-ask");
+  const insightsAskTrigger = insightsAsk.querySelector("button");
+  insightsAskTrigger.addEventListener("click", () => {
+    insightsAskTrigger.hidden = true;
+    insightsForm.hidden = false;
+    insightsQuestion.focus({ preventScroll: true });
+  });
+  insightsForm.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    insightsForm.hidden = true;
+    insightsAskTrigger.hidden = false;
+    insightsAskTrigger.focus({ preventScroll: true });
+  });
+
+  const insightTopics = [/attendan|absen|present/i, /fee|payment|pending/i, /result|class|score|exam|performance/i];
+  const insightSummaries = [...insightsForm.closest(".overview-insights").querySelectorAll(".overview-insights-list li")];
+
+  insightsForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = insightsQuestion.value.trim();
+    const summaries = insightSummaries
+      .filter((_, index) => insightTopics[index].test(question))
+      .map((summary) => {
+        const label = summary.querySelector("span").firstChild.textContent.trim();
+        const metric = summary.querySelector("strong");
+        const note = summary.querySelector("small");
+        const value = metric.querySelector("abbr")?.title || metric.textContent;
+        const detail = note.title || note.textContent;
+        return `${label}: ${value}. ${detail}.`;
+      });
+    insightsForm.querySelector(".overview-insights-answer").textContent = summaries.length
+      ? summaries.join(" ")
+      : "Ask about attendance, pending fees, or class results.";
+  });
+
   const performanceBars = document.querySelector(".performance-bars");
   const performanceClass = document.getElementById("performance-class");
   const performanceSubject = document.getElementById("performance-subject");
-  const performanceCompare = document.getElementById("performance-compare");
-  const performanceComparison = document.getElementById("performance-comparison");
-  const performanceComparisonDetails = document.getElementById("performance-comparison-details");
-  const performanceComparisonRows = document.getElementById("performance-comparison-rows");
-  const performanceStudentLists = document.getElementById("performance-student-lists");
-  const performanceStudentNote = document.getElementById("performance-student-note");
   const performanceSort = document.getElementById("performance-sort");
   const performanceStatus = document.getElementById("performance-status");
   const performanceTermPicker = document.getElementById("performance-term-picker");
@@ -961,16 +1081,24 @@
     bar,
     index,
     label: bar.querySelector("dt").textContent.trim(),
-    score: Number.parseFloat(bar.querySelector("dd").textContent)
+    score: Number.parseFloat(bar.querySelector(".performance-result .performance-value").textContent),
+    attendance: Number.parseFloat(bar.querySelector(".performance-attendance .performance-value").textContent)
   }));
   // Scores for periods without connected school records are dashboard examples.
   const performanceScores = {
     term1: performanceEntries.map(({ score }) => score),
-    term2: [89, 91, 88, 87, 93, 90, 92, 89, 91, 94],
-    term3: [90, 92, 91, 88, 94, 91, 93, 90, 92, 95]
+    term2: [89, 91, 88, 87, 93, 90],
+    term3: [90, 92, 91, 88, 94, 91]
   };
-  performanceScores.year = performanceScores.term1.map((score, index) =>
-    Math.round((score + performanceScores.term2[index] + performanceScores.term3[index]) / 3));
+  const performanceAttendance = {
+    term1: performanceEntries.map(({ attendance }) => attendance),
+    term2: [94, 95, 94, 92, 96, 94],
+    term3: [96, 95, 95, 94, 97, 95]
+  };
+  for (const series of [performanceScores, performanceAttendance]) {
+    series.year = series.term1.map((value, index) =>
+      Math.round((value + series.term2[index] + series.term3[index]) / 3));
+  }
 
   performanceEntries.forEach(({ index, label }) => {
     performanceClass.add(new Option(label, String(index)));
@@ -983,87 +1111,41 @@
     return Math.min(100, Math.max(0, performanceScores[term][index] + offset + variation));
   };
 
-  function renderStudentScores(entry) {
-    performanceStudentLists.hidden = !entry;
-    performanceStudentNote.textContent = entry
-      ? `${entry.label} · ${performanceSubject.value || "All subjects"} · Demo student IDs`
-      : "Select a class to see example student results.";
-    if (!entry) return;
-    const students = [12, 7, 2, -2, -7, -12].map((offset, index) => ({
-      label: `Student ${String(entry.index + 1).padStart(2, "0")}-${String(index + 1).padStart(2, "0")}`,
-      score: Math.min(100, Math.max(0, entry.score + offset))
-    }));
-    for (const [id, entries] of [["performance-top", students.slice(0, 3)], ["performance-support", students.slice(-3).reverse()]]) {
-      document.getElementById(id).replaceChildren(...entries.map(({ label, score }) => {
-        const item = document.createElement("li");
-        item.textContent = `${label} · ${score}%`;
-        return item;
-      }));
-    }
-  }
-
   function updatePerformance() {
     const selectedClass = performanceClass.value;
-    const direction = performanceSort.querySelector("input:checked").value;
+    const order = performanceSort.value;
     const period = performanceTermPicker.querySelector("input:checked");
-    for (const option of performanceCompare.options) option.disabled = option.value === period.value;
-    if (performanceCompare.value === period.value) performanceCompare.value = "";
-    const compare = performanceCompare.value;
-    const multiplier = direction === "descending" ? -1 : 1;
+    const multiplier = { class: 0, ascending: 1, descending: -1 }[order];
     const entries = performanceEntries
       .filter(({ index }) => selectedClass === "" || String(index) === selectedClass)
-      .map((entry) => ({ ...entry, score: scoreFor(period.value, entry.index) }))
+      .map((entry) => ({
+        ...entry,
+        score: scoreFor(period.value, entry.index),
+        attendance: performanceAttendance[period.value][entry.index]
+      }))
       .sort((a, b) => multiplier * (a.score - b.score) || a.index - b.index);
 
-    entries.forEach(({ bar, score, index: classIndex }, index) => {
+    entries.forEach(({ bar, score, attendance }, index) => {
       bar.style.setProperty("--delay", `${index * 35}ms`);
       bar.style.setProperty("--score", `${score}%`);
-      bar.dataset.band = score < 75 ? "low" : score <= 85 ? "mid" : "high";
-      const result = bar.querySelector("dd");
-      result.textContent = `${score}%`;
-      if (compare) {
-        const comparisonScore = scoreFor(compare, classIndex);
-        bar.style.setProperty("--comparison-score", `${comparisonScore}%`);
-      } else {
-        bar.style.removeProperty("--comparison-score");
-      }
+      bar.style.setProperty("--attendance", `${attendance}%`);
+      bar.querySelector(".performance-result .performance-value").textContent = `${score}%`;
+      bar.querySelector(".performance-attendance .performance-value").textContent = `${attendance}%`;
     });
     performanceBars.replaceChildren(...entries.map(({ bar }) => bar));
     performanceBars.style.setProperty("--performance-columns", entries.length);
-    performanceBars.classList.toggle("has-comparison", Boolean(compare));
-    performanceComparison.hidden = !compare;
-    performanceComparisonDetails.hidden = !compare;
-    if (compare) {
-      const currentLabel = period.dataset.label;
-      const compareLabel = performanceCompare.selectedOptions[0].text;
-      const average = (values) => (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1);
-      document.getElementById("performance-comparison-summary").textContent =
-        `${currentLabel} ${average(entries.map(({ score }) => score))}% vs ${compareLabel} ${average(entries.map(({ index }) => scoreFor(compare, index)))}%`;
-      document.getElementById("performance-marker-key").textContent = `${compareLabel} marker`;
-      document.getElementById("performance-current-column").textContent = currentLabel;
-      document.getElementById("performance-compare-column").textContent = compareLabel;
-      performanceComparisonRows.replaceChildren(...entries.map(({ label, score, index }) => {
-        const row = document.createElement("tr");
-        const name = document.createElement("th");
-        name.scope = "row";
-        name.textContent = label;
-        row.append(name);
-        row.insertCell().textContent = `${score}%`;
-        row.insertCell().textContent = `${scoreFor(compare, index)}%`;
-        return row;
-      }));
-    } else {
-      performanceComparisonDetails.open = false;
-      performanceComparisonRows.replaceChildren();
+    if (performanceBars.classList.contains("workspace-chart-entered")) {
+      performanceBars.classList.remove("workspace-chart-entered");
+      // Commit the animation reset before applying it to the refreshed scores.
+      void performanceBars.offsetWidth;
+      performanceBars.classList.add("workspace-chart-entered");
     }
-    renderStudentScores(selectedClass === "" ? undefined : entries[0]);
     performanceStatus.textContent = selectedClass === ""
-      ? `${period.dataset.label}: showing ${entries.length} classes in ${direction} order.`
-      : `${period.dataset.label}, ${entries[0].label}: ${entries[0].score}%.`;
+      ? `${period.dataset.label}: showing ${entries.length} classes in ${order === "class" ? "class order" : `${order} result order`}.`
+      : `${period.dataset.label}, ${entries[0].label}: ${entries[0].score}% result, ${entries[0].attendance}% attendance.`;
   }
 
-  [performanceClass, performanceSubject, performanceCompare].forEach((filter) => filter.addEventListener("change", updatePerformance));
-  performanceSort.addEventListener("change", updatePerformance);
+  [performanceClass, performanceSubject, performanceSort].forEach((filter) => filter.addEventListener("change", updatePerformance));
   performanceTermPicker.addEventListener("change", (event) => {
     performanceTermLabel.textContent = event.target.dataset.label;
     updatePerformance();
@@ -1179,7 +1261,6 @@
   const formatAttendance = (value) => `${value.toFixed(1)}%`;
 
   const operations = window.WorkspaceOperations;
-  const attendanceRange = document.getElementById("attendance-range");
 
   function getAttendance(date, filterOffset, baselineAbsent, baselineLeave, classIndex = 0) {
     const dateOffset = (Date.parse(date) - Date.parse(todayDate)) / 86400000;
@@ -1188,30 +1269,6 @@
     const absent = baselineAbsent + sample % 41 / 10 + classAdjustment;
     const leave = baselineLeave + sample % 13 / 10;
     return [100 - absent - leave, absent, leave];
-  }
-
-  function renderAttendanceTrend(points) {
-    const chart = document.querySelector(".attendance-trend-plot");
-    const coordinates = points.map(({ value }, index) => {
-      const x = 500 * index / (points.length - 1);
-      const y = 4 * (100 - value);
-      return `${x},${y}`;
-    });
-    chart.querySelector(".attendance-trend-line").setAttribute("points", coordinates.join(" "));
-    chart.querySelector(".attendance-trend-area").setAttribute("d", `M0,100 L${coordinates.join(" L")} L500,100 Z`);
-    document.getElementById("attendance-first-day").textContent = points[0].label;
-    document.getElementById("attendance-last-day").textContent = points.at(-1).label;
-
-    const entries = points.map(({ label, value }) => {
-      const row = document.createElement("li");
-      const day = document.createElement("span");
-      day.textContent = label;
-      const percentage = document.createElement("strong");
-      percentage.textContent = formatAttendance(value);
-      row.append(day, percentage);
-      return row;
-    });
-    document.getElementById("attendance-trend").replaceChildren(...entries);
   }
 
   function initializeAttendanceChart(dateInput, filters, baselineAbsent, baselineLeave) {
@@ -1230,12 +1287,6 @@
       const [present, absent] = values;
 
       if (isStudent) {
-        const range = Number(attendanceRange.value);
-        const points = Array.from({ length: range }, (_, index) => {
-          const date = operations.daysBefore(dateInput.value, range - index - 1);
-          return { label: operations.dateLabel(date), value: getAttendance(date, filterOffset, baselineAbsent, baselineLeave, classIndex)[0] };
-        });
-        renderAttendanceTrend(points);
         const flagged = [...attendanceClass.options].slice(1).filter((option, index) => {
           const classNumber = index + 1;
           const offset = classNumber * 13 + attendanceSection.selectedIndex * 7;
@@ -1256,7 +1307,6 @@
 
     dateInput.value = todayDate;
     dateInput.max = todayDate;
-    if (dateInput === attendanceDate) attendanceRange.addEventListener("change", update);
     [dateInput, ...filters].forEach((filter) => filter.addEventListener("change", update));
     update();
   }
@@ -1271,10 +1321,6 @@
     trend.classList.toggle("is-down", rate < 0);
     trend.textContent = `${rate < 0 ? "▼" : "▲"} ${Math.abs(rate).toFixed(1)}% vs last month`;
   });
-
-  const feeProgress = document.querySelector(".operations-fee-progress");
-  document.getElementById("operations-fee-caption").textContent =
-    `${Math.round(feeProgress.value / feeProgress.max * 100)}% of ${operations.formatMoney(feeProgress.max)} target`;
 
   document.getElementById("attendance-alert").addEventListener("click", () => {
     if (!attendanceDate.reportValidity()) return;
@@ -1303,9 +1349,9 @@
   const feeDate = document.getElementById("fee-overview-date");
   const feeClass = document.getElementById("fee-overview-class");
   const feeSection = document.getElementById("fee-overview-section");
-  const feeCollectedAmount = document.getElementById("fee-overview-collected");
   const feeOverviewPercentage = document.getElementById("fee-overview-percentage");
-  const feeOverviewMeter = document.getElementById("fee-overview-meter");
+  const feeOverviewCaption = document.getElementById("fee-overview-caption");
+  const feeOverviewDonut = document.getElementById("fee-overview-donut");
   const feeBreakdown = document.querySelectorAll(".fee-overview-legend dd");
   const feeCurrency = new Intl.NumberFormat("en-IN", {
     style: "currency", currency: "INR", maximumFractionDigits: 0
@@ -1338,11 +1384,11 @@
     const total = amounts.reduce((sum, amount) => sum + amount, 0);
     const collectedShare = total ? 100 * collected / total : 0;
     const upcomingEnd = total ? 100 * (collected + upcoming) / total : 0;
-    feeCollectedAmount.textContent = feeCurrency.format(collected);
-    feeOverviewPercentage.textContent = total ? `${Math.round(collectedShare)}% of assessed fees` : "No assessed fees";
-    feeOverviewMeter.style.setProperty("--fee-collected", `${collectedShare}%`);
-    feeOverviewMeter.style.setProperty("--fee-upcoming-end", `${upcomingEnd}%`);
-    feeOverviewMeter.hidden = !total;
+    feeOverviewPercentage.textContent = total ? `${Math.round(collectedShare)}%` : "—";
+    feeOverviewCaption.textContent = total ? "Collected" : "No assessed fees";
+    feeOverviewDonut.style.setProperty("--attendance-present", `${collectedShare}%`);
+    feeOverviewDonut.style.setProperty("--attendance-absent-end", `${upcomingEnd}%`);
+    feeOverviewDonut.toggleAttribute("data-empty", !total);
     [...amounts, total].forEach((amount, index) => {
       feeBreakdown[index].textContent = feeCurrency.format(amount);
     });
@@ -2232,12 +2278,22 @@
     }
   }
 
-  function filterQueries(filter) {
+  let activeQueryFilter = "all";
+  const queriesSearchInput = document.getElementById("queries-search-input");
+  const queriesEmptyState = document.getElementById("queries-empty-state");
+  const queriesResetFilter = document.getElementById("queries-reset-filter");
+
+  function filterQueries(filter = activeQueryFilter) {
+    activeQueryFilter = filter;
+    const searchTerm = (queriesSearchInput?.value || "").trim().toLocaleLowerCase();
     let visibleCount = 0;
 
     queryItems.forEach((item) => {
       const category = item.querySelector("b").textContent.trim().toLocaleLowerCase();
-      const matches = filter === "all" || category === filter;
+      const text = item.querySelector("span").textContent.trim().toLocaleLowerCase();
+      const matchesCategory = filter === "all" || category === filter;
+      const matchesSearch = !searchTerm || text.includes(searchTerm) || category.includes(searchTerm);
+      const matches = matchesCategory && matchesSearch;
       item.hidden = !matches;
       if (matches) visibleCount += 1;
     });
@@ -2247,10 +2303,199 @@
     });
 
     queryCount.textContent = String(visibleCount);
+    if (queriesEmptyState) {
+      queriesEmptyState.hidden = visibleCount > 0 || queryGrid.hidden;
+    }
     queryFilterButtons.forEach((button) => {
       const selected = button.dataset.queryFilter === filter;
       button.classList.toggle("selected", selected);
       button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  queriesSearchInput?.addEventListener("input", () => filterQueries(activeQueryFilter));
+  queriesResetFilter?.addEventListener("click", () => {
+    if (queriesSearchInput) queriesSearchInput.value = "";
+    filterQueries("all");
+    queriesSearchInput?.focus();
+  });
+
+  // Sync the hero greeting with the profile role selection.
+  const heroRoleName = document.getElementById("hero-role-name");
+  const roleRadios = [...document.querySelectorAll('.dashboard-role-switcher input[name="dashboard-role"]')];
+  function syncRoleControls() {
+    const checked = roleRadios.find((radio) => radio.checked) ?? roleRadios[0];
+    if (!checked) return;
+    const label = checked.labels?.[0]?.textContent.trim() || "Admin";
+    if (heroRoleName) heroRoleName.textContent = label;
+  }
+  document.querySelector(".dashboard-role-switcher")?.addEventListener("change", syncRoleControls);
+  syncRoleControls();
+
+  // Live Global Search across pages, modules, quick actions, and queries
+  const globalSearchInput = document.getElementById("global-search-input");
+  const globalSearchResults = document.getElementById("global-search-results");
+  const globalSearchContainer = globalSearchInput?.closest(".global-search");
+  if (globalSearchInput && globalSearchResults && globalSearchContainer) {
+    const corePages = [
+      { group: "Pages", title: "Applications", meta: "Admissions & registration", href: "../../Applications/html%20%26%20css%20files/application.html" },
+      { group: "Pages", title: "Students", meta: "Student directory & records", href: "../../Students/html%20%26%20css%20files/students.html" },
+      { group: "Pages", title: "Teachers", meta: "Staff directory & profiles", href: "../../Teachers/html%20%26%20css%20files/teachers.html" },
+      { group: "Pages", title: "Reports", meta: "Academic & campus reports", href: "../../Reports/html%20%26%20css%20files/reports.html" },
+      { group: "Pages", title: "Fee Collection", meta: "Payments, dues & receipts", href: "../../Fees/html%20%26%20css%20files/fee-collection.html" }
+    ];
+
+    function buildSearchIndex() {
+      const items = [...corePages];
+      Object.entries(moduleContent).forEach(([key, mod]) => {
+        items.push({
+          group: "Modules",
+          title: mod.title,
+          meta: mod.description,
+          action: () => openModulePage(key)
+        });
+        const modTools = mod.tools || mod.categories?.flatMap((cat) => cat.tools) || [];
+        modTools.forEach((tool) => {
+          const route = getToolRoute(key, tool);
+          items.push({
+            group: mod.title,
+            title: tool,
+            meta: route ? "Open module page" : `Browse in ${mod.title}`,
+            href: route || undefined,
+            action: route ? undefined : () => openModulePage(key)
+          });
+        });
+      });
+      queryItems.forEach((item) => {
+        const cat = item.querySelector("b")?.textContent.trim();
+        const text = item.querySelector("span")?.textContent.trim();
+        if (!text) return;
+        items.push({
+          group: "Queries",
+          title: text,
+          meta: `${cat} · Ask assistant`,
+          action: () => window.WorkspaceRecordAssistant?.ask(text)
+        });
+      });
+      return items;
+    }
+
+    let searchIndex = [];
+    let highlightedIndex = -1;
+
+    function closeGlobalSearch() {
+      globalSearchResults.hidden = true;
+      highlightedIndex = -1;
+    }
+
+    function renderGlobalSearch(queryText) {
+      if (!searchIndex.length) searchIndex = buildSearchIndex();
+      const q = queryText.trim().toLocaleLowerCase();
+      const matches = (q
+        ? searchIndex.filter((entry) =>
+            entry.title.toLocaleLowerCase().includes(q) ||
+            entry.group.toLocaleLowerCase().includes(q) ||
+            entry.meta.toLocaleLowerCase().includes(q)
+          )
+        : corePages.concat(
+            Object.entries(moduleContent).slice(0, 4).map(([key, mod]) => ({
+              group: "Modules",
+              title: mod.title,
+              meta: mod.description,
+              action: () => openModulePage(key)
+            }))
+          )
+      ).slice(0, 10);
+
+      highlightedIndex = -1;
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "global-search-empty";
+        empty.textContent = `No matches for “${queryText.trim()}”`;
+        globalSearchResults.replaceChildren(empty);
+        globalSearchResults.hidden = false;
+        return;
+      }
+
+      const nodes = matches.map((entry, idx) => {
+        const btn = document.createElement(entry.href ? "a" : "button");
+        btn.className = "global-search-option";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", "false");
+        if (entry.href) btn.href = entry.href;
+        else btn.type = "button";
+        const badge = document.createElement("span");
+        badge.className = "global-search-badge";
+        badge.textContent = entry.group;
+        const copy = document.createElement("span");
+        copy.className = "global-search-copy";
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = entry.title;
+        const metaEl = document.createElement("small");
+        metaEl.textContent = entry.meta;
+        copy.append(titleEl, metaEl);
+        btn.append(badge, copy);
+        btn.addEventListener("click", () => {
+          closeGlobalSearch();
+          if (entry.action) entry.action();
+        });
+        btn.addEventListener("mouseenter", () => {
+          highlightedIndex = idx;
+          syncSearchHighlight();
+        });
+        return btn;
+      });
+      globalSearchResults.replaceChildren(...nodes);
+      globalSearchResults.hidden = false;
+    }
+
+    function syncSearchHighlight() {
+      const options = [...globalSearchResults.querySelectorAll(".global-search-option")];
+      options.forEach((opt, i) => {
+        const active = i === highlightedIndex;
+        opt.classList.toggle("is-highlighted", active);
+        opt.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    globalSearchInput.addEventListener("focus", () => {
+      searchIndex = buildSearchIndex();
+      renderGlobalSearch(globalSearchInput.value);
+    });
+    globalSearchInput.addEventListener("input", () => renderGlobalSearch(globalSearchInput.value));
+    globalSearchInput.addEventListener("keydown", (event) => {
+      const options = [...globalSearchResults.querySelectorAll(".global-search-option")];
+      if (event.key === "Escape") {
+        closeGlobalSearch();
+        globalSearchInput.blur();
+        return;
+      }
+      if (!options.length || globalSearchResults.hidden) return;
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        highlightedIndex = (highlightedIndex + 1) % options.length;
+        syncSearchHighlight();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        highlightedIndex = (highlightedIndex - 1 + options.length) % options.length;
+        syncSearchHighlight();
+      } else if (event.key === "Enter" && highlightedIndex >= 0) {
+        event.preventDefault();
+        options[highlightedIndex]?.click();
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!globalSearchContainer.contains(event.target)) closeGlobalSearch();
+    });
+    document.addEventListener("keydown", (event) => {
+      const tag = event.target?.tagName;
+      const inEditable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable;
+      if (((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") || (!inEditable && event.key === "/")) {
+        if (operationDialog.open) return;
+        event.preventDefault();
+        globalSearchInput.focus();
+        globalSearchInput.select();
+      }
     });
   }
 
@@ -2281,9 +2526,6 @@
     intelligentAppsDropdown.dataset.open = String(open);
     intelligentAppsTrigger.setAttribute("aria-expanded", String(open));
   };
-  intelligentAppsDropdown.addEventListener("pointerenter", () => setIntelligentAppsOpen(true));
-  intelligentAppsDropdown.addEventListener("pointerleave", () => setIntelligentAppsOpen(false));
-  intelligentAppsDropdown.addEventListener("focusin", () => setIntelligentAppsOpen(true));
   intelligentAppsDropdown.addEventListener("focusout", (event) => {
     if (!intelligentAppsDropdown.contains(event.relatedTarget)) setIntelligentAppsOpen(false);
   });
@@ -2324,6 +2566,9 @@
     queriesToggle.setAttribute("aria-expanded", String(!expanded));
     queriesToggle.querySelector("span").textContent = expanded ? "Expand" : "Collapse";
     queryGrid.hidden = expanded;
+    if (queriesEmptyState) {
+      queriesEmptyState.hidden = expanded || Number(queryCount.textContent) > 0;
+    }
   });
   queryFilterButtons.forEach((button) => {
     button.addEventListener("click", () => filterQueries(button.dataset.queryFilter));
@@ -2358,10 +2603,10 @@
   <script>
     window.observeWorkspaceMetrics?.(
       document.querySelector(".system-overview .dashboard"),
-      ".metric-content > strong, .attendance-summary-value strong, #fee-overview-collected, #fee-overview-percentage, .performance-bars dd",
-      ".attendance-meter, .fee-collection-meter, .operations-fee-progress, .attendance-trend-plot svg, .performance-bars"
+      ".metric-content > strong, .attendance-summary-value strong",
+      ".performance-bars, .overview-charts .attendance-donut, .overview-updates-grid > .overview-chart"
     );
   </script>
-  <script src="../../site-assistant.js"></script>
+  <script src="metrics-carousel.js?v=center-burst"></script>
 </body>
 </html>

@@ -11,25 +11,32 @@
     </button>
     <label class="global-search">
       <i data-lucide="search" aria-hidden="true"></i>
-      <input type="search" placeholder="Search pages, students, teachers, reports..." aria-label="Search pages, students, teachers, and reports" />
+      <span class="global-search-field">
+        <input type="search" placeholder="Search pages, modules, actions, queries..." aria-label="Search pages, modules, actions, and queries" autocomplete="off" />
+        <span class="global-search-prompt" aria-hidden="true">
+          <span>Search</span>
+          <span class="global-search-prompt-words"><span>pages</span><span>modules</span><span>actions</span><span>queries</span></span>
+        </span>
+      </span>
+      <kbd class="global-search-kbd" aria-hidden="true">/</kbd>
     </label>
     <div class="top-actions">
       <button class="top-pill header-modules-trigger" type="button" data-workspace-dialog="operation-tools" aria-haspopup="dialog">
         <i data-lucide="layout-grid" aria-hidden="true"></i><span>Modules</span>
       </button>
       <div class="intelligent-apps-dropdown">
-        <button class="top-pill" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intelligent-apps-menu">
+        <button class="top-pill" id="intelligent-apps-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intelligent-apps-menu">
           <i data-lucide="sparkles" aria-hidden="true"></i><span>Intelligent Apps</span><i data-lucide="chevron-down" class="tiny-chevron" aria-hidden="true"></i>
         </button>
         <div class="intelligent-apps-menu" id="intelligent-apps-menu" role="menu" aria-label="Intelligent Apps">
           <div class="intelligent-apps-menu-panel">
-            <button type="button" role="menuitem">WhatsApp</button>
-            <button type="button" role="menuitem">ChatGPT</button>
-            <button type="button" role="menuitem">Language Translator</button>
-            <button type="button" role="menuitem">Text-to-Speech</button>
-            <button type="button" role="menuitem">PDF Converter</button>
-            <button type="button" role="menuitem">Media Compressor</button>
-            <button type="button" role="menuitem">360 Degree Tour</button>
+            <button type="button" role="menuitem"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></button>
+            <button type="button" role="menuitem"><i data-lucide="messages-square" aria-hidden="true"></i><span>ChatGPT</span></button>
+            <button type="button" role="menuitem"><i data-lucide="languages" aria-hidden="true"></i><span>Language Translator</span></button>
+            <button type="button" role="menuitem"><i data-lucide="audio-lines" aria-hidden="true"></i><span>Text-to-Speech</span></button>
+            <button type="button" role="menuitem"><i data-lucide="file-text" aria-hidden="true"></i><span>PDF Converter</span></button>
+            <button type="button" role="menuitem"><i data-lucide="minimize-2" aria-hidden="true"></i><span>Media Compressor</span></button>
+            <button type="button" role="menuitem"><i data-lucide="scan" aria-hidden="true"></i><span>360 Degree Tour</span></button>
           </div>
         </div>
       </div>
@@ -51,6 +58,14 @@
     </div>`;
 
   if (window.lucide) window.lucide.createIcons();
+
+  const searchInput = topbar.querySelector(".global-search input");
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable], dialog[open]')) return;
+    event.preventDefault();
+    searchInput.focus();
+  });
 
   const appShell = document.querySelector(".app-shell");
   const sidebar = document.querySelector(".app-shell > .sidebar");
@@ -99,7 +114,7 @@
     { key: "library", title: "Library", icon: "book-open" },
     { key: "transport", title: "Transport", icon: "bus" },
     { key: "lms", title: "LMS", icon: "presentation" },
-    { key: "ai-edge", title: "AI Edge", icon: "sparkles" }
+    { key: "ai-edge", title: "AI Edge", icon: "sparkles", path: "/modules/ai%20edge/" }
   ];
   const sidebarNav = sidebar?.querySelector(".side-nav");
   let sidebarModulesToggle;
@@ -148,6 +163,9 @@
   }
 
   sidebar?.querySelectorAll(".nav-item").forEach((item) => {
+    if (item.matches("a.active") && !item.hasAttribute("aria-current")) {
+      item.setAttribute("aria-current", "page");
+    }
     const label = item.querySelector("span")?.textContent.trim();
     if (label) {
       item.setAttribute("aria-label", label);
