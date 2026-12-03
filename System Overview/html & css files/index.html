@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../gilroy.css?v=modules-gilroy-2" />
   <script defer src="../../workspace-roles.js?v=performance-first"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
-  <script defer src="../../workspace-activity.js?v=activity-totals"></script>
+  <script defer src="../../workspace-activity.js?v=notification-dialog"></script>
   <script defer src="../../workspace-calendar.js?v=quick-calendar"></script>
   <script defer src="../../workspace-banner-title.js" data-workspace-banner-title></script>
   <script defer src="../../workspace-record-assistant.js?v=query-cards"></script>
@@ -118,7 +118,7 @@
           <span>AI Edge</span>
         </button>
 
-        <button class="notification" id="activity-notification-trigger" type="button" aria-label="View notifications" aria-controls="recent-activities">
+        <button class="notification" id="activity-notification-trigger" type="button" aria-label="View notifications" aria-haspopup="dialog" aria-controls="activity-notifications">
           <i data-lucide="bell" aria-hidden="true"></i>
           <b hidden></b>
         </button>
@@ -604,10 +604,6 @@
             <h3 id="recent-updates-title">Latest updates</h3>
             <ol class="recent-activities-list" id="recent-updates-list" aria-live="polite" tabindex="0"><li>No recent updates yet.</li></ol>
           </section>
-          <section class="recent-activity-notifications" aria-labelledby="recent-notifications-title">
-            <h3 id="recent-notifications-title" tabindex="-1">System notifications</h3>
-              <ul class="recent-activities-list" id="recent-notifications-list" aria-live="polite" tabindex="0"><li>No notifications right now.</li></ul>
-          </section>
         </section>
         <section class="overview-chart important-dates" aria-labelledby="important-dates-title">
           <header class="overview-chart-heading">
@@ -791,6 +787,18 @@
     </footer>
   </main>
 </div>
+
+<dialog class="workspace-module-dialog" id="activity-notifications" aria-labelledby="recent-notifications-title">
+  <form method="dialog">
+    <header class="workspace-dialog-header">
+      <h2 id="recent-notifications-title">System notifications</h2>
+      <button class="workspace-dialog-close" type="submit" aria-label="Close notifications"><i data-lucide="x" aria-hidden="true"></i></button>
+    </header>
+    <div class="workspace-dialog-body">
+      <ul class="recent-activities-list" id="recent-notifications-list" aria-live="polite"></ul>
+    </div>
+  </form>
+</dialog>
 
 <dialog class="assistant-answer-dialog" id="assistant-answer-dialog" aria-labelledby="assistant-answer-title">
   <div class="assistant-answer-window">

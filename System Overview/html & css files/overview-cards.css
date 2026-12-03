@@ -338,13 +338,6 @@
 }
 .app-shell.system-overview .overview-updates-grid .recent-activity-totals > div + div dd { color: #55288a; }
 
-.app-shell.system-overview .overview-updates-grid .recent-activity-notifications {
-  flex: none;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid #e7e0ec;
-}
-
 /* Timeline */
 .app-shell.system-overview .overview-updates-grid .recent-activities-list {
   position: relative;
@@ -553,11 +546,6 @@
     scrollbar-width: thin;
   }
 
-  .app-shell.system-overview .overview-updates-grid #recent-notifications-list {
-    max-height: 100px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
 }
 
 /* ---------- Font weights matched to Academic Performance / Quick Actions ----------

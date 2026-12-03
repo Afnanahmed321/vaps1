@@ -3,7 +3,7 @@
   if (!updates) return;
 
   const notifications = document.getElementById("recent-notifications-list");
-  const notificationTitle = document.getElementById("recent-notifications-title");
+  const notificationDialog = document.getElementById("activity-notifications");
   const calendarUpdateCount = document.getElementById("recent-calendar-update-count");
   const savedReportCount = document.getElementById("recent-saved-report-count");
   const bell = document.getElementById("activity-notification-trigger");
@@ -126,6 +126,6 @@
     if ([activityKey, calendarKey, reportKey, null].includes(key)) render();
   });
 
-  bell.addEventListener("click", () => notificationTitle.focus());
+  bell.addEventListener("click", () => notificationDialog.showModal());
   render();
 })();
