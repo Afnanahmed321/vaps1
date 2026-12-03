@@ -1201,7 +1201,6 @@
       preview.hidden = false;
       replay(preview, "is-revealed");
       get("preview-title").focus();
-      window.dispatchEvent(new CustomEvent("register:preview", { detail: { count: report.count } }));
       toast(report.count ? `Preview ready: ${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}.` : "Preview ready, but no records match.", report.count ? "success" : "info");
     } catch {
       releasePhotos();

@@ -12,3 +12,23 @@ body * {
 :where(b, strong, th, h1, h2, h3, h4, h5, h6) {
   font-weight: 600;
 }
+
+/* Gilroy, bundled with the site so every computer shows it (not only ones with Gilroy installed).
+   Files: assets/fonts. Gilroy ships without SemiBold/Bold here, so 600 uses Medium and 700 uses ExtraBold. */
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Heavy.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+
+/* Module pages use Gilroy only */
+html.modules-page {
+  --site-font: "Gilroy", sans-serif;
+}
+html.modules-page :where(h1, h2, h3, h4, h5, h6, th) {
+  font-weight: 700;
+}
+html.modules-page body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

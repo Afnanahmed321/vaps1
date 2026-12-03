@@ -1,6 +1,32 @@
 (() => {
   const currentScript = document.currentScript;
   const systemOverviewUrl = new URL("System Overview/html & css files/index.html", currentScript.src);
+  if (!document.querySelector("script[data-workspace-banner-title]")) {
+    const bannerTitle = document.createElement("script");
+    bannerTitle.src = new URL("workspace-banner-title.js", currentScript.src).href;
+    bannerTitle.dataset.workspaceBannerTitle = "";
+    document.head.append(bannerTitle);
+  }
+  if (!document.querySelector("script[data-module-menu]")) {
+    const moduleMenu = document.createElement("script");
+    moduleMenu.src = new URL("workspace-module-menu.js?v=3", currentScript.src).href;
+    moduleMenu.dataset.moduleMenu = "";
+    document.head.append(moduleMenu);
+  }
+  if (!document.querySelector("script[data-workspace-motion]")) {
+    const motion = document.createElement("script");
+    motion.src = new URL("workspace-motion.js?v=7", currentScript.src).href;
+    motion.dataset.workspaceMotion = "";
+    document.head.append(motion);
+  }
+  // Banner fallback font (Gilroy is used when installed).
+  if (!document.querySelector("link[data-banner-font]")) {
+    const font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap";
+    font.dataset.bannerFont = "";
+    document.head.append(font);
+  }
   const topbar = document.querySelector(".main-area > .topbar");
 
   if (!topbar) return;

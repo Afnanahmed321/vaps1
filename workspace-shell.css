@@ -2221,6 +2221,10 @@ body:has(.app-shell) .site-assistant-launcher,
   color: var(--school-banner-title);
 }
 
+:is(.module-banner, .configuration-view .welcome-hero, .module-popup-hero) .module-banner-first-word {
+  color: #fff;
+}
+
 :is(.preconfiguration-page, .preadmission-page) .main-area :is(
   .admission-card-header, .card-heading, .card-toolbar, .count-card-header, .marks-card-header,
   .oral-card-header, .oral-table-title, .settings-card-header, .settings-panel-header,
@@ -3527,4 +3531,36 @@ body:has(.app-shell) .site-assistant-launcher,
   .app-shell > .sidebar .sidebar-modules {
     background: #30154d;
   }
+}
+
+/* ==========================================================================
+   Module banners use the Admission Register banner type:
+   title 37.4px / 800 / 1.08 / -0.035em, subtitle 14px / 500 / 1.3 (Gilroy).
+   ========================================================================== */
+@font-face { font-family: "Banner Gilroy"; src: local("Gilroy Medium"), local("Gilroy-Medium"), url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Banner Gilroy"; src: local("Gilroy SemiBold"), local("Gilroy-SemiBold"), local("Gilroy Medium"), local("Gilroy-Medium"), url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Banner Gilroy"; src: local("Gilroy Bold"), local("Gilroy-Bold"), local("Gilroy ExtraBold"), local("Gilroy-ExtraBold"), url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 700; }
+@font-face { font-family: "Banner Gilroy"; src: local("Gilroy ExtraBold"), local("Gilroy-ExtraBold"), local("Gilroy Heavy"), local("Gilroy-Heavy"), url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 800; }
+
+.app-shell .main-area :is(.module-banner, .page-banner) {
+  --site-font: "Banner Gilroy", "Plus Jakarta Sans", "Avenir Next", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-shell .main-area :is(.module-banner, .page-banner) h1 {
+  font-size: clamp(26px, 2.6vw, 37.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.035em !important;
+}
+
+.app-shell .main-area :is(.module-banner, .page-banner) :is(.banner-subtitle, h1 + p) {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+@media (max-width: 760px) {
+  .app-shell .main-area :is(.module-banner, .page-banner) h1 { font-size: 23px !important; }
 }

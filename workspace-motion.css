@@ -1,0 +1,255 @@
+/* Site-wide motion (workspace-motion.js): the System Overview orange-wave hover and friends. */
+:root {
+  --wm-orange: #fc6a01;
+  --wm-amber: #ff9a2e;
+  --wm-gold: #f4b600;
+  --wm-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- The wave layer ---------- */
+.wm-host[data-wm="after"]::after,
+.wm-host[data-wm="before"]::before,
+.wm-host > .wm-layer {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: inherit;
+  background:
+    linear-gradient(105deg, transparent 38%, var(--wm-sweep, rgb(255 146 38 / 30%)) 50%, transparent 62%) 100% 0 / 260% 100% no-repeat,
+    radial-gradient(220px circle at var(--wm-x, 50%) var(--wm-y, 50%), var(--wm-glow, rgb(255 154 46 / 15%)), transparent 70%) 0 0 / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px transparent;
+  opacity: 0;
+  pointer-events: none !important;
+  clip-path: none !important;
+  transform: none;
+  transition: opacity .35s ease, box-shadow .35s ease;
+}
+
+.wm-host.wm-active[data-wm="after"]::after,
+.wm-host.wm-active[data-wm="before"]::before,
+.wm-host.wm-active > .wm-layer {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--wm-edge, rgb(252 120 20 / 42%));
+  animation: wm-wave-sweep .95s var(--wm-ease) both;
+}
+
+@keyframes wm-wave-sweep {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0; }
+}
+
+/* Cards lift with a warm shadow */
+:where(.wm-card) {
+  transition: translate .3s var(--wm-ease), box-shadow .3s ease, border-color .3s ease;
+}
+.wm-card.wm-active { translate: 0 -3px; }
+.wm-card.wm-active[data-wm="after"]::after,
+.wm-card.wm-active[data-wm="before"]::before,
+.wm-card.wm-active > .wm-layer {
+  box-shadow: inset 0 0 0 1px var(--wm-edge, rgb(252 120 20 / 42%)), 0 16px 30px -14px rgb(214 96 10 / 45%);
+}
+
+/* Buttons: slimmer wave, tiny lift */
+.wm-button { --wm-sweep: rgb(255 170 70 / 38%); }
+:where(.wm-button) { transition: translate .2s var(--wm-ease), box-shadow .2s ease; }
+.wm-button.wm-active { translate: 0 -1px; }
+
+/* Sidebar items and dark surfaces: brighter gold */
+.wm-nav, .wm-dark {
+  --wm-sweep: rgb(255 196 92 / 34%);
+  --wm-glow: rgb(255 186 80 / 18%);
+  --wm-edge: rgb(255 196 92 / 55%);
+}
+
+/* Icons in a hovered card give a little hop */
+.wm-card.wm-active :is([class*="icon"]:not(svg), [class*="mark"]:not(svg)) > svg {
+  animation: wm-icon-hop .6s var(--wm-ease);
+}
+@keyframes wm-icon-hop {
+  40% { transform: translateY(-3px) rotate(-8deg) scale(1.12); }
+  70% { transform: translateY(1px) rotate(3deg); }
+}
+
+/* ---------- Click ripple ---------- */
+.wm-ripple {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.wm-ripple > i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 160 60 / 45%), rgb(252 106 1 / 18%) 45%, transparent 70%);
+  transform: scale(0);
+  animation: wm-ripple .65s var(--wm-ease) forwards;
+}
+@keyframes wm-ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* ---------- Entrances ---------- */
+.wm-on .wm-pending { opacity: 0; }
+.wm-in { animation: wm-rise .75s var(--wm-ease) var(--wm-delay, 0ms) both; }
+@keyframes wm-rise {
+  from { opacity: 0; translate: 0 22px; scale: .975; }
+  60% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* ---------- Load bar ---------- */
+.wm-loadbar {
+  position: fixed;
+  z-index: 10000;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wm-orange), var(--wm-gold), var(--wm-amber), var(--wm-orange));
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgb(252 106 1 / 60%);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  animation: wm-loadbar 1.3s var(--wm-ease) forwards;
+}
+@keyframes wm-loadbar {
+  0% { transform: scaleX(0); background-position: 0 0; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; background-position: -100% 0; }
+}
+
+/* ---------- Sparks drifting up through banners ---------- */
+.wm-sparks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.wm-sparks > i {
+  position: absolute;
+  bottom: -10px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4, #ffb52e 55%, transparent 72%);
+  box-shadow: 0 0 8px #ffb52e;
+  opacity: 0;
+  animation: wm-spark var(--t) linear var(--d) infinite;
+}
+@keyframes wm-spark {
+  0% { bottom: -10px; opacity: 0; translate: 0 0; }
+  15% { opacity: .9; }
+  50% { translate: 14px 0; }
+  85% { opacity: .6; }
+  100% { bottom: 110%; opacity: 0; translate: -8px 0; }
+}
+
+/* ---------- Tables and fields (low priority, pages keep their own styles) ---------- */
+:where(.main-area) :where(tbody tr) { transition: background-color .25s ease; }
+:where(.main-area) :where(tbody tr:hover) > :where(td) {
+  background-image: linear-gradient(90deg, rgb(255 146 38 / 9%), rgb(255 146 38 / 2%) 60%, transparent);
+}
+:where(.main-area) :where(tbody tr:hover) > :where(td:first-child) {
+  box-shadow: inset 3px 0 0 var(--wm-amber);
+}
+:where(.main-area) :where(input, select, textarea) {
+  transition: border-color .2s ease, box-shadow .25s ease, background-color .2s ease;
+}
+:where(.main-area) :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):focus-visible {
+  box-shadow: 0 0 0 3px rgb(252 106 1 / 16%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-host[data-wm="after"]::after,
+  .wm-host[data-wm="before"]::before,
+  .wm-layer, .wm-ripple, .wm-sparks, .wm-loadbar { animation: none !important; display: none; }
+  .wm-on .wm-pending { opacity: 1; }
+  .wm-in { animation: none; }
+  .wm-card.wm-active, .wm-button.wm-active { translate: none; }
+}
+
+/* ---------- Dropdowns: the System Overview "All subjects" hover ----------
+   An orange fill with a jagged edge sweeps in from the left and back out on leave. */
+:root {
+  --wm-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23301531' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --wm-select-chevron-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --wm-select-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='o' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='100' y2='100'%3E%3Cstop stop-color='%23f4771b'/%3E%3Cstop offset='.55' stop-color='%23ff9c36'/%3E%3Cstop offset='1' stop-color='%23e96910'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='100' y2='36'%3E%3Cstop offset='.34' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.48' stop-color='%23fff' stop-opacity='.28'/%3E%3Cstop offset='.61' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23o)' d='M0 0H104L109 10L101 20L110 30L102 40L111 50L103 60L112 70L104 80L113 90L105 100H0Z'/%3E%3Cpath fill='url(%23s)' d='M0 0H104L109 10L101 20L110 30L102 40L111 50L103 60L112 70L104 80L113 90L105 100H0Z'/%3E%3C/svg%3E");
+  --wm-drop-ease: cubic-bezier(.22, .7, .25, 1);
+}
+
+@property --wm-drop-position {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --wm-drop-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #301531;
+}
+
+/* Animate the fill position independently of the shared chevron position. */
+html.wm-on[data-overview-dropdown-motion] select:not([multiple], [size]:not([size="1"]), :disabled, .performance-controls select):is(:hover, :focus-visible, .wm-drop-out) {
+  background-image: var(--wm-select-fill) !important;
+  background-size: 220% 100% !important;
+  background-position: var(--wm-drop-position, 100%) 0 !important;
+  background-repeat: no-repeat !important;
+}
+
+html.wm-on[data-overview-dropdown-motion] select:not([multiple], [size]:not([size="1"]), :disabled, .performance-controls select, .page-size select, .oral-table-pagination select):is(:hover, :focus-visible, .wm-drop-out) {
+  background-image: var(--wm-select-chevron), var(--wm-select-fill) !important;
+  background-size: 16px 16px, 220% 100% !important;
+  background-position: right var(--select-chevron-inset, 24px) center, var(--wm-drop-position, 100%) 0 !important;
+}
+
+html.wm-on[data-overview-dropdown-motion] :is(.picker-trigger, [aria-haspopup="listbox"], [aria-haspopup="menu"], .performance-term-picker > summary):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, .wm-drop-out) {
+  background-image: var(--wm-select-fill) !important;
+  background-size: 220% 100% !important;
+  background-position: var(--wm-drop-position, 100%) 0 !important;
+  background-repeat: no-repeat !important;
+}
+
+html.wm-on[data-overview-dropdown-motion] :is(select:not([multiple], [size]:not([size="1"]), .performance-controls select), .picker-trigger, [aria-haspopup="listbox"], [aria-haspopup="menu"], .performance-term-picker > summary):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  --wm-drop-position: 0%;
+  --wm-drop-ink: #fff;
+  --wm-select-chevron: var(--wm-select-chevron-white);
+  border-color: #e86c12 !important;
+  box-shadow: inset 0 1px 0 #fff5, 0 3px 10px #e8701240 !important;
+}
+
+html.wm-on[data-overview-dropdown-motion] :is(select:not([multiple], [size]:not([size="1"]), .performance-controls select), .picker-trigger, [aria-haspopup="listbox"], [aria-haspopup="menu"], .performance-term-picker > summary):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, .wm-drop-out),
+html.wm-on[data-overview-dropdown-motion] :is(.picker-trigger, [aria-haspopup="listbox"], [aria-haspopup="menu"], .performance-term-picker > summary):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, .wm-drop-out) :is(svg, span:not(.avatar), strong, small) {
+  color: var(--wm-drop-ink, #fff) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.wm-on[data-overview-dropdown-motion] :is(select:not([multiple], [size]:not([size="1"]), .performance-controls select), .picker-trigger, [aria-haspopup="listbox"], [aria-haspopup="menu"], .performance-term-picker > summary):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+    animation: wm-dropdown-in 1200ms var(--wm-drop-ease) both;
+  }
+
+  html.wm-on[data-overview-dropdown-motion] .wm-drop-out:not(:hover, :focus-visible, .performance-controls select, :disabled, [aria-disabled="true"]) {
+    animation: wm-dropdown-out 1200ms var(--wm-drop-ease) both;
+  }
+}
+
+@keyframes wm-dropdown-in {
+  from { --wm-drop-position: 100%; --wm-drop-ink: #301531; }
+  25% { --wm-drop-ink: #301531; }
+  55% { --wm-drop-ink: #fff; }
+  to { --wm-drop-position: 0%; --wm-drop-ink: #fff; }
+}
+
+@keyframes wm-dropdown-out {
+  from { --wm-drop-position: 0%; --wm-drop-ink: #fff; }
+  40% { --wm-drop-ink: #301531; }
+  to { --wm-drop-position: 100%; --wm-drop-ink: #301531; }
+}
+
+/* Options in the open list keep normal readable colours */
+html[data-overview-dropdown-motion] select option { color: #1d1030; background: #fff; }

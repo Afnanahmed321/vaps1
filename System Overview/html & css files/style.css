@@ -6820,15 +6820,36 @@ a.sidebar-module-button { text-decoration: none; }
 /* System Overview header */
 @font-face {
   font-family: "Overview Gilroy";
-  src: local("Gilroy Regular"), local("Gilroy-Regular");
+  src: local("Gilroy Regular"), local("Gilroy-Regular"), url("../../assets/fonts/Gilroy-Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Overview Gilroy";
-  src: local("Gilroy Medium"), local("Gilroy-Medium");
-  font-weight: 500;
+  src: local("Gilroy Medium"), local("Gilroy-Medium"), url("../../assets/fonts/Gilroy-Medium.ttf") format("truetype");
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overview Gilroy";
+  src: local("Gilroy ExtraBold"), local("Gilroy-ExtraBold"), url("../../assets/fonts/Gilroy-ExtraBold.otf") format("opentype");
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overview Gilroy";
+  src: local("Gilroy Heavy"), local("Gilroy-Heavy"), url("../../assets/fonts/Gilroy-Heavy.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overview Gilroy";
+  src: local("Gilroy Light"), local("Gilroy-Light"), url("../../assets/fonts/Gilroy-Light.otf") format("opentype");
+  font-weight: 300;
   font-display: swap;
 }
 

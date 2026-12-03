@@ -1,4 +1,4 @@
-// Three.js scenes for the Admission Register: banner, preview confetti and the loading indicator.
+// Three.js scenes for the Admission Register: banner and loading indicator.
 // The page works without this file; every scene is decorative and skipped when WebGL or motion is unavailable.
 (async () => {
 let THREE;
@@ -162,7 +162,6 @@ function bannerScene() {
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   let capSpin = 0;
   let capSpinTarget = 0;
-  let burst = 0;
   banner.addEventListener("pointermove", (event) => {
     const rect = banner.getBoundingClientRect();
     pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -171,9 +170,6 @@ function bannerScene() {
   banner.addEventListener("pointerleave", () => { pointer.tx = 0; pointer.ty = 0; });
   window.addEventListener("register:step", (event) => {
     capSpinTarget += (event.detail?.direction ?? 1) < 0 ? -Math.PI * 2 : Math.PI * 2;
-  });
-  window.addEventListener("register:preview", (event) => {
-    if (event.detail?.count) burst = 1;
   });
 
   function resize() {
@@ -233,16 +229,15 @@ function bannerScene() {
       gem.rotation.y += delta * 1.1;
     }
 
-    burst = Math.max(0, burst - delta * 0.7);
     const position = sparkleGeometry.attributes.position;
     for (let i = 0; i < sparkleCount; i++) {
-      let y = position.getY(i) + delta * speeds[i] * 0.35 * (1 + burst * 6);
+      let y = position.getY(i) + delta * speeds[i] * 0.35;
       if (y > 1) y = -1;
       position.setY(i, y);
     }
     position.needsUpdate = true;
-    sparkles.material.size = 0.045 + burst * 0.05;
-    sparkles.material.opacity = 0.55 + Math.sin(time * 3) * 0.2 + burst * 0.25;
+    sparkles.material.size = 0.045;
+    sparkles.material.opacity = 0.55 + Math.sin(time * 3) * 0.2;
 
     renderer.render(scene, camera);
   }
@@ -251,67 +246,7 @@ function bannerScene() {
 }
 
 /* ---------------------------------------------------------------------------
-   2. Confetti burst when a preview with records is ready
-   --------------------------------------------------------------------------- */
-function confettiBurst() {
-  const canvas = document.createElement("canvas");
-  canvas.className = "register-3d-confetti";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.append(canvas);
-
-  const renderer = makeRenderer(canvas);
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.z = 12;
-  addLights(scene);
-
-  const colors = [GOLD, AMBER, 0x7440a5, 0xb98cff, 0x0f7f75, 0xffffff];
-  const geometry = new THREE.PlaneGeometry(0.3, 0.16);
-  const pieces = Array.from({ length: 160 }, (_, index) => {
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
-      color: colors[index % colors.length], side: THREE.DoubleSide, roughness: 0.4, metalness: 0.5
-    }));
-    const angle = Math.random() * Math.PI * 2;
-    const power = 6 + Math.random() * 9;
-    mesh.position.set((Math.random() - 0.5) * 6, -4.5, (Math.random() - 0.5) * 2);
-    mesh.userData = {
-      velocity: new THREE.Vector3(Math.cos(angle) * power * 0.55, 9 + Math.random() * 7, Math.sin(angle) * power * 0.3),
-      spin: new THREE.Vector3(Math.random() * 10, Math.random() * 10, Math.random() * 10)
-    };
-    scene.add(mesh);
-    return mesh;
-  });
-
-  const clock = new THREE.Clock();
-  const lifetime = 2.6;
-  function frame() {
-    const delta = Math.min(clock.getDelta(), 0.05);
-    const age = clock.elapsedTime;
-    for (const piece of pieces) {
-      const { velocity, spin } = piece.userData;
-      velocity.y -= 14 * delta;
-      velocity.multiplyScalar(0.985);
-      piece.position.addScaledVector(velocity, delta);
-      piece.rotation.x += spin.x * delta;
-      piece.rotation.y += spin.y * delta;
-      piece.rotation.z += spin.z * delta;
-    }
-    canvas.style.opacity = String(Math.min(1, (lifetime - age) / 0.6));
-    renderer.render(scene, camera);
-    if (age < lifetime) requestAnimationFrame(frame);
-    else {
-      geometry.dispose();
-      pieces.forEach((piece) => piece.material.dispose());
-      renderer.dispose();
-      canvas.remove();
-    }
-  }
-  frame();
-}
-
-/* ---------------------------------------------------------------------------
-   3. Loading indicator: a 3D stack of report pages
+   2. Loading indicator: a 3D stack of report pages
    --------------------------------------------------------------------------- */
 function loadingScene() {
   const overlay = document.getElementById("register-loading");
@@ -378,9 +313,5 @@ function loadingScene() {
 if (!reduceMotion && canUseWebGL()) {
   try { bannerScene(); } catch (error) { console.warn("Admission Register banner 3D unavailable", error); }
   try { loadingScene(); } catch (error) { console.warn("Admission Register loader 3D unavailable", error); }
-  window.addEventListener("register:preview", (event) => {
-    if (!event.detail?.count) return;
-    try { confettiBurst(); } catch (error) { console.warn("Admission Register confetti unavailable", error); }
-  });
 }
 })();
