@@ -347,6 +347,9 @@
         <section class="overview-chart quick-actions" aria-labelledby="quick-actions-title">
           <header class="overview-chart-heading">
             <h2 id="quick-actions-title"><i data-lucide="zap" aria-hidden="true"></i>Quick Actions</h2>
+            <button type="button" class="quick-action-add-button" id="quick-action-add" aria-haspopup="dialog" aria-controls="quick-action-editor">
+              <i data-lucide="plus" aria-hidden="true"></i><span>Add Quick Action</span>
+            </button>
           </header>
           <div class="quick-action-content">
             <details class="quick-action-folder">
@@ -370,6 +373,28 @@
             <button type="button" id="quick-action-calendar" aria-haspopup="dialog" aria-controls="school-calendar"><i data-lucide="calendar-days" aria-hidden="true"></i>Calendar</button>
           </div>
         </section>
+        <dialog class="quick-action-editor" id="quick-action-editor" aria-labelledby="quick-action-editor-title">
+          <div class="quick-action-editor-panel">
+            <header class="quick-action-editor-header">
+              <div>
+                <h2 id="quick-action-editor-title">Add Quick Action</h2>
+                <p>Choose a sidebar page or section. You can keep up to 6 shortcuts.</p>
+              </div>
+              <button type="button" class="quick-action-editor-close" aria-label="Close quick action picker"><i data-lucide="x" aria-hidden="true"></i></button>
+            </header>
+            <label class="quick-action-editor-search">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input type="search" id="quick-action-search" placeholder="Search pages and sections" autocomplete="off">
+            </label>
+            <p class="quick-action-editor-status" id="quick-action-editor-status" role="status" aria-live="polite"></p>
+            <div class="quick-action-editor-options" id="quick-action-editor-options" aria-label="Available pages and sections"></div>
+            <section class="quick-action-replacement" id="quick-action-replacement" aria-labelledby="quick-action-replacement-title" hidden>
+              <h3 id="quick-action-replacement-title">Choose a shortcut to replace</h3>
+              <div class="quick-action-replacement-options" id="quick-action-replacement-options"></div>
+              <button type="button" class="quick-action-cancel-replacement" id="quick-action-cancel-replacement">Cancel replacement</button>
+            </section>
+          </div>
+        </dialog>
         <section class="overview-chart overview-insights" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal">
           <header class="overview-chart-heading">
             <div>
@@ -1948,6 +1973,63 @@
     "Marks Calculation": "calculator",
     "AI Tools": "sparkles"
   };
+
+  const quickActionOverviewUrl = new URL(window.location.href);
+  quickActionOverviewUrl.search = "";
+  quickActionOverviewUrl.hash = "";
+  const quickActionModuleUrl = (key) => {
+    const url = new URL(quickActionOverviewUrl);
+    url.hash = key;
+    return url.href;
+  };
+  const quickActionCatalog = [];
+  document.querySelectorAll(".sidebar .side-nav > a.nav-item").forEach((link) => {
+    const title = link.querySelector("span")?.textContent.trim();
+    if (!title || title === "System Overview") return;
+    quickActionCatalog.push({
+      id: `sidebar:${title}`,
+      title,
+      href: link.href,
+      icon: link.querySelector("[data-lucide]")?.dataset.lucide || "layout-grid"
+    });
+  });
+  moduleButtons.forEach((button) => {
+    const key = button.dataset.module;
+    const module = moduleContent[key];
+    if (!module) return;
+    const icon = button.querySelector("[data-lucide]")?.dataset.lucide || "layout-grid";
+    quickActionCatalog.push({
+      id: `module:${key}`,
+      title: module.title,
+      href: quickActionModuleUrl(key),
+      icon
+    });
+
+    const addTool = (tool, categoryTitle = "") => {
+      const route = getToolRoute(key, tool);
+      quickActionCatalog.push({
+        id: `tool:${key}:${categoryTitle}:${tool}`,
+        title: [module.title, categoryTitle, tool].filter(Boolean).join(" / "),
+        href: route ? new URL(route, quickActionOverviewUrl).href : quickActionModuleUrl(key),
+        icon: moduleCategoryIcons[categoryTitle] || icon
+      });
+    };
+
+    if (module.categories) {
+      module.categories.forEach((category) => {
+        quickActionCatalog.push({
+          id: `category:${key}:${category.title}`,
+          title: `${module.title} / ${category.title}`,
+          href: quickActionModuleUrl(key),
+          icon: moduleCategoryIcons[category.title] || icon
+        });
+        category.tools.forEach((tool) => addTool(tool, category.title));
+      });
+    } else {
+      module.tools.forEach((tool) => addTool(tool));
+    }
+  });
+  window.vapsQuickActionCatalog = quickActionCatalog;
 
   function renderModuleCategories(moduleKey, list, query = "", inWorkspace = false) {
     let visibleTools = 0;
