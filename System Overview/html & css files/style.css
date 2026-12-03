@@ -5727,6 +5727,7 @@ a.sidebar-module-button { text-decoration: none; }
 .app-shell.system-overview > .main-area:not(.show-configuration) > .welcome-hero .hero-copy h1 {
   color: #fff;
   font-size: clamp(29px, 3.9cqw, 70px);
+  font-weight: 700;
   line-height: 1.06;
   text-shadow: 0 1px 3px #00142655;
 }
