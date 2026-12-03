@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="application.css?v=register-bold-3" />
+  <link rel="stylesheet" href="application.css?v=register-preview-header" />
   <link rel="stylesheet" href="../../workspace-shell.css?v=workspace-header-5" />
   <link rel="stylesheet" href="../../site-assistant.css" />
   <link rel="stylesheet" href="../../gilroy.css?v=modules-gilroy-2" />
@@ -280,10 +280,14 @@
             <button class="btn" type="button" data-export="print"><i data-lucide="printer" aria-hidden="true"></i> Print</button>
           </div>
           <div id="report-content">
-            <img id="report-logo" src="../../assets/logo.jpg" alt="" width="64" height="64">
-            <p id="preview-school"></p>
-            <h2 id="preview-title" tabindex="-1"></h2>
-            <p class="register-report-year"><span>Academic Year</span><strong id="preview-year"></strong></p>
+            <header class="register-report-header">
+              <img id="report-logo" src="../../assets/logo.jpg" alt="" width="64" height="64">
+              <div class="register-report-heading">
+                <p id="preview-school"></p>
+                <h2 id="preview-title" tabindex="-1"></h2>
+              </div>
+              <p class="register-report-year"><span>Academic Year</span><strong id="preview-year"></strong></p>
+            </header>
             <p id="preview-meta"></p>
             <p id="preview-filters"></p>
             <div id="preview-table" tabindex="0" role="region" aria-label="Report records"></div>

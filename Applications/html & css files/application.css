@@ -794,13 +794,16 @@ button { cursor:pointer; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: center;
   gap: .35rem .65rem;
-  padding: .55rem .75rem;
-  border-left: 3px solid #6535a0;
+  margin: 0;
+  padding: .4rem .85rem;
+  border: 1px solid #e2d2f0;
+  border-radius: 999px;
   background: #f7f0fc;
 }
 
-.register-report-year strong { font-size: 1.15rem; }
+.register-report-year strong { color: #512584; font-size: 1rem; }
 
 @media print {
   .register-report-year { border: 0; padding: 0; background: transparent; }
@@ -2038,10 +2041,19 @@ button { cursor:pointer; }
 /* Preview polish */
 #register-preview .register-export { padding-bottom: 14px; border-bottom: 1px solid #efe8f5; }
 #register-preview .register-export #edit-config { margin-right: auto; }
-#report-content { padding-top: 8px; }
-#report-content #report-logo { width: auto; height: 56px; }
-#preview-school { margin: 10px 0 2px; color: #8a5123; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-#preview-title { margin: 0 0 10px; font-size: 28px; letter-spacing: -.02em; }
+.register-report-header {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-block: 18px;
+  border-bottom: 1px solid #efe8f5;
+  text-align: center;
+  break-inside: avoid;
+}
+#report-content #report-logo { width: min(100%, 265px); height: auto; }
+.register-report-heading { min-width: 0; overflow-wrap: anywhere; }
+#preview-school { margin: 0 0 3px; color: #8a5123; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+#preview-title { margin: 0; font-size: clamp(22px, 2.5vw, 28px); line-height: 1.2; letter-spacing: -.02em; }
 #preview-title:focus { outline: none; }
 #preview-meta, #preview-filters { display: inline-flex; margin: 10px 8px 12px 0; padding: 5px 11px; border-radius: 999px; background: #f6f0fc; color: #55347d; font-size: 13px; }
 #preview-filters { background: #fff3e3; color: #8a5123; }
