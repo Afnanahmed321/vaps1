@@ -25,7 +25,7 @@
   <script defer src="../../workspace-pdf-converter.js"></script>
   <script defer src="../../workspace-media-compressor.js"></script>
   <link rel="stylesheet" href="../../workspace-operations.css" />
-  <link rel="stylesheet" href="overview-cards.css?v=5" />
+  <link rel="stylesheet" href="overview-cards.css?v=10" />
   <script src="../../workspace-operations.js"></script>
 </head>
 <body>
@@ -593,20 +593,18 @@
           <header class="overview-chart-heading">
             <h2 id="recent-activities-title"><i data-lucide="activity" aria-hidden="true"></i>Recent Activities</h2>
           </header>
-          <div class="recent-activities-grid" tabindex="0" role="region" aria-label="Activity feed and totals">
-            <dl class="recent-activity-totals" aria-label="Workspace activity totals">
-              <div><dt>Calendar updates</dt><dd id="recent-calendar-update-count">0</dd></div>
-              <div><dt>Saved reports</dt><dd id="recent-saved-report-count">0</dd></div>
-            </dl>
-            <section aria-labelledby="recent-updates-title">
-              <h3 id="recent-updates-title">Latest updates</h3>
-              <ol class="recent-activities-list" id="recent-updates-list" aria-live="polite"><li>No recent updates yet.</li></ol>
-            </section>
-            <section aria-labelledby="recent-notifications-title">
-              <h3 id="recent-notifications-title" tabindex="-1">System notifications</h3>
-              <ul class="recent-activities-list" id="recent-notifications-list" aria-live="polite"><li>No notifications right now.</li></ul>
-            </section>
-          </div>
+          <dl class="recent-activity-totals" aria-label="Workspace activity totals">
+            <div><i data-lucide="calendar-check" aria-hidden="true"></i><dt>Calendar updates</dt><dd id="recent-calendar-update-count">0</dd></div>
+            <div><i data-lucide="file-check" aria-hidden="true"></i><dt>Saved reports</dt><dd id="recent-saved-report-count">0</dd></div>
+          </dl>
+          <section class="recent-activity-feed" aria-labelledby="recent-updates-title">
+            <h3 id="recent-updates-title">Latest updates</h3>
+            <ol class="recent-activities-list" id="recent-updates-list" aria-live="polite" tabindex="0"><li>No recent updates yet.</li></ol>
+          </section>
+          <section class="recent-activity-notifications" aria-labelledby="recent-notifications-title">
+            <h3 id="recent-notifications-title" tabindex="-1">System notifications</h3>
+              <ul class="recent-activities-list" id="recent-notifications-list" aria-live="polite" tabindex="0"><li>No notifications right now.</li></ul>
+          </section>
         </section>
         <section class="overview-chart important-dates" aria-labelledby="important-dates-title">
           <header class="overview-chart-heading">
@@ -625,9 +623,11 @@
                 <li><span class="important-dates-month">Jun</span><span>Investiture of School Leaders</span></li>
                 <li><span class="important-dates-month">Aug</span><span>Independence Day</span></li>
               </ul>
-              <a class="important-dates-source" href="https://www.tunbridgehs.com/calendar">Published calendar <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
+          <footer class="important-dates-footer">
+            <a class="important-dates-source" href="https://www.tunbridgehs.com/calendar">Published calendar <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </footer>
         </section>
       </div>
 

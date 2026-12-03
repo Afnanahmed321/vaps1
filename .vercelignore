@@ -1,0 +1,10 @@
+.git
+.agents
+.claude
+.vercel
+*.zip
+skills-lock.json
+**/_t.html
+.DS_Store
+.vscode
+.env*
