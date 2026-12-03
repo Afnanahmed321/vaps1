@@ -454,7 +454,7 @@
       if (!availableSections.has(key)) groups.sections.delete(key);
     }
     rows = groups.sections.size ? matching.filter((record) => groups.sections.has(sectionKey(record))) : matching;
-    get("register-sidebar-year").textContent = year ? displayYear(year) : ready ? "Select a year" : "Loading…";
+    if (get("register-sidebar-year")) get("register-sidebar-year").textContent = year ? displayYear(year) : ready ? "Select a year" : "Loading…";
     choices = {
       classes: classNames.map((name) => [name, name, classCounts.get(name) || 0]),
       sections: sections.map(([key, [name, section]]) => [
@@ -1328,7 +1328,8 @@
   };
 
   if (window.lucide) window.lucide.createIcons();
-  get("register-year-link").onclick = () => {
+  const sidebarYearLink = get("register-year-link");
+  if (sidebarYearLink) sidebarYearLink.onclick = () => {
     if (!preview.hidden) get("edit-config").click();
     get("academic-year").focus();
   };
@@ -1355,7 +1356,7 @@
     applyRole();
   }).catch(() => {
     get("academic-year").options[0].textContent = "Academic years unavailable";
-    get("register-sidebar-year").textContent = "Unavailable";
+    if (get("register-sidebar-year")) get("register-sidebar-year").textContent = "Unavailable";
     get("match-count").textContent = "Student records could not be loaded. Reload the page to try again.";
   });
 })();

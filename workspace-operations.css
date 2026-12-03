@@ -69,3 +69,254 @@
 .operations-dialog label { display: grid; gap: 5px; margin-top: 12px; font-weight: 600; }
 .operations-dialog :is(input, textarea) { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cabda8; border-radius: 7px; font: inherit; }
 .operations-dialog p { font-size: 13px; }
+
+/* ==========================================================================
+   Message draft dialog (Absence alert, Fee reminder, Event announcement)
+   Site theme: purple banner, gold title, Gilroy, themed actions
+   ========================================================================== */
+dialog.operations-dialog {
+  --site-font: "Shell Gilroy", "Gilroy", "Avenir Next", system-ui, sans-serif;
+  width: min(480px, calc(100% - 32px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e6dcf2;
+  border-radius: 22px;
+  color: #1d1030;
+  background: #fff;
+  box-shadow: 0 30px 70px -20px #2a0f4a80, 0 0 0 1px #ffffff40;
+}
+dialog.operations-dialog::backdrop { background: #1b0a3366; backdrop-filter: blur(6px); }
+dialog.operations-dialog form { display: flex; flex-direction: column; }
+
+/* Header */
+dialog.operations-dialog .ops-draft-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 18px 18px 20px;
+  overflow: hidden;
+  border-bottom: 1px solid #d5a650;
+  background:
+    url("System Overview/Assets/module-banner-wave-art.svg") right -30px center / auto 150% no-repeat,
+    linear-gradient(120deg, #6a35b0 0%, #4a1f86 45%, #2b0b4c 100%);
+  color: #fff;
+}
+dialog.operations-dialog .ops-draft-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, #ffffff2e 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+dialog.operations-dialog .ops-draft-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff40;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #ffffff33, #ffffff12);
+  color: #ffd98a;
+  box-shadow: inset 0 1px 0 #ffffff4d, 0 8px 18px #12032855;
+}
+dialog.operations-dialog .ops-draft-icon svg { width: 22px; height: 22px; }
+dialog.operations-dialog .ops-draft-heading { flex: 1; min-width: 0; }
+dialog.operations-dialog h2 {
+  margin: 0;
+  color: #ffd98a;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+dialog.operations-dialog .ops-draft-heading p { margin: 3px 0 0; color: #eadcff; font-size: 12.5px; font-weight: 500; }
+dialog.operations-dialog .ops-draft-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  background: #ffffff1a;
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s, transform .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+dialog.operations-dialog .ops-draft-close:hover { background: #ffffff33; transform: rotate(90deg); }
+dialog.operations-dialog .ops-draft-close svg { width: 18px; height: 18px; }
+
+/* Body */
+dialog.operations-dialog .ops-draft-body {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px 6px;
+  background:
+    radial-gradient(ellipse at 100% 0, #f3eafd 0, transparent 55%),
+    radial-gradient(ellipse at 0 100%, #fff1e4 0, transparent 50%),
+    #fff;
+}
+dialog.operations-dialog label.ops-field { display: grid; gap: 7px; margin: 0; font-weight: 500; }
+dialog.operations-dialog .ops-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #3d2c55;
+  font-size: 13px;
+  font-weight: 600;
+}
+dialog.operations-dialog .ops-label svg { width: 15px; height: 15px; color: #8a55d0; }
+dialog.operations-dialog .ops-count {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3eef9;
+  color: #6c4a99;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+}
+dialog.operations-dialog .ops-input { position: relative; display: block; }
+dialog.operations-dialog .ops-input svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: #a17ad8;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+dialog.operations-dialog :is(input, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e3d9ef;
+  border-radius: 12px;
+  outline: none;
+  background: #fcfaff;
+  color: #1d1030;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+dialog.operations-dialog input { height: 46px; padding: 0 14px 0 40px; letter-spacing: .02em; }
+dialog.operations-dialog textarea {
+  min-height: 112px;
+  padding: 12px 14px;
+  line-height: 1.55;
+  resize: vertical;
+  background: linear-gradient(180deg, #fff, #faf6ff);
+}
+dialog.operations-dialog :is(input, textarea)::placeholder { color: #a99dbb; font-weight: 500; }
+dialog.operations-dialog :is(input, textarea):focus,
+dialog.operations-dialog :is(input, textarea):focus-visible {
+  border-color: #8a55d0;
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 4px #8a55d024;
+}
+dialog.operations-dialog .ops-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f6dcc4;
+  border-radius: 12px;
+  background: #fff6ee;
+  color: #8a4a15;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+dialog.operations-dialog .ops-note svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: #d4621a; }
+
+/* Actions */
+dialog.operations-dialog .operations-actions {
+  gap: 10px;
+  padding: 16px 20px 20px;
+  background: #fff;
+}
+dialog.operations-dialog .operations-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s, filter .2s;
+}
+dialog.operations-dialog .operations-button svg { width: 17px; height: 17px; }
+dialog.operations-dialog .operations-button.ops-whatsapp {
+  flex: 1;
+  background: linear-gradient(135deg, #2bc46b, #128c4a);
+  color: #fff;
+  box-shadow: 0 8px 18px -6px #128c4a99;
+}
+dialog.operations-dialog .operations-button.ops-sms {
+  flex: 1;
+  border: 1px solid #d5a650;
+  background: linear-gradient(135deg, #6a35b0, #2b0b4c);
+  color: #fff;
+  box-shadow: 0 8px 18px -6px #4a1f8699;
+}
+dialog.operations-dialog .operations-button.secondary {
+  border: 1px solid #e6dcf2;
+  background: #fff;
+  color: #5b2a91;
+}
+dialog.operations-dialog .operations-button:not(.secondary)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, #ffffff55 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+dialog.operations-dialog .operations-button:hover { transform: translateY(-2px); filter: saturate(1.1); }
+dialog.operations-dialog .operations-button:not(.secondary):hover::after { transition: transform .7s ease; transform: translateX(120%); }
+dialog.operations-dialog .operations-button.secondary:hover { background: #f6f0fd; }
+dialog.operations-dialog .operations-button:active { transform: translateY(0) scale(.97); }
+dialog.operations-dialog .operations-button:focus-visible { outline: 2px solid #8a55d0; outline-offset: 2px; }
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.operations-dialog[open] { animation: ops-dialog-in .5s cubic-bezier(.2, .9, .25, 1.15); }
+  dialog.operations-dialog[open]::backdrop { animation: ops-backdrop-in .35s ease; }
+  dialog.operations-dialog[open] .ops-draft-head::after { animation: ops-sheen 1.4s .25s ease both; }
+  dialog.operations-dialog[open] .ops-draft-icon { animation: ops-icon-in .7s .1s cubic-bezier(.3, 1.6, .5, 1) both, ops-icon-float 3s 1s ease-in-out infinite; }
+  dialog.operations-dialog[open] :is(.ops-field, .ops-note, .operations-actions) { animation: ops-rise .5s cubic-bezier(.2, .85, .25, 1) both; }
+  dialog.operations-dialog[open] .ops-field:nth-child(1) { animation-delay: .12s; }
+  dialog.operations-dialog[open] .ops-field:nth-child(2) { animation-delay: .2s; }
+  dialog.operations-dialog[open] .ops-note { animation-delay: .28s; }
+  dialog.operations-dialog[open] .operations-actions { animation-delay: .34s; }
+}
+@keyframes ops-dialog-in { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+@keyframes ops-backdrop-in { from { opacity: 0; } }
+@keyframes ops-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+@keyframes ops-icon-in { from { opacity: 0; transform: scale(.3) rotate(-30deg); } }
+@keyframes ops-icon-float { 50% { transform: translateY(-3px) rotate(-4deg); } }
+@keyframes ops-rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 480px) {
+  dialog.operations-dialog .operations-actions { flex-direction: column; align-items: stretch; }
+}
+dialog.operations-dialog { width: min(520px, calc(100% - 32px)); }
+dialog.operations-dialog .ops-draft-icon svg { color: #ffd98a !important; stroke: #ffd98a !important; }
+dialog.operations-dialog .ops-draft-close svg { color: #fff !important; stroke: #fff !important; }
+dialog.operations-dialog .ops-label svg { color: #8a55d0 !important; stroke: #8a55d0 !important; }
+dialog.operations-dialog .ops-input svg { color: #a17ad8 !important; stroke: #a17ad8 !important; }
+dialog.operations-dialog .ops-note svg { color: #d4621a !important; stroke: #d4621a !important; }
+dialog.operations-dialog .operations-button:not(.secondary) svg { color: #fff !important; stroke: #fff !important; }
+dialog.operations-dialog .operations-button { white-space: nowrap; padding: 0 16px; }
+dialog.operations-dialog .operations-button.secondary { flex: none; }
