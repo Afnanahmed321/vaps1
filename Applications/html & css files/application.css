@@ -2668,37 +2668,9 @@ button { cursor:pointer; }
   #register-form .filter-footer #match-count { position: static; }
 }
 
-/* ==========================================================================
-   Three.js layers
-   ========================================================================== */
-.page-banner .register-3d-banner {
-  position: absolute;
-  inset: 0 0 0 38%;
-  z-index: 0;
-  width: 62%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  animation: register-3d-fade 1.2s ease 200ms forwards;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
-}
-.page-banner > .banner-copy { position: relative; z-index: 1; }
-@media (max-width: 760px) {
-  .page-banner .register-3d-banner { inset: 0 0 0 45%; width: 55%; opacity: .7; }
-}
-@keyframes register-3d-fade { to { opacity: 1; } }
-
+.page-banner > .banner-copy { position: relative; z-index: 3; }
 .register-3d-loader { width: 72px; height: 72px; flex: none; }
 .register-loading-card.has-3d .register-spinner { display: none; }
-
-@media print {
-  .register-3d-banner { display: none !important; }
-}
-
-/* 3D sits above the gold wave, text above everything */
-.page-banner .register-3d-banner { z-index: 1; }
-.page-banner > .banner-copy { z-index: 3; }
 
 /* ==========================================================================
    Typography system
