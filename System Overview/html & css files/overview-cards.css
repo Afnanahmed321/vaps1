@@ -338,8 +338,7 @@
 }
 .app-shell.system-overview .overview-updates-grid .recent-activity-totals > div + div dd { color: #55288a; }
 
-.app-shell.system-overview .overview-updates-grid .recent-activity-notifications,
-.app-shell.system-overview .overview-updates-grid .important-dates-footer {
+.app-shell.system-overview .overview-updates-grid .recent-activity-notifications {
   flex: none;
   margin-top: 10px;
   padding-top: 8px;
@@ -484,28 +483,6 @@
   color: #633795;
 }
 
-.app-shell.system-overview .overview-updates-grid .important-dates-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 5px 8px;
-  border: 1px solid #f3d3b8;
-  border-radius: 999px;
-  background: #fff6ee;
-  color: #b4530f;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background .2s ease, border-color .2s ease;
-}
-.app-shell.system-overview .overview-updates-grid .important-dates-source:hover {
-  border-color: #ea6a10;
-  background: #ffeddc;
-}
-.app-shell.system-overview .overview-updates-grid .important-dates-source svg { width: 14px; height: 14px; transition: transform .2s ease; }
-.app-shell.system-overview .overview-updates-grid .important-dates-source:hover svg { transform: translate(2px, -2px); }
-
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .app-shell.system-overview .overview-updates-grid .timetable-now::before {
@@ -602,8 +579,7 @@
   .recent-activity-category,
   .recent-activity-view,
   .important-dates-month,
-  .important-dates-calendar,
-  .important-dates-source
+  .important-dates-calendar
 ) { font-weight: 600 !important; }
 
 .app-shell.system-overview .overview-updates-grid :is(

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17234b" />
   <title>Master Configuration | Tunbridge High School</title>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="master.css?v=configuration-readability" />
+  <link rel="stylesheet" href="master.css?v=config-tiles-4" />
   <link rel="stylesheet" href="../../../workspace-shell.css?v=workspace-header-5" />
   <link rel="stylesheet" href="../../../site-assistant.css" />
   <link rel="stylesheet" href="../../../gilroy.css?v=modules-gilroy-2" />
@@ -146,7 +146,8 @@
         <div class="settings-column">
           <section class="settings-card" aria-labelledby="general-settings-title">
             <header class="settings-card-header">
-              <h3 id="general-settings-title">General Settings</h3>
+              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="building-2"></i></span>
+              <div class="settings-card-heading"><h3 id="general-settings-title">General Settings</h3><p>Trust, institute and academic year</p></div>
               <button class="settings-toggle" type="button" aria-label="Collapse General Settings" aria-expanded="true" aria-controls="general-settings-body"><i data-lucide="chevron-down"></i></button>
             </header>
             <div class="settings-card-body settings-fields" id="general-settings-body">
@@ -168,7 +169,9 @@
 
           <section class="settings-card" aria-labelledby="enquiry-settings-title">
             <header class="settings-card-header">
-              <h3 id="enquiry-settings-title">Enquiry &amp; Prospectus Settings</h3>
+              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="messages-square"></i></span>
+              <div class="settings-card-heading"><h3 id="enquiry-settings-title">Enquiry &amp; Prospectus Settings</h3><p>What families can request before applying</p></div>
+              <span class="settings-card-count" aria-hidden="true"></span>
               <button class="settings-toggle" type="button" aria-label="Collapse Enquiry and Prospectus Settings" aria-expanded="true" aria-controls="enquiry-settings-body"><i data-lucide="chevron-down"></i></button>
             </header>
             <div class="settings-card-body settings-checks" id="enquiry-settings-body">
@@ -180,7 +183,9 @@
 
           <section class="settings-card" aria-labelledby="registration-settings-title">
             <header class="settings-card-header">
-              <h3 id="registration-settings-title">General Registration Settings</h3>
+              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="clipboard-list"></i></span>
+              <div class="settings-card-heading"><h3 id="registration-settings-title">General Registration Settings</h3><p>Fees, notifications and application limits</p></div>
+              <span class="settings-card-count" aria-hidden="true"></span>
               <button class="settings-toggle" type="button" aria-label="Collapse General Registration Settings" aria-expanded="true" aria-controls="registration-settings-body"><i data-lucide="chevron-down"></i></button>
             </header>
             <div class="settings-card-body registration-settings" id="registration-settings-body">
@@ -208,7 +213,9 @@
         <div class="settings-column">
           <section class="settings-card" aria-labelledby="student-form-settings-title">
             <header class="settings-card-header">
-              <h3 id="student-form-settings-title">Student Application Form Settings</h3>
+              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
+              <div class="settings-card-heading"><h3 id="student-form-settings-title">Student Application Form Settings</h3><p>Fields shown on the application form</p></div>
+              <span class="settings-card-count" aria-hidden="true"></span>
               <button class="settings-toggle" type="button" aria-label="Collapse Student Application Form Settings" aria-expanded="true" aria-controls="student-form-settings-body"><i data-lucide="chevron-down"></i></button>
             </header>
             <div class="settings-card-body settings-check-columns" id="student-form-settings-body">
@@ -233,7 +240,9 @@
 
           <section class="settings-card" aria-labelledby="scheduling-settings-title">
             <header class="settings-card-header">
-              <h3 id="scheduling-settings-title">General Scheduling</h3>
+              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="calendar-clock"></i></span>
+              <div class="settings-card-heading"><h3 id="scheduling-settings-title">General Scheduling</h3><p>Tests used during admission</p></div>
+              <span class="settings-card-count" aria-hidden="true"></span>
               <button class="settings-toggle" type="button" aria-label="Collapse General Scheduling" aria-expanded="true" aria-controls="scheduling-settings-body"><i data-lucide="chevron-down"></i></button>
             </header>
             <div class="settings-card-body settings-checks" id="scheduling-settings-body">
@@ -245,7 +254,9 @@
 
           <section class="settings-card" aria-labelledby="preadmission-settings-title">
             <header class="settings-card-header">
-              <h3 id="preadmission-settings-title">Preadmission Settings</h3>
+              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="badge-check"></i></span>
+              <div class="settings-card-heading"><h3 id="preadmission-settings-title">Preadmission Settings</h3><p>How applicants move into admission</p></div>
+              <span class="settings-card-count" aria-hidden="true"></span>
               <button class="settings-toggle" type="button" aria-label="Collapse Preadmission Settings" aria-expanded="true" aria-controls="preadmission-settings-body"><i data-lucide="chevron-down"></i></button>
             </header>
             <div class="settings-card-body settings-checks" id="preadmission-settings-body">
@@ -397,9 +408,43 @@
       document.querySelector("#dialog-title").textContent = record ? "Edit General Configuration" : "Add General Configuration";
       document.querySelector("#save-record").innerHTML = '<i data-lucide="save"></i>Save';
       if (window.lucide) lucide.createIcons();
+      updateSettingCounts();
+      recordDialog.classList.remove("is-opening");
+      void recordDialog.offsetWidth;
+      recordDialog.classList.add("is-opening");
       recordDialog.showModal();
       recordForm.elements.namedItem("trust").focus();
     }
+
+    function updateSettingCounts() {
+      recordForm.querySelectorAll(".settings-card").forEach((card) => {
+        const badge = card.querySelector(".settings-card-count");
+        if (!badge) return;
+        const boxes = [...card.querySelectorAll('input[type="checkbox"]')];
+        const on = boxes.filter((box) => box.checked).length;
+        badge.textContent = `${on} of ${boxes.length} on`;
+        badge.classList.toggle("has-on", on > 0);
+      });
+    }
+    recordForm.addEventListener("change", (event) => {
+      updateSettingCounts();
+      const tile = event.target.closest(".setting-option");
+      if (tile) {
+        tile.classList.remove("just-toggled");
+        void tile.offsetWidth;
+        tile.classList.add("just-toggled");
+        const badge = tile.closest(".settings-card")?.querySelector(".settings-card-count");
+        if (badge) { badge.classList.remove("is-bumped"); void badge.offsetWidth; badge.classList.add("is-bumped"); }
+      }
+    });
+    recordForm.querySelectorAll(".settings-card").forEach((card, cardIndex) => {
+      card.style.setProperty("--card-i", cardIndex);
+      card.querySelectorAll(".setting-option, .number-setting, .form-field").forEach((tile, tileIndex) => tile.style.setProperty("--i", tileIndex));
+    });
+    document.querySelectorAll(".settings-toggle").forEach((button) => button.addEventListener("click", () => {
+      const body = document.getElementById(button.getAttribute("aria-controls"));
+      if (!body.hidden) { body.classList.remove("is-revealing"); void body.offsetWidth; body.classList.add("is-revealing"); }
+    }));
 
     document.querySelector("#add-record").addEventListener("click", () => openRecordDialog());
     document.querySelector("#close-dialog").addEventListener("click", () => recordDialog.close());

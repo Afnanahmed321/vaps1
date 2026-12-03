@@ -4204,17 +4204,6 @@ a.ai-edge-app { text-decoration: none; }
 .important-dates-calendar:hover { background: #eee0ff; }
 .important-dates-calendar:focus-visible { outline: 2px solid #7646b6; outline-offset: 2px; }
 
-.important-dates-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 9px;
-  color: #563188;
-  font-size: 12px;
-}
-
-.important-dates-source svg { width: 13px; height: 13px; }
-
 .timetable-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6494,7 +6483,6 @@ a.sidebar-module-button { text-decoration: none; }
   box-shadow: inset 0 1px 1px #fff, 0 2px 5px #96551e13;
 }
 
-.system-overview .overview-updates-grid .important-dates-source { margin-top: 12px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .overview-updates-grid > .workspace-chart-entered {

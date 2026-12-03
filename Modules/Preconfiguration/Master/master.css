@@ -1627,3 +1627,434 @@ select:focus-visible {
     font-size: 14px;
   }
 }
+
+/* ==========================================================================
+   General Configuration dialog: themed cards, toggle tiles, compact layout
+   ========================================================================== */
+@font-face {
+  font-family: "Master Gilroy Bold";
+  src: local("Gilroy Bold"), local("Gilroy-Bold"), url("../../../assets/fonts/Gilroy-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+#record-dialog .settings-layout {
+  gap: 18px;
+  padding: 20px 22px 24px;
+  background:
+    radial-gradient(ellipse at 0 0, #f1e8fd 0, transparent 46%),
+    radial-gradient(ellipse at 100% 100%, #fdeedf 0, transparent 44%),
+    #f8f6fb;
+}
+#record-dialog .settings-column { gap: 18px; }
+
+/* Card accents */
+#record-dialog .settings-card {
+  --accent: #5b2a91;
+  --accent-soft: #f3ecfc;
+  --accent-line: #e3d6f5;
+  border: 1px solid #ebe4f3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px #2a10450a, 0 10px 26px #2a104512;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+#record-dialog .settings-card:hover { box-shadow: 0 1px 2px #2a10450d, 0 14px 32px #2a10451c; }
+#record-dialog .settings-card[aria-labelledby="enquiry-settings-title"],
+#record-dialog .settings-card[aria-labelledby="scheduling-settings-title"] {
+  --accent: #c25e12; --accent-soft: #fff2e6; --accent-line: #f6dcc4;
+}
+#record-dialog .settings-card[aria-labelledby="registration-settings-title"] {
+  --accent: #17725a; --accent-soft: #e8f6f0; --accent-line: #cbe9dc;
+}
+#record-dialog .settings-card[aria-labelledby="preadmission-settings-title"] {
+  --accent: #2f5fa8; --accent-soft: #eaf1fc; --accent-line: #d2e0f6;
+}
+
+/* Card header */
+#record-dialog .settings-card-header {
+  min-height: 0;
+  gap: 12px;
+  padding: 14px 16px 14px 16px;
+  border-bottom: 1px solid #f0ebf6;
+  background: linear-gradient(100deg, var(--accent-soft), #fff 70%);
+}
+#record-dialog .settings-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-line), 0 4px 10px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+#record-dialog .settings-card-icon svg { width: 19px; height: 19px; }
+#record-dialog .settings-card-heading { flex: 1; min-width: 0; }
+#record-dialog .settings-card-header h3 {
+  padding: 0;
+  border: 0;
+  color: #1d1030 !important;
+  font-family: "Master Gilroy Bold", "Gilroy", sans-serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+#record-dialog .settings-card-heading p {
+  margin: 2px 0 0;
+  color: #7a6e8f;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+#record-dialog .settings-card-count {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f4f1f8;
+  color: #8a7ea0;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+#record-dialog .settings-card-count.has-on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-line); }
+#record-dialog .settings-toggle {
+  width: 34px;
+  height: 34px;
+  border-color: #ece6f3;
+  border-radius: 11px;
+  color: var(--accent);
+  box-shadow: none;
+}
+#record-dialog .settings-toggle:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+
+/* Card body */
+#record-dialog .settings-card-body { padding: 14px 16px 16px; }
+#record-dialog .settings-fields { gap: 14px 14px; }
+#record-dialog .form-field { gap: 6px; color: #4a3d5e; font-size: 13px; font-weight: 600; }
+#record-dialog .form-field input,
+#record-dialog .form-field select {
+  height: 42px;
+  border-color: #e6e0ee;
+  background: #fcfbfe;
+  font-weight: 500;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#record-dialog .form-field input:focus,
+#record-dialog .form-field select:focus {
+  border-color: #8a5bd0;
+  background: #fff;
+  box-shadow: 0 0 0 3px #8a5bd01f;
+}
+
+/* Option tiles in a responsive grid */
+#record-dialog .settings-checks,
+#record-dialog .settings-check-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+#record-dialog .settings-check-columns > .settings-checks { display: contents; }
+
+#record-dialog .setting-option {
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid #ece6f3;
+  border-radius: 12px;
+  background: #fcfbfe;
+  color: #2c2140;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
+}
+#record-dialog .setting-option:hover {
+  border-color: var(--accent-line);
+  background: #fff;
+  box-shadow: 0 4px 12px #2a104512;
+  transform: translateY(-1px);
+}
+#record-dialog .setting-option > span { order: 0; }
+#record-dialog .setting-option:has(input:checked) {
+  border-color: var(--accent-line);
+  background: linear-gradient(100deg, var(--accent-soft), #fff 85%);
+  color: #1d1030;
+}
+
+/* Checkbox → switch */
+#record-dialog .setting-option input {
+  order: 1;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  display: block;
+  border: 0;
+  border-radius: 999px;
+  background: #ddd5e8;
+  transition: background .25s ease;
+}
+#record-dialog .setting-option input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #2a104540;
+  transform: none !important;
+  transition: left .25s cubic-bezier(.3, 1.4, .5, 1);
+}
+#record-dialog .setting-option input:checked {
+  border: 0;
+  background: var(--accent);
+}
+#record-dialog .setting-option input:checked::after {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  left: 17px;
+}
+#record-dialog .setting-option input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Registration: grouped parent + sub-options */
+#record-dialog .registration-settings { gap: 10px; }
+#record-dialog .nested-settings {
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #edf3f0;
+  border-radius: 14px;
+  background: #f8fbfa;
+}
+#record-dialog .nested-settings > .setting-option { background: #fff; }
+#record-dialog .nested-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  margin: 0 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px dashed var(--accent-line);
+}
+#record-dialog .nested-options .setting-option { min-height: 40px; font-size: 13px; }
+
+/* Number rows */
+#record-dialog .number-setting {
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 14px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid #ece6f3;
+  border-radius: 12px;
+  background: #fcfbfe;
+  color: #2c2140;
+  font-size: 13px;
+  font-weight: 500;
+}
+#record-dialog .number-setting input {
+  width: 84px;
+  height: 36px;
+  border-color: var(--accent-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+}
+#record-dialog .number-setting input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
+
+/* Footer */
+#record-dialog .settings-actions { background: #fff; border-top-color: #efe9f5; }
+
+@media (prefers-reduced-motion: reduce) {
+  #record-dialog :is(.setting-option, .setting-option input, .setting-option input::after, .settings-card) { transition: none; }
+}
+@media (max-width: 860px) {
+  #record-dialog .settings-card-heading p { display: none; }
+}
+
+/* ==========================================================================
+   v3: compact + colourful + motion
+   ========================================================================== */
+#record-dialog .settings-layout { gap: 14px; padding: 14px 16px 18px; }
+#record-dialog .settings-column { gap: 14px; }
+#record-dialog .settings-card { border-radius: 16px; border-color: color-mix(in srgb, var(--accent) 14%, #ece6f3); }
+
+/* Header: coloured band with moving sheen */
+#record-dialog .settings-card-header {
+  position: relative;
+  overflow: hidden;
+  gap: 10px;
+  padding: 9px 10px 9px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, white);
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent) 16%, white) 0%, var(--accent-soft) 45%, #fff 100%);
+}
+#record-dialog .settings-card-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, #ffffffb3 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+#record-dialog .settings-card:hover .settings-card-header::after { animation: cfg-sheen 1.1s ease; }
+#record-dialog .settings-card-header::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 45%, #f0b45a));
+}
+#record-dialog .settings-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 70%, white), var(--accent));
+  color: #fff;
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 #ffffff55;
+}
+#record-dialog .settings-card-icon svg { width: 16px; height: 16px; }
+#record-dialog .settings-card:hover .settings-card-icon { animation: cfg-wiggle .7s ease; }
+#record-dialog .settings-card-header h3 { font-size: 14.5px; }
+#record-dialog .settings-card-heading p { margin-top: 1px; font-size: 11.5px; color: color-mix(in srgb, var(--accent) 45%, #6b5f80); }
+#record-dialog .settings-card-count {
+  padding: 3px 9px;
+  background: #fff;
+  color: color-mix(in srgb, var(--accent) 55%, #8a7ea0);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, white);
+  font-size: 11px;
+}
+#record-dialog .settings-card-count.has-on {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 75%, white), var(--accent));
+  color: #fff;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+#record-dialog .settings-card-count.is-bumped { animation: cfg-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+#record-dialog .settings-toggle { width: 30px; height: 30px; border-radius: 9px; background: #ffffffcc; }
+#record-dialog .settings-toggle svg { width: 16px; height: 16px; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+
+/* Body */
+#record-dialog .settings-card-body { padding: 10px 12px 12px; }
+#record-dialog .settings-fields { gap: 8px 10px; }
+#record-dialog .form-field { gap: 4px; font-size: 12px; }
+#record-dialog .form-field input,
+#record-dialog .form-field select { height: 36px; border-radius: 10px; font-size: 13px; }
+#record-dialog .settings-card-body.is-revealing { animation: cfg-reveal .45s cubic-bezier(.2, .8, .25, 1); }
+
+/* Tiles: 3-up, compact, tinted with an accent bar */
+#record-dialog .settings-checks,
+#record-dialog .settings-check-columns {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+#record-dialog .setting-option {
+  overflow: hidden;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, white);
+  border-radius: 10px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 6%, white), #fff);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+#record-dialog .setting-option::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: color-mix(in srgb, var(--accent) 45%, white);
+  transition: top .3s, bottom .3s, background .3s;
+}
+#record-dialog .setting-option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, #ffffff8c 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+#record-dialog .setting-option:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, white);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateY(-2px);
+}
+#record-dialog .setting-option:hover::before { top: 0; bottom: 0; background: var(--accent); }
+
+#record-dialog .setting-option:has(input:checked) {
+  border-color: transparent;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--accent) 78%, white), var(--accent));
+  color: #fff;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+#record-dialog .setting-option:has(input:checked)::before { background: #ffffffb3; }
+#record-dialog .setting-option.just-toggled::after { animation: cfg-sheen .8s ease; }
+#record-dialog .setting-option.just-toggled { animation: cfg-tile-pulse .55s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* Switch: smaller, white on coloured tiles */
+#record-dialog .setting-option input { width: 30px; height: 17px; background: color-mix(in srgb, var(--accent) 20%, #ddd5e8); }
+#record-dialog .setting-option input::after { top: 2.5px; left: 2.5px; width: 12px; height: 12px; }
+#record-dialog .setting-option input:checked { background: #ffffff59; box-shadow: inset 0 0 0 1px #ffffff80; }
+#record-dialog .setting-option input:checked::after { left: 15.5px; width: 12px; height: 12px; }
+#record-dialog .setting-option.just-toggled input::after { animation: cfg-knob .45s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* Registration grouping */
+#record-dialog .registration-settings { gap: 6px; }
+#record-dialog .nested-settings { gap: 6px; padding: 6px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 5%, white); border-color: color-mix(in srgb, var(--accent) 12%, white); }
+#record-dialog .nested-options { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin-left: 8px; padding-left: 8px; }
+#record-dialog .nested-options .setting-option { min-height: 32px; font-size: 12px; }
+#record-dialog .number-setting {
+  grid-template-columns: minmax(0, 1fr) 70px;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 10px;
+  border-color: color-mix(in srgb, var(--accent) 12%, white);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 6%, white), #fff);
+  font-size: 12.5px;
+}
+#record-dialog .number-setting input { width: 70px; height: 30px; border-radius: 8px; }
+
+/* Entrance: cards rise, tiles cascade */
+@media (prefers-reduced-motion: no-preference) {
+  #record-dialog.is-opening[open] .settings-card {
+    animation: cfg-card-in .6s cubic-bezier(.2, .85, .25, 1.1) both;
+    animation-delay: calc(var(--card-i, 0) * 70ms + 80ms);
+  }
+  #record-dialog.is-opening[open] :is(.setting-option, .number-setting, .form-field) {
+    animation: cfg-tile-in .5s cubic-bezier(.2, .9, .3, 1.25) both;
+    animation-delay: calc(var(--card-i, 0) * 70ms + var(--i, 0) * 28ms + 220ms);
+  }
+  #record-dialog.is-opening[open] .settings-card-icon {
+    animation: cfg-icon-in .7s cubic-bezier(.3, 1.6, .5, 1) both;
+    animation-delay: calc(var(--card-i, 0) * 70ms + 200ms);
+  }
+  #record-dialog.is-opening[open] .settings-card-header::after {
+    animation: cfg-sheen 1.2s ease both;
+    animation-delay: calc(var(--card-i, 0) * 90ms + 350ms);
+  }
+}
+
+@keyframes cfg-card-in { from { opacity: 0; transform: translateY(22px) scale(.96); } }
+@keyframes cfg-tile-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+@keyframes cfg-icon-in { from { opacity: 0; transform: scale(.3) rotate(-40deg); } }
+@keyframes cfg-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+@keyframes cfg-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.08); } 50% { transform: rotate(9deg) scale(1.08); } 75% { transform: rotate(-4deg); } }
+@keyframes cfg-pop { 40% { transform: scale(1.25); } }
+@keyframes cfg-tile-pulse { 0% { transform: scale(1); } 35% { transform: scale(.95); } 70% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes cfg-knob { 50% { width: 17px; } }
+@keyframes cfg-reveal { from { opacity: 0; transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #record-dialog *, #record-dialog *::before, #record-dialog *::after { animation: none !important; }
+}
+#record-dialog .settings-card-icon svg { color: #fff !important; stroke: #fff !important; }
+#record-dialog #preadmission-settings-body { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
