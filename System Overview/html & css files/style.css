@@ -171,20 +171,6 @@ button {
   z-index: 2;
 }
 
-#overview-academic-year {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.academic-year:has(#overview-academic-year:focus-visible) {
-  outline: 2px solid #ffce87;
-  outline-offset: 2px;
-}
-
 .academic-year > svg:first-child {
   width: 38px;
   height: 38px;

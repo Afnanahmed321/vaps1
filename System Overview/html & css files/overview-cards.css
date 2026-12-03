@@ -342,6 +342,7 @@
 .app-shell.system-overview .overview-updates-grid .recent-activities-list {
   position: relative;
   gap: 6px;
+  align-content: start;
 }
 .app-shell.system-overview .overview-updates-grid .recent-activities-list:has(.recent-activity-marker)::before {
   content: "";
@@ -428,7 +429,14 @@
 /* ==========================================================================
    Important Dates
    ========================================================================== */
-.app-shell.system-overview .overview-updates-grid .important-dates-list { gap: 6px; }
+.app-shell.system-overview .overview-updates-grid .important-dates-list {
+  gap: 6px;
+  align-content: start;
+}
+
+.app-shell.system-overview .overview-updates-grid .important-dates h3.important-dates-sample-heading {
+  margin-top: 14px;
+}
 
 .app-shell.system-overview .overview-updates-grid .important-dates-list li {
   grid-template-columns: minmax(42px, 56px) minmax(0, 1fr);
@@ -1102,3 +1110,152 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   font-weight: 700 !important;
   font-synthesis: none;
 }
+
+/* ==========================================================================
+   Important Dates: calendar-page date chip, weekday line, countdown pill
+   ========================================================================== */
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.has-date {
+  --page-top: linear-gradient(135deg, #f08a3c, #d4621a);
+  --page-ink: #b4520f;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid #f3e6da;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #fffaf5, #fff 70%);
+  position: relative;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.has-date:nth-child(3n + 2) {
+  --page-top: linear-gradient(135deg, #8d5bd6, #5b2a91);
+  --page-ink: #5b2a91;
+  border-color: #ece3f7;
+  background: linear-gradient(100deg, #faf6ff, #fff 70%);
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.has-date:nth-child(3n) {
+  --page-top: linear-gradient(135deg, #2f9a7a, #17725a);
+  --page-ink: #17725a;
+  border-color: #dcefe7;
+  background: linear-gradient(100deg, #f4fbf8, #fff 70%);
+}
+
+/* Calendar page */
+.app-shell.system-overview .overview-updates-grid .important-dates-page {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  width: 48px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 10px !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 1px #00000010, 0 4px 10px #3a1e5a1c !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  transition: transform .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-page b {
+  display: block;
+  padding: 3px 0 2px;
+  background: var(--page-top);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600 !important;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-page strong {
+  display: block;
+  padding: 2px 0 4px;
+  color: var(--page-ink);
+  font-size: 19px;
+  font-weight: 600 !important;
+  line-height: 1.1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* binder rings */
+.app-shell.system-overview .overview-updates-grid .important-dates-page::before,
+.app-shell.system-overview .overview-updates-grid .important-dates-page::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffffb3;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-page::before { left: 8px; }
+.app-shell.system-overview .overview-updates-grid .important-dates-page::after { right: 8px; }
+
+/* Title + when line */
+.app-shell.system-overview .overview-updates-grid .important-dates-title {
+  display: flex !important;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #85799a;
+  font-size: 11.5px;
+  font-weight: 500 !important;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f3eef9;
+  color: #6c4a99;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-count.is-soon { background: #fff0e2; color: #b4520f; }
+.app-shell.system-overview .overview-updates-grid .important-dates-count.is-now { background: linear-gradient(135deg, #f08a3c, #d4621a); color: #fff; }
+.app-shell.system-overview .overview-updates-grid .important-dates-count.is-past { background: #f1f1f3; color: #9a95a3; }
+
+/* Hover */
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.has-date:hover .important-dates-page { transform: rotate(-6deg) scale(1.06); }
+
+/* Next event highlight */
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.is-next {
+  border-color: #f5b98a;
+  background: linear-gradient(100deg, #fff1e4, #fff 75%);
+  box-shadow: 0 8px 18px -10px #e0782c88;
+}
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.is-next::after {
+  content: "Next up";
+  position: absolute;
+  top: -7px;
+  right: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f08a3c, #d4621a);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 8px #d4621a55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell.system-overview .overview-updates-grid .important-dates-list li.is-next .important-dates-page {
+    animation: dates-page-bob 2.4s ease-in-out infinite;
+  }
+  .app-shell.system-overview .overview-updates-grid .important-dates-list li.is-next::after {
+    animation: dates-next-glow 2s ease-in-out infinite;
+  }
+}
+@keyframes dates-page-bob { 50% { transform: translateY(-2px) rotate(-3deg); } }
+@keyframes dates-next-glow { 50% { box-shadow: 0 3px 14px #f08a3ccc; } }

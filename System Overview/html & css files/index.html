@@ -7,17 +7,15 @@
   <title>Tunbridge High School | System Overview</title>
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=overview-year-picker" />
-  <script defer src="../../Modules/Admission/Masters/admission-options.js"></script>
-  <script defer src="./academic-year-picker.js"></script>
+  <link rel="stylesheet" href="style.css?v=overview-sidebar" />
   <script defer src="./quick-actions.js?v=scrollable-picker"></script>
   <script defer src="./insights-orb.js?v=motion"></script>
   <link rel="stylesheet" href="../../workspace-shell.css?v=workspace-header-5" />
   <link rel="stylesheet" href="../../gilroy.css?v=modules-gilroy-2" />
   <script defer src="../../workspace-roles.js?v=performance-first"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
-  <script defer src="../../workspace-activity.js?v=notification-dialog"></script>
-  <script defer src="../../workspace-calendar.js?v=quick-calendar"></script>
+  <script defer src="../../workspace-activity.js?v=sample-updates"></script>
+  <script defer src="../../workspace-calendar.js?v=dated-events-1"></script>
   <script defer src="../../workspace-banner-title.js" data-workspace-banner-title></script>
   <script defer src="../../workspace-record-assistant.js?v=query-cards"></script>
   <script defer src="../../workspace-whatsapp.js"></script>
@@ -27,7 +25,7 @@
   <script defer src="../../workspace-pdf-converter.js"></script>
   <script defer src="../../workspace-media-compressor.js"></script>
   <link rel="stylesheet" href="../../workspace-operations.css" />
-  <link rel="stylesheet" href="overview-cards.css?v=20" />
+  <link rel="stylesheet" href="overview-cards.css?v=23" />
   <script src="../../workspace-operations.js"></script>
 </head>
 <body>
@@ -51,20 +49,6 @@
       </button>
       <div class="sidebar-modules" id="sidebar-modules" hidden></div>
     </nav>
-
-    <div class="academic-year">
-      <i data-lucide="calendar-days" aria-hidden="true"></i>
-      <span aria-hidden="true">
-        <small>Academic Year</small>
-        <strong>2026 – 2027</strong>
-      </span>
-      <i class="year-chevron" data-lucide="chevron-down" aria-hidden="true"></i>
-      <select id="overview-academic-year" aria-label="Academic Year">
-        <option value="2026-2027">2026 – 2027</option>
-        <option value="2025-2026">2025 – 2026</option>
-        <option value="2024-2025">2024 – 2025</option>
-      </select>
-    </div>
 
     <div class="sidebar-waves" aria-hidden="true"><span></span><span></span></div>
   </aside>
@@ -201,9 +185,6 @@
         welcomeDate.textContent = today.toLocaleDateString("en-GB", {
           timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric"
         });
-        const academicYear = document.querySelector(".academic-year strong")?.textContent.trim();
-        if (academicYear) document.getElementById("welcome-academic-year").textContent = academicYear;
-
         if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
 
         function typeBannerText(element, start, interval) {
@@ -615,12 +596,18 @@
             <div id="important-dates-published">
               <h3>Published annual events</h3>
               <ul class="important-dates-list">
-                <li><span class="important-dates-month">Dec</span><span>Founder’s Day</span></li>
-                <li><span class="important-dates-month">Jan</span><span>Tunbridge Day</span></li>
-                <li><span class="important-dates-month">Feb</span><span>Valedictory (Graduation)</span></li>
-                <li><span class="important-dates-month">Apr</span><span>Annual Speech and Prize Day</span></li>
-                <li><span class="important-dates-month">Jun</span><span>Investiture of School Leaders</span></li>
-                <li><span class="important-dates-month">Aug</span><span>Independence Day</span></li>
+                <li data-date="2026-12-12"><span class="important-dates-month">Dec</span><span>Founder’s Day</span></li>
+                <li data-date="2027-01-22"><span class="important-dates-month">Jan</span><span>Tunbridge Day</span></li>
+                <li data-date="2027-02-26"><span class="important-dates-month">Feb</span><span>Valedictory (Graduation)</span></li>
+                <li data-date="2027-04-10"><span class="important-dates-month">Apr</span><span>Annual Speech and Prize Day</span></li>
+                <li data-date="2027-06-18"><span class="important-dates-month">Jun</span><span>Investiture of School Leaders</span></li>
+                <li data-date="2027-08-15"><span class="important-dates-month">Aug</span><span>Independence Day</span></li>
+              </ul>
+              <h3 class="important-dates-sample-heading">Sample events</h3>
+              <ul class="important-dates-list">
+                <li data-date="2027-09-17"><span class="important-dates-month">Sep</span><span>Science Exhibition</span></li>
+                <li data-date="2027-10-08"><span class="important-dates-month">Oct</span><span>School Sports Day</span></li>
+                <li data-date="2027-11-12"><span class="important-dates-month">Nov</span><span>School Club Showcase</span></li>
               </ul>
             </div>
           </div>

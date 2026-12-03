@@ -14,7 +14,10 @@
   const announcements = [
     { title: "Annual Day — rehearsal schedule", displayTime: "Published today", date: "2026-11-24" },
     { title: "Unit Test timetable — Classes VI–X", displayTime: "2 days ago", date: "2026-11-22" },
-    { title: "Library renovation complete", displayTime: "Last week", date: "2026-11-17" }
+    { title: "Library renovation complete", displayTime: "Last week", date: "2026-11-17" },
+    { title: "Science exhibition registration", displayTime: "Sample update", date: "2026-11-16" },
+    { title: "Sports Day practice schedule", displayTime: "Sample update", date: "2026-11-15" },
+    { title: "School club meeting dates", displayTime: "Sample update", date: "2026-11-14" }
   ];
   const formatTimestamp = new Intl.DateTimeFormat("en-IN", {
     dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata"

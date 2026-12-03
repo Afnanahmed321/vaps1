@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17234b" />
   <title>Master Configuration | Tunbridge High School</title>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="master.css?v=config-tiles-4" />
+  <link rel="stylesheet" href="master.css?v=registration-setting-labels" />
   <link rel="stylesheet" href="../../../workspace-shell.css?v=workspace-header-5" />
   <link rel="stylesheet" href="../../../site-assistant.css" />
   <link rel="stylesheet" href="../../../gilroy.css?v=modules-gilroy-2" />
@@ -190,20 +190,20 @@
             </header>
             <div class="settings-card-body registration-settings" id="registration-settings-body">
               <div class="nested-settings">
-                <label class="setting-option"><input type="checkbox" name="prospectusFee"><span>Prospectus Fee</span></label>
+                <p class="registration-setting-label">Prospectus Fee</p>
                 <div class="nested-options">
                   <label class="setting-option"><input type="checkbox" name="registrationSms"><span>Registration SMS</span></label>
                   <label class="setting-option"><input type="checkbox" name="registrationEmail"><span>Registration Email</span></label>
                 </div>
               </div>
               <div class="nested-settings">
-                <label class="setting-option"><input type="checkbox" name="applicationFeeApplicable"><span>Application Fee Applicable</span></label>
+                <p class="registration-setting-label">Application Fee Applicable</p>
                 <div class="nested-options">
                   <label class="setting-option"><input type="checkbox" name="applicationSms"><span>Application SMS</span></label>
                   <label class="setting-option"><input type="checkbox" name="applicationEmail"><span>Application Email</span></label>
                 </div>
               </div>
-              <label class="setting-option"><input type="checkbox" name="healthCertificateApplicable"><span>Health Certificate Applicable</span></label>
+              <p class="registration-setting-label">Health Certificate Applicable</p>
               <label class="number-setting"><span>Maximum application can be filled by a user per class for this year:</span><input type="number" name="maxApplications" value="1" min="1" step="1" required aria-label="Maximum applications per user per class" /></label>
               <label class="number-setting"><span>Increment Application No. By:</span><input type="number" name="applicationNumberIncrement" value="0" min="0" step="1" required aria-label="Application number increment" /></label>
             </div>
@@ -422,7 +422,7 @@
         if (!badge) return;
         const boxes = [...card.querySelectorAll('input[type="checkbox"]')];
         const on = boxes.filter((box) => box.checked).length;
-        badge.textContent = `${on} of ${boxes.length} on`;
+        badge.textContent = `${on} of ${boxes.length}`;
         badge.classList.toggle("has-on", on > 0);
       });
     }
@@ -490,6 +490,7 @@
           showToast("This configuration is no longer available. Refresh and try again.");
           return;
         }
+        settings.options = { ...record.settings?.options, ...settings.options };
         Object.assign(record, { trust, institute, academicYear, settings });
         showToast("Settings updated.");
       } else {

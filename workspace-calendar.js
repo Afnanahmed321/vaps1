@@ -51,6 +51,51 @@
     return item;
   }
 
+  const weekdayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const shortMonth = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+
+  function countdown(iso) {
+    const diff = Math.round((Date.parse(iso) - Date.parse(today)) / 86400000);
+    if (diff < 0) return { text: "Completed", tone: "past" };
+    if (diff === 0) return { text: "Today", tone: "now" };
+    if (diff === 1) return { text: "Tomorrow", tone: "now" };
+    if (diff < 14) return { text: `In ${diff} days`, tone: "soon" };
+    if (diff < 60) return { text: `In ${Math.round(diff / 7)} weeks`, tone: "later" };
+    return { text: `In ${Math.round(diff / 30.4)} months`, tone: "later" };
+  }
+
+  // Calendar-page chip + weekday/date line + countdown pill
+  function decorateDateItem(item, iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+    const date = new Date(iso);
+    const chip = element("time", "", "important-dates-month important-dates-page");
+    chip.dateTime = iso;
+    chip.append(element("b", shortMonth.format(date)), element("strong", String(date.getUTCDate()).padStart(2, "0")));
+    const old = item.querySelector(".important-dates-month");
+    if (old) old.replaceWith(chip); else item.prepend(chip);
+    const label = item.querySelector(":scope > span");
+    if (label && !label.querySelector(".important-dates-when")) {
+      const when = element("span", "", "important-dates-when");
+      const { text, tone } = countdown(iso);
+      when.append(element("span", weekdayFormat.format(date)), element("em", text, `important-dates-count is-${tone}`));
+      label.classList.add("important-dates-title");
+      label.append(when);
+    }
+    item.classList.add("has-date");
+  }
+
+  function markNextEvent() {
+    document.querySelectorAll(".important-dates-list li.is-next").forEach((item) => item.classList.remove("is-next"));
+    const visible = [...document.querySelectorAll(".important-dates-list:not([hidden]) li.has-date, #important-dates-published:not([hidden]) li.has-date")];
+    const upcoming = visible
+      .map((item) => ({ item, iso: item.querySelector("time")?.dateTime }))
+      .filter(({ iso }) => iso && iso >= today)
+      .sort((a, b) => a.iso.localeCompare(b.iso))[0];
+    upcoming?.item.classList.add("is-next");
+  }
+
+  document.querySelectorAll("#important-dates-published li[data-date]").forEach((item) => decorateDateItem(item, item.dataset.date));
+
   function renderUpcoming() {
     const list = document.getElementById("important-dates-upcoming");
     if (!list) return;
@@ -61,13 +106,13 @@
     published.hidden = next.length > 0;
     list.replaceChildren(...next.map((event) => {
       const item = element("li");
-      const date = element("time", dateLabel(event.date), "important-dates-month");
-      date.dateTime = event.date;
       const label = element("span", event.title);
       if (event.type) label.append(element("small", eventTypes[event.type], "school-calendar-sample"));
-      item.append(date, label);
+      item.append(label);
+      decorateDateItem(item, event.date);
       return item;
     }));
+    markNextEvent();
   }
 
   function showEditor(date, event, trigger) {

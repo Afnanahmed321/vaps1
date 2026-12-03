@@ -1835,7 +1835,13 @@ select:focus-visible {
   border-radius: 14px;
   background: #f8fbfa;
 }
-#record-dialog .nested-settings > .setting-option { background: #fff; }
+#record-dialog .registration-setting-label {
+  margin: 0;
+  padding: 6px 8px;
+  color: #20283e;
+  font-size: 15px;
+  font-weight: 600;
+}
 #record-dialog .nested-options {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
