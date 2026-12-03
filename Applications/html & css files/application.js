@@ -3,6 +3,13 @@
   const options = window.AdmissionOptions;
   const form = get("register-form");
   const preview = get("register-preview");
+  const mainArea = form.closest(".main-area");
+  const resetScrollPosition = () => {
+    if (mainArea) mainArea.scrollTop = 0;
+    window.scrollTo(0, 0);
+  };
+  resetScrollPosition();
+  window.addEventListener("pageshow", resetScrollPosition);
   const status = (record) => {
     const value = String(record.status || "active").trim().toLowerCase();
     return {
@@ -37,7 +44,10 @@
   const config = new Map();
   const custom = new Map();
   const control = (id) => get(id).value;
-  const message = (value) => { get("form-message").textContent = value; };
+  const message = (value, type = "info") => {
+    get("form-message").textContent = value;
+    if (value) toast(value, type);
+  };
   const wizardPanels = [...form.querySelectorAll("[data-wizard-step]")];
   const wizardItems = [...get("register-stepper").querySelectorAll("li")];
   const wizardNames = ["Students", "Report fields", "Layout", "Templates"];
@@ -50,7 +60,25 @@
   const displayYear = (year) => year.replace("-", " – ");
   const registerSections = ["A", "B", "C"];
   const demoClassNames = "I|II|III|IV|V|VI|VII|VIII|IX|X".split("|");
-  const demoFirstNames = ["Aarav", "Mira", "Kabir", "Anaya", "Ishaan", "Tara", "Vihaan", "Diya", "Arjun", "Nila"];
+  const demoGirls = ["Aanya", "Diya", "Saanvi", "Myra", "Ira", "Kiara", "Anika", "Riya", "Navya", "Tara", "Meera", "Zara", "Aditi", "Prisha", "Sara", "Nila", "Ishita", "Fatima"];
+  const demoBoys = ["Aarav", "Vihaan", "Kabir", "Arjun", "Reyansh", "Ishaan", "Rohan", "Vivaan", "Aditya", "Dhruv", "Krish", "Ayaan", "Yash", "Karthik", "Rahul", "Imran", "Neil", "Om"];
+  const demoSurnames = ["Sharma", "Iyer", "Reddy", "Khan", "Nair", "Patel", "Menon", "Gowda", "Rao", "Shetty", "Das", "Kulkarni", "Joseph", "Hegde", "Verma", "Pillai"];
+  const demoFathers = ["Rajesh", "Suresh", "Anil", "Mohammed", "Vikram", "Prakash", "Sanjay", "Manoj", "Ravi", "Deepak", "Arvind", "Kiran"];
+  const demoMothers = ["Priya", "Lakshmi", "Anjali", "Ayesha", "Kavya", "Sunita", "Deepa", "Rekha", "Shalini", "Pooja", "Divya", "Meena"];
+  const demoAreas = [["12 Lavelle Road", "Bengaluru"], ["44 Indiranagar 2nd Stage", "Bengaluru"], ["7 Jayanagar 4th Block", "Bengaluru"], ["19 Whitefield Main Road", "Bengaluru"], ["3 Koramangala 5th Block", "Bengaluru"], ["88 Malleshwaram 8th Cross", "Bengaluru"], ["21 HSR Layout Sector 2", "Bengaluru"], ["5 Basavanagudi Bull Temple Road", "Bengaluru"]];
+  const classStage = (name) => {
+    const index = classOrder.indexOf(name);
+    if (index < 0) return "other";
+    return index < 3 ? "pre" : index < 8 ? "primary" : index < 11 ? "middle" : index < 13 ? "high" : "senior";
+  };
+  const stageLabels = { pre: "Pre-primary", primary: "Primary", middle: "Middle", high: "High", senior: "Senior", other: "Class" };
+  const fieldGroups = [
+    ["Student identity", "id-card", ["name", "admissionNo", "registrationNo", "firstName", "middleName", "lastName", "photo"]],
+    ["Academic", "school", ["className", "section", "rollNo", "status", "admissionDate", "leavingDate", "studentCategory", "house", "transport", "previousSchool"]],
+    ["Personal", "heart-pulse", ["gender", "birthDate", "bloodGroup"]],
+    ["Parents and guardian", "users-round", ["father", "fatherMobile", "mother", "motherMobile", "motherEmail", "guardian", "guardianMobile"]],
+    ["Contact and address", "map-pin", ["mobile", "email", "emergencyContact", "residential", "permanent", "city", "state", "country", "postalCode"]]
+  ];
   const normalizeSection = (section) => String(section ?? "").trim().toUpperCase();
   const sectionKey = (record) => JSON.stringify([record.className, normalizeSection(record.section)]);
   const fieldLabel = (key) => defaults[key] || custom.get(key)?.label;
@@ -62,73 +90,162 @@
   let choices = {};
   let report;
 
-  function createDemoRecords(year) {
-    const startYear = Number(year.slice(0, 4)) || 2026;
-    const statuses = ["active", "active", "active", "withdrawn", "transferred"];
-    const bloodGroups = ["O+", "A+", "B+", "AB+"];
-    return demoClassNames.flatMap((className, classIndex) => registerSections.map((section, sectionIndex) => {
-      const serial = classIndex * registerSections.length + sectionIndex + 1;
-      const status = statuses[(serial - 1) % statuses.length];
-      const month = String(4 + (classIndex % 8)).padStart(2, "0");
-      const day = String(3 + sectionIndex * 7).padStart(2, "0");
-      const birthYear = startYear - 6 - classIndex;
-      const guardian = `Demo Guardian ${String(serial).padStart(2, "0")}`;
-      const category = classIndex < 5 ? "Primary School" : classIndex < 8 ? "Middle School" : "High School";
-      return {
-        serial,
-        year,
-        className,
-        section,
-        firstName: demoFirstNames[(serial - 1) % demoFirstNames.length],
-        middleName: "",
-        lastName: "Sample",
-        admissionNo: `DEMO-${startYear}-${String(serial).padStart(3, "0")}`,
-        registrationNo: `SAMPLE-${String(serial).padStart(3, "0")}`,
-        gender: serial % 2 ? "Female" : "Male",
-        status,
-        admissionDate: `${startYear}-${month}-${day}`,
-        leavingDate: status === "active" ? "" : `${startYear + 1}-01-15`,
-        studentCategory: category,
-        rollNo: String(sectionIndex + 1),
-        house: ["Ruby", "Sapphire", "Emerald"][sectionIndex],
-        transport: "School bus",
-        previousSchool: "Demo Primary School",
-        birthDate: `${birthYear}-06-${String(5 + sectionIndex).padStart(2, "0")}`,
-        bloodGroup: bloodGroups[(serial - 1) % bloodGroups.length],
-        father: guardian,
-        fatherMobile: "0000000000",
-        mother: `Demo Parent ${String(serial).padStart(2, "0")}`,
-        motherMobile: "0000000000",
-        motherEmail: `parent-${serial}@example.test`,
-        guardian,
-        guardianMobile: "0000000000",
-        mobile: "0000000000",
-        email: `student-${serial}@example.test`,
-        emergencyContact: "0000000000",
-        residential: "1 Demo Lane",
-        permanent: "1 Demo Lane",
-        city: "Demo City",
-        state: "Demo State",
-        country: "India",
-        postalCode: "000000"
-      };
-    }));
+  /* ---------- Roles and permissions (Screen 10) ---------- */
+  const roleKey = "vaps-dashboard-role";
+  const roleNames = { admin: "Admin", principal: "Principal", teacher: "Teacher", accountant: "Accountant" };
+  const contactFields = ["fatherMobile", "motherMobile", "motherEmail", "guardianMobile", "mobile", "email", "emergencyContact", "residential", "permanent", "postalCode"];
+  const personalFields = ["birthDate", "bloodGroup", "photo", "studentCategory"];
+  const allExports = ["xlsx", "csv", "pdf", "print"];
+  const policies = {
+    admin: { blocked: [], exports: allExports, share: true, schedule: true, deleteTemplates: true, activeOnly: false },
+    principal: { blocked: [], exports: allExports, share: true, schedule: true, deleteTemplates: true, activeOnly: false },
+    teacher: { blocked: contactFields, exports: ["pdf", "print"], share: false, schedule: false, deleteTemplates: false, activeOnly: true },
+    accountant: { blocked: personalFields, exports: allExports, share: false, schedule: false, deleteTemplates: false, activeOnly: false }
+  };
+  let role = (() => { try { return localStorage.getItem(roleKey); } catch { return null; } })();
+  if (!policies[role]) role = "admin";
+  const policy = () => policies[role];
+  const isBlocked = (key) => policy().blocked.includes(key);
+
+  /* ---------- Feedback: toasts, confirmation, loading (Screens 8 and 10) ---------- */
+  function toast(text, type = "info") {
+    const box = get("register-toasts");
+    if (!box) return;
+    const item = element("div");
+    item.className = `register-toast is-${type}`;
+    item.setAttribute("role", type === "error" ? "alert" : "status");
+    const icon = element("i");
+    icon.dataset.lucide = { success: "circle-check", error: "circle-alert", info: "info" }[type] || "info";
+    item.append(icon, element("span", text));
+    box.append(item);
+    window.lucide?.createIcons();
+    while (box.children.length > 3) box.firstElementChild.remove();
+    setTimeout(() => {
+      item.classList.add("is-leaving");
+      setTimeout(() => item.remove(), 320);
+    }, type === "error" ? 5200 : 3600);
   }
 
-  function renderWizardStep() {
+  function confirmAction(text, okLabel = "Confirm") {
+    const dialog = get("register-confirm");
+    if (!dialog?.showModal) return Promise.resolve(window.confirm(text));
+    get("confirm-text").textContent = text;
+    get("confirm-ok").textContent = okLabel;
+    dialog.returnValue = "";
+    dialog.showModal();
+    return new Promise((resolve) => dialog.addEventListener("close", () => resolve(dialog.returnValue === "ok"), { once: true }));
+  }
+
+  function loading(on, text = "Preparing report…") {
+    get("register-loading").hidden = !on;
+    get("register-loading-text").textContent = text;
+  }
+
+  function createDemoRecords(year) {
+    const startYear = Number(year.slice(0, 4)) || 2026;
+    let seed = 20260417;
+    const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const pick = (list) => list[Math.floor(random() * list.length)];
+    const pad = (value, size = 2) => String(value).padStart(size, "0");
+    const phone = (serial, offset) => `98${pad((serial * 7919 + offset * 104729) % 100000000, 8)}`;
+    const result = [];
+    let serial = 0;
+    demoClassNames.forEach((className, classIndex) => registerSections.forEach((section, sectionIndex) => {
+      const size = 4 + ((classIndex * 3 + sectionIndex * 5) % 4);
+      const students = Array.from({ length: size }, () => {
+        const female = random() < .5;
+        return { female, firstName: pick(female ? demoGirls : demoBoys), lastName: pick(demoSurnames) };
+      }).sort((a, b) => collator.compare(a.firstName, b.firstName));
+      students.forEach((student, index) => {
+        serial += 1;
+        const roll = random();
+        const status = roll < .8 ? "active" : roll < .88 ? "withdrawn" : roll < .95 ? "transferred" : "deactivated";
+        const joinedYear = startYear - Math.floor(random() * Math.min(classIndex + 1, 6));
+        const birthYear = startYear - 6 - classIndex;
+        const father = `${pick(demoFathers)} ${student.lastName}`;
+        const mother = `${pick(demoMothers)} ${student.lastName}`;
+        const [street, city] = pick(demoAreas);
+        const sameAddress = random() < .75;
+        result.push({
+          serial,
+          year,
+          className,
+          section,
+          firstName: student.firstName,
+          middleName: random() < .15 ? pick(demoFathers) : "",
+          lastName: student.lastName,
+          admissionNo: `TBHS/${joinedYear}/${pad(serial, 4)}`,
+          registrationNo: `REG-${startYear}-${pad(serial, 4)}`,
+          gender: student.female ? "Female" : "Male",
+          status,
+          admissionDate: `${joinedYear}-${pad(4 + Math.floor(random() * 3))}-${pad(1 + Math.floor(random() * 27))}`,
+          leavingDate: status === "active" ? "" : `${startYear}-${pad(8 + Math.floor(random() * 5))}-${pad(1 + Math.floor(random() * 27))}`,
+          studentCategory: pick(["General", "General", "General", "OBC", "OBC", "SC", "ST", "EWS"]),
+          rollNo: String(index + 1),
+          age: startYear - birthYear,
+          house: pick(["Ruby", "Sapphire", "Emerald", "Topaz"]),
+          transport: pick(["School bus · Route 1", "School bus · Route 4", "School bus · Route 7", "Parent drop", "Parent drop", "Van"]),
+          previousSchool: joinedYear === startYear && classIndex > 0 ? pick(["Greenwood Public School", "St. Mary’s Convent", "Little Flower School", "Kendriya Vidyalaya"]) : "",
+          birthDate: `${birthYear}-${pad(1 + Math.floor(random() * 12))}-${pad(1 + Math.floor(random() * 27))}`,
+          bloodGroup: pick(["O+", "O+", "A+", "B+", "B+", "AB+", "O-", "A-"]),
+          father,
+          fatherMobile: phone(serial, 1),
+          mother,
+          motherMobile: phone(serial, 2),
+          motherEmail: `${mother.split(" ")[0].toLowerCase()}.${student.lastName.toLowerCase()}${serial}@example.test`,
+          guardian: father,
+          guardianMobile: phone(serial, 1),
+          mobile: phone(serial, 1),
+          email: `${student.firstName.toLowerCase()}.${student.lastName.toLowerCase()}${serial}@example.test`,
+          emergencyContact: phone(serial, 3),
+          residential: street,
+          permanent: sameAddress ? street : `${1 + Math.floor(random() * 90)} Gandhi Nagar`,
+          city: sameAddress ? city : pick(["Mysuru", "Mangaluru", "Hubballi", "Chennai", "Hyderabad"]),
+          state: "Karnataka",
+          country: "India",
+          postalCode: `5600${pad(1 + Math.floor(random() * 98))}`
+        });
+      });
+    }));
+    return result;
+  }
+
+  const rendered = { classes: new Set(), sections: new Set(), fields: new Set() };
+  let justToggled = "";
+
+  function replay(node, className) {
+    if (!node) return;
+    node.classList.remove(className);
+    void node.offsetWidth;
+    node.classList.add(className);
+  }
+
+  function renderWizardStep(direction = 0) {
     wizardPanels.forEach((panel) => {
-      panel.hidden = Number(panel.dataset.wizardStep) !== activeWizardStep;
+      const visible = Number(panel.dataset.wizardStep) === activeWizardStep;
+      const wasHidden = panel.hidden;
+      panel.hidden = !visible;
+      if (visible && (wasHidden || direction)) {
+        panel.dataset.enter = direction < 0 ? "back" : "forward";
+        replay(panel, "is-step-entering");
+      }
     });
+    if (direction) window.dispatchEvent(new CustomEvent("register:step", { detail: { step: activeWizardStep, direction } }));
+    get("register-stepper").style.setProperty("--progress", (activeWizardStep - 1) / (wizardNames.length - 1));
+    form.querySelector(".register-step-controls").style.setProperty("--step-progress", activeWizardStep / wizardNames.length);
     wizardItems.forEach((item, index) => {
       if (index + 1 === activeWizardStep) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
       item.dataset.complete = String(index + 1 < activeWizardStep);
+      item.tabIndex = index + 1 === activeWizardStep ? -1 : 0;
+      item.setAttribute("role", "button");
     });
     get("register-back").disabled = activeWizardStep === 1;
     get("register-next").hidden = activeWizardStep === wizardNames.length;
-    get("register-final-actions").hidden = activeWizardStep !== wizardNames.length;
+    form.querySelector(".register-final-actions").hidden = activeWizardStep !== wizardNames.length;
     get("register-step-copy").textContent = `Step ${activeWizardStep} of ${wizardNames.length}: ${wizardNames[activeWizardStep - 1]}`;
     get("register-step-error").hidden = true;
+    if (activeWizardStep === 3) renderLayoutPreview();
 
   }
 
@@ -173,34 +290,99 @@
     return tests;
   }
 
+  function choiceItem(group, key, label, count, index, isNew) {
+    const item = element("label");
+    item.className = `choice-item choice-${group}`;
+    item.style.setProperty("--i", Math.min(index, 24));
+    if (isNew) item.classList.add("is-new");
+    if (justToggled === group + key) item.classList.add("is-toggled");
+    const input = element("input");
+    input.type = "checkbox";
+    input.dataset.choice = group;
+    input.value = key;
+    input.checked = groups[group].has(key);
+    if (group === "fields" && isBlocked(key)) {
+      input.disabled = true;
+      input.checked = false;
+      item.classList.add("is-locked");
+      item.title = `Not available for the ${roleNames[role]} role`;
+    }
+    const tick = element("span");
+    tick.className = "choice-tick";
+    tick.setAttribute("aria-hidden", "true");
+    if (group === "classes") {
+      const stage = classStage(key);
+      item.dataset.stage = stage;
+      const badge = element("span", key.length > 4 ? key.split(" ").map((word) => word[0]).join("") : key);
+      badge.className = "choice-badge";
+      const copy = element("span");
+      copy.className = "choice-copy";
+      copy.append(element("strong", `Class ${key}`), element("small", `${count} ${count === 1 ? "student" : "students"}`));
+      item.title = `${stageLabels[stage]} · Class ${key}`;
+      item.append(input, badge, copy, tick);
+    } else if (group === "sections") {
+      const [className, section] = JSON.parse(key);
+      item.classList.add("register-section-option");
+      item.dataset.letter = String(section).charCodeAt(0) % 4;
+      const badge = element("span", section);
+      badge.className = "choice-badge";
+      const copy = element("span");
+      copy.className = "choice-copy";
+      copy.append(element("strong", groups.classes.size === 1 ? `Section ${section}` : `Class ${className}`),
+        element("small", `${groups.classes.size === 1 ? "" : `Section ${section} · `}${count} ${count === 1 ? "match" : "matches"}`));
+      item.append(input, badge, copy, tick);
+    } else {
+      const copy = element("span", label);
+      copy.className = "choice-copy";
+      item.append(input, copy, tick);
+    }
+    return item;
+  }
+
   function renderChoices(group) {
     const list = get(group + "-list");
     const fragment = document.createDocumentFragment();
     const checked = groups[group];
     const query = control("field-query").trim().toLocaleLowerCase();
+    const previous = rendered[group];
+    const animateNew = previous.size > 0 || !list.closest("fieldset")?.hidden;
+    const next = new Set();
     let visibleCount = 0;
-    for (const [key, label, count] of choices[group]) {
-      const item = element("label");
-      item.className = group === "sections" ? "choice-item register-section-option" : "choice-item";
-      item.hidden = group === "fields" && !label.toLocaleLowerCase().includes(query);
-      if (!item.hidden) visibleCount++;
-      const input = element("input");
-      input.type = "checkbox";
-      input.dataset.choice = group;
-      input.value = key;
-      input.checked = checked.has(key);
-      if (group === "sections") {
-        const copy = element("span", label);
-        copy.append(element("small", `${count} ${count === 1 ? "match" : "matches"}`));
-        item.append(input, copy);
-      } else {
-        item.append(input, element("span", group === "classes" || count === undefined ? label : `${label} · ${count}`));
+    if (group === "fields") {
+      const known = new Set(fieldGroups.flatMap(([, , keys]) => keys));
+      const sets = [...fieldGroups, ["Custom fields", "sparkles", choices.fields.map(([key]) => key).filter((key) => !known.has(key))]];
+      const labels = new Map(choices.fields);
+      for (const [title, icon, keys] of sets) {
+        const items = keys.filter((key) => labels.has(key) && labels.get(key).toLocaleLowerCase().includes(query));
+        if (!items.length) continue;
+        const section = element("section");
+        section.className = "field-group";
+        section.dataset.group = icon;
+        const heading = element("h4");
+        const glyph = element("i");
+        glyph.dataset.lucide = icon;
+        const picked = items.filter((key) => checked.has(key)).length;
+        const tally = element("small", `${picked}/${items.length}`);
+        heading.append(glyph, element("span", title), tally);
+        const grid = element("div");
+        grid.className = "field-group-grid";
+        items.forEach((key) => {
+          next.add(key);
+          grid.append(choiceItem(group, key, labels.get(key), undefined, visibleCount++, animateNew && !previous.has(key)));
+        });
+        section.append(heading, grid);
+        fragment.append(section);
       }
-      fragment.append(item);
+    } else {
+      for (const [key, label, count] of choices[group]) {
+        next.add(key);
+        fragment.append(choiceItem(group, key, label, count, visibleCount++, animateNew && !previous.has(key)));
+      }
     }
+    rendered[group] = next;
     if (!visibleCount) {
       const message = group === "sections"
-        ? groups.classes.size ? "No sections are configured or recorded for the selected classes." : "Select a class to choose from the available sections."
+        ? groups.classes.size ? "No sections are configured or recorded for the selected classes." : "Pick a class on the left and its sections will appear here."
         : group === "fields" && query ? "No fields match your search." : "No choices available.";
       const empty = element("p", message);
       empty.className = "register-choice-empty";
@@ -222,16 +404,21 @@
     const focused = document.activeElement;
     list.replaceChildren(fragment);
     list.scrollTop = scroll;
+    if (group === "fields") window.lucide?.createIcons();
     if (focused?.dataset.choice === group) {
       [...list.querySelectorAll("input")].find((input) => input.value === focused.value)?.focus({ preventScroll: true });
     }
     const count = get(group === "classes" ? "class-count" : group === "sections" ? "section-count" : "field-count");
-    count.textContent = `${checked.size} selected`;
+    const text = `${checked.size} selected`;
+    if (count.textContent !== text) {
+      count.textContent = text;
+      replay(count, "is-bumped");
+    }
   }
 
   function refresh() {
     const year = control("academic-year");
-    const yearRecords = year ? records.filter((record) => yearKey(record.year) === year) : [];
+    const yearRecords = year ? records.filter((record) => yearKey(record.year) === year && (!policy().activeOnly || status(record) === "Active")) : [];
     const classNames = [...new Set([...options.classes(), ...yearRecords.map((record) => record.className)].filter(Boolean))].sort(compareClass);
     for (const name of groups.classes) {
       if (!classNames.includes(name)) groups.classes.delete(name);
@@ -278,8 +465,155 @@
     for (const key of Object.keys(choices)) renderChoices(key);
     get("class-total").textContent = classNames.length;
     get("field-total").textContent = choices.fields.length;
-    get("match-count").textContent = ready ? `${rows.length.toLocaleString()} matching student records` : "Loading student records…";
+    const matchText = ready ? `${rows.length.toLocaleString()} matching ${rows.length === 1 ? "student" : "students"}` : "Loading student records…";
+    if (get("match-count").textContent !== matchText) {
+      get("match-count").textContent = matchText;
+      replay(get("match-count"), "is-bumped");
+    }
+    renderFilterChips();
+    renderCustomList();
+    if (activeWizardStep === 3) renderLayoutPreview();
   }
+
+  /* ---------- Search and filter chips (Screen 4) ---------- */
+  const filterControls = [["student-query", "Search"], ["status", "Status"], ["gender", "Gender"], ["category", "Category"],
+    ["admit-from", "Admitted from"], ["admit-to", "Admitted to"], ["leave-from", "Left from"], ["leave-to", "Left to"]];
+
+  function renderFilterChips() {
+    const active = filterControls.filter(([id]) => control(id).trim());
+    const joiner = control("logic") === "or" ? "OR" : "AND";
+    const items = [];
+    active.forEach(([id, label], index) => {
+      if (index) {
+        const join = element("li", joiner);
+        join.className = "filter-chip-join";
+        items.push(join);
+      }
+      const chip = element("li");
+      const button = element("button");
+      button.type = "button";
+      button.dataset.clearFilter = id;
+      button.setAttribute("aria-label", `Remove filter ${label}: ${control(id)}`);
+      button.append(element("span", `${label}: `), element("strong", id === "student-query" ? `“${control(id).trim()}”` : control(id)), element("b", "×"));
+      chip.append(button);
+      items.push(chip);
+    });
+    get("filter-chips").replaceChildren(...items);
+    get("filter-chips").hidden = !items.length;
+    get("clear-search").hidden = !control("student-query");
+    get("clear-filters").disabled = !active.length;
+  }
+
+  get("filter-chips").addEventListener("click", ({ target }) => {
+    const id = target.closest("[data-clear-filter]")?.dataset.clearFilter;
+    if (!id) return;
+    get(id).value = "";
+    refresh();
+  });
+
+  get("clear-filters").onclick = () => {
+    for (const [id] of filterControls) get(id).value = "";
+    get("logic").value = "and";
+    refresh();
+    message("All filters cleared. Academic year and class selection are kept.", "info");
+  };
+
+  /* ---------- Custom and calculated fields (Screens 5 and 6) ---------- */
+  function renderCustomList() {
+    const list = get("custom-list");
+    list.replaceChildren(...[...custom].map(([key, field]) => {
+      const item = element("li");
+      const kind = element("span", field.value.startsWith("=") ? "Formula" : "Fixed value");
+      kind.className = "custom-field-kind";
+      const value = element("code", field.value);
+      const remove = element("button");
+      remove.type = "button";
+      remove.className = "custom-field-remove";
+      remove.dataset.removeCustom = key;
+      remove.setAttribute("aria-label", `Remove ${field.label}`);
+      remove.textContent = "×";
+      item.append(element("strong", field.label), kind, value, remove);
+      return item;
+    }));
+    list.hidden = !custom.size;
+  }
+
+  function addCustomField() {
+    const label = get("custom-label").value.trim();
+    const value = get("custom-value").value.trim();
+    if (!label || !value) return message("Enter a field name and a value or formula.", "error");
+    const taken = [...Object.values(defaults), ...[...custom.values()].map((field) => field.label)];
+    if (taken.some((name) => name.toLocaleLowerCase() === label.toLocaleLowerCase())) return message("A field with this name already exists.", "error");
+    let field;
+    try { field = createCustom(label, value); } catch (error) { return message(error.message, "error"); }
+    const key = "custom-" + Date.now().toString(36);
+    custom.set(key, field);
+    groups.fields.add(key);
+    get("custom-label").value = "";
+    get("custom-value").value = "";
+    refresh();
+    renderColumns();
+    message(`“${label}” added to the report.`, "success");
+  }
+
+  get("add-custom").onclick = addCustomField;
+  for (const id of ["custom-label", "custom-value"]) {
+    get(id).addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addCustomField();
+      }
+    });
+  }
+  get("custom-list").addEventListener("click", ({ target }) => {
+    const key = target.closest("[data-remove-custom]")?.dataset.removeCustom;
+    if (!key) return;
+    const label = custom.get(key).label;
+    custom.delete(key);
+    groups.fields.delete(key);
+    config.delete(key);
+    refresh();
+    renderColumns();
+    message(`“${label}” removed.`, "info");
+  });
+
+  /* ---------- Live layout preview (Screen 6) ---------- */
+  function renderLayoutPreview() {
+    const orientation = control("layout").toLowerCase();
+    get("layout-page").dataset.orientation = orientation;
+    get("layout-logo").hidden = !get("show-logo").checked;
+    get("layout-school").textContent = control("school").trim() || "School name";
+    get("layout-title").textContent = control("report-title").trim() || "Admission Register";
+    const year = control("academic-year");
+    get("layout-date").textContent = [year ? "Academic year " + displayYear(year) : "", control("report-date")].filter(Boolean).join(" · ");
+    const visible = [...groups.fields].filter((key) => !column(key).hidden);
+    const shown = visible.slice(0, orientation === "portrait" ? 5 : 8);
+    const table = get("layout-columns");
+    table.style.setProperty("--cols", Math.max(shown.length, 1));
+    const cells = shown.map((key) => {
+      const cell = element("span", column(key).heading.trim() || fieldLabel(key));
+      cell.className = "layout-head-cell";
+      cell.style.textAlign = column(key).align;
+      return cell;
+    });
+    for (let row = 0; row < 5; row++) {
+      for (let index = 0; index < shown.length; index++) {
+        const bar = element("i");
+        bar.style.setProperty("--w", `${45 + ((row * 17 + index * 23) % 50)}%`);
+        cells.push(bar);
+      }
+    }
+    table.replaceChildren(...cells);
+    get("layout-sign").textContent = control("signatory").trim() ? "Authorised signatory · " + control("signatory").trim() : "";
+    const sortLabel = get("sort").selectedOptions[0]?.textContent || "Student name";
+    const groupLabel = control("group") ? `grouped by ${get("group").selectedOptions[0].textContent.toLowerCase()}` : "no grouping";
+    const more = visible.length > shown.length ? ` (${visible.length - shown.length} more off the preview)` : "";
+    get("layout-summary").textContent = `${visible.length} columns${more} · sorted by ${sortLabel.toLowerCase()}, ${control("order") === "desc" ? "descending" : "ascending"} · ${groupLabel} · ${control("layout")} A4`;
+  }
+
+  form.addEventListener("input", ({ target }) => {
+    if (target.closest("#register-report-layout")) renderLayoutPreview();
+  });
 
   function column(key) {
     if (!config.has(key)) config.set(key, { heading: fieldLabel(key), width: 140, align: "left", hidden: false });
@@ -294,7 +628,12 @@
       const row = element("div");
       row.className = "register-column";
       row.dataset.field = key;
-      row.append(element("strong", fieldLabel(key)));
+      row.style.setProperty("--i", Math.min(index, 24));
+      const title = element("strong");
+      const order = element("span", String(index + 1));
+      order.className = "register-column-order";
+      title.append(order, fieldLabel(key));
+      row.append(title);
       const data = column(key);
       for (const [prop, label, type] of [["heading", "Column heading", "text"], ["width", "Width (px)", "number"],
         ["align", "Alignment", "select"], ["hidden", "Hide column", "checkbox"]]) {
@@ -337,6 +676,9 @@
       if (!ready) return "Student records are still loading. Please wait a moment and try again.";
       if (!control("academic-year")) return "Choose an academic year to continue.";
       if (!groups.classes.size) return "Select at least one class to continue.";
+      if (["admit", "leave"].some((id) => control(id + "-from") && control(id + "-to") && control(id + "-from") > control(id + "-to"))) {
+        return "Each date range must end on or after its start date.";
+      }
     }
     if (activeWizardStep === 2 && ![...groups.fields].some((key) => !column(key).hidden)) {
       return "Select at least one visible report field to continue.";
@@ -350,12 +692,13 @@
       const error = get("register-step-error");
       error.textContent = issue;
       error.hidden = false;
+      replay(error, "is-shaking");
       error.focus({ preventScroll: true });
       return false;
     }
     if (activeWizardStep < wizardNames.length) {
       activeWizardStep += 1;
-      renderWizardStep();
+      renderWizardStep(1);
     }
     return true;
   }
@@ -363,8 +706,27 @@
   get("register-back").addEventListener("click", () => {
     if (activeWizardStep > 1) {
       activeWizardStep -= 1;
-      renderWizardStep();
+      renderWizardStep(-1);
     }
+  });
+
+  function goToStep(target) {
+    if (target < activeWizardStep) {
+      activeWizardStep = target;
+      renderWizardStep(-1);
+      return;
+    }
+    while (activeWizardStep < target && advanceWizardStep()) { /* advance one validated step at a time */ }
+  }
+
+  wizardItems.forEach((item, index) => {
+    item.addEventListener("click", () => goToStep(index + 1));
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        goToStep(index + 1);
+      }
+    });
   });
 
   get("register-next").addEventListener("click", () => {
@@ -428,6 +790,7 @@
 
   form.addEventListener("change", ({ target }) => {
     const group = target.dataset.choice;
+    justToggled = group && target.checked ? group + target.value : "";
     if (group) {
       if (target.checked) groups[group].add(target.value);
       else groups[group].delete(target.value);
@@ -444,7 +807,12 @@
     if (settings.slice(0, 10).includes(target.id) || group) refresh();
   });
 
-  get("student-query").addEventListener("input", refresh);
+  let searchTimer;
+  get("student-query").addEventListener("input", () => {
+    get("clear-search").hidden = !control("student-query");
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(refresh, 160);
+  });
   get("field-query").addEventListener("input", () => renderChoices("fields"));
   get("clear-search").onclick = () => {
     get("student-query").value = "";
@@ -452,13 +820,15 @@
     refresh();
   };
   for (const button of form.querySelectorAll("[data-all], [data-clear]")) {
-    button.onclick = () => {
+    button.onclick = async () => {
       const group = button.dataset.all || button.dataset.clear;
+      const names = { classes: "classes", sections: "sections", fields: "report fields" };
       if (button.dataset.clear) {
-        if (!groups[group].size || !window.confirm("Clear this selection?")) return;
+        if (!groups[group].size) return;
+        if (!await confirmAction(`Clear all ${groups[group].size} selected ${names[group]}?`, "Clear selection")) return;
         groups[group].clear();
       } else {
-        for (const [key] of choices[group]) groups[group].add(key);
+        for (const [key] of choices[group]) if (!(group === "fields" && isBlocked(key))) groups[group].add(key);
       }
       refresh();
       if (group === "fields") renderColumns();
@@ -498,6 +868,7 @@
       if (id === "show-logo") get(id).checked = data.settings[id];
       else get(id).value = data.settings[id];
     }
+    for (const key of [...groups.fields]) if (isBlocked(key)) groups.fields.delete(key);
     refresh();
     renderColumns();
   }
@@ -510,70 +881,202 @@
     localStorage.setItem("vaps.register." + key, JSON.stringify(value));
   }
 
+  /* ---------- Templates, sharing, schedules, audit (Screen 9) ---------- */
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const visibleTemplates = (templates) => templates.filter((template) =>
+    policy().share || !template.owner || template.owner === role || template.shared?.includes(role));
+
   function refreshTemplates() {
-    const templates = read("templates");
-    populate("templates", templates.map(({ id }) => id), (id) => templates.find((item) => item.id === id).name);
+    const templates = visibleTemplates(read("templates"));
+    populate("templates", templates.map(({ id }) => id), (id) => {
+      const template = templates.find((item) => item.id === id);
+      const tags = [template.shared?.length ? "shared" : "", template.schedule?.on ? template.schedule.frequency.toLowerCase() : ""].filter(Boolean);
+      return template.name + (tags.length ? ` (${tags.join(", ")})` : "");
+    });
   }
+
+  function shareSettings() {
+    return [...get("share-options").querySelectorAll("input:checked")].map((input) => input.value);
+  }
+
+  function scheduleSettings() {
+    return {
+      on: get("schedule-on").checked,
+      frequency: control("schedule-frequency"),
+      time: control("schedule-time"),
+      format: control("schedule-format"),
+      emails: control("schedule-emails").split(/[,;\s]+/).map((value) => value.trim()).filter(Boolean)
+    };
+  }
+
+  function showTemplateExtras(template) {
+    get("template-name").value = template?.name || "";
+    for (const input of get("share-options").querySelectorAll("input")) input.checked = Boolean(template?.shared?.includes(input.value));
+    const schedule = template?.schedule || {};
+    get("schedule-on").checked = Boolean(schedule.on);
+    get("schedule-frequency").value = schedule.frequency || "Weekly";
+    get("schedule-time").value = schedule.time || "08:00";
+    get("schedule-format").value = schedule.format || "xlsx";
+    get("schedule-emails").value = (schedule.emails || []).join(", ");
+    syncSchedule();
+  }
+
+  function syncSchedule() {
+    const allowed = policy().schedule;
+    get("schedule-on").disabled = !allowed;
+    for (const id of ["schedule-frequency", "schedule-time", "schedule-format", "schedule-emails"]) get(id).disabled = !allowed || !get("schedule-on").checked;
+  }
+  get("schedule-on").addEventListener("change", syncSchedule);
 
   get("templates").onchange = () => {
     try {
-      get("template-name").value = read("templates").find(({ id }) => id === control("templates"))?.name || "";
+      showTemplateExtras(read("templates").find(({ id }) => id === control("templates")));
     } catch {
-      message("Saved templates are unavailable.");
+      message("Saved templates are unavailable.", "error");
     }
   };
-  for (const action of ["load", "save", "update", "delete"]) {
-    get(action + "-template").onclick = () => {
+
+  for (const action of ["load", "save", "update", "duplicate", "delete"]) {
+    get(action + "-template").onclick = async () => {
       try {
         const templates = read("templates");
         const index = templates.findIndex(({ id }) => id === control("templates"));
         const name = control("template-name").trim();
-        if (action !== "save" && index === -1) return message("Select a saved template.");
+        if (action !== "save" && index === -1) return message("Select a saved template first.", "error");
         if (action === "load") {
           const data = templates[index].data;
           if (data.groups.sections.some((key) => !registerSections.includes(normalizeSection(JSON.parse(key)[1])))) {
-            return message("This template includes sections outside A, B and C. Select the supported sections and update the template.");
+            return message("This template includes sections outside A, B and C. Select the supported sections and update the template.", "error");
           }
           load(data);
-          return message("Template loaded.");
+          history("Template loaded", templates[index].name);
+          return message(`Template “${templates[index].name}” loaded.`, "success");
         }
         if (action === "delete") {
-          if (!window.confirm("Delete this template from this browser?")) return;
-          templates.splice(index, 1);
-        } else {
-          if (!name) return message("Enter a template name.");
-          const id = action === "save" ? crypto.randomUUID() : templates[index].id;
-          templates.splice(action === "save" ? templates.length : index, Number(action === "update"), { id, name, data: snapshot() });
+          if (!policy().deleteTemplates) return message(`The ${roleNames[role]} role cannot delete templates.`, "error");
+          if (!await confirmAction(`Delete the template “${templates[index].name}”? This cannot be undone.`, "Delete template")) return;
+          const [removed] = templates.splice(index, 1);
           write("templates", templates);
           refreshTemplates();
-          get("templates").value = id;
-          return message("Template saved.");
+          showTemplateExtras();
+          history("Template deleted", removed.name);
+          return message("Template deleted.", "success");
         }
+        if (action === "duplicate") {
+          const source = templates[index];
+          const copy = { ...structuredClone(source), id: crypto.randomUUID(), name: `${source.name} (copy)`, owner: role, updatedAt: new Date().toISOString() };
+          templates.push(copy);
+          write("templates", templates);
+          refreshTemplates();
+          get("templates").value = copy.id;
+          showTemplateExtras(copy);
+          history("Template duplicated", copy.name);
+          return message(`Duplicated as “${copy.name}”.`, "success");
+        }
+        if (!name) {
+          get("template-name").focus();
+          return message("Enter a template name.", "error");
+        }
+        const schedule = scheduleSettings();
+        if (policy().schedule && schedule.on) {
+          if (!schedule.emails.length) return message("Add at least one email recipient for the scheduled report.", "error");
+          const bad = schedule.emails.find((email) => !emailPattern.test(email));
+          if (bad) return message(`“${bad}” is not a valid email address.`, "error");
+        }
+        const previous = templates[index];
+        const entry = {
+          id: action === "save" ? crypto.randomUUID() : previous.id,
+          name,
+          data: snapshot(),
+          owner: action === "save" ? role : previous.owner || role,
+          shared: policy().share ? shareSettings() : previous?.shared || [],
+          schedule: policy().schedule ? schedule : previous?.schedule || { on: false },
+          updatedAt: new Date().toISOString()
+        };
+        if (action === "save") templates.push(entry);
+        else templates.splice(index, 1, entry);
         write("templates", templates);
         refreshTemplates();
-        get("template-name").value = "";
-        message("Template deleted.");
+        get("templates").value = entry.id;
+        const extras = [entry.shared.length ? `shared with ${entry.shared.length}` : "", entry.schedule.on ? `${entry.schedule.frequency.toLowerCase()} email` : ""].filter(Boolean).join(", ");
+        history(action === "save" ? "Template saved" : previous.name === name ? "Template updated" : "Template renamed", name + (extras ? ` · ${extras}` : ""));
+        return message(`Template “${name}” ${action === "save" ? "saved" : "updated"}.`, "success");
       } catch {
-        message("The template action could not be completed.");
+        message("The template action could not be completed.", "error");
       }
     };
   }
 
-  function history(action) {
+  function history(action, detail) {
     try {
       const entries = read("history");
       if (action) {
-        entries.unshift({ action, at: new Date().toISOString(), year: report.year, count: report.count });
-        write("history", entries.slice(0, 50));
+        entries.unshift({ action, at: new Date().toISOString(), role, detail: detail ?? (report ? `${displayYear(report.year)} · ${report.count} records` : "") });
+        write("history", entries.slice(0, 100));
       }
-      get("register-history").replaceChildren(...entries.slice(0, 50).map(({ action, at, year, count }) =>
-        element("li", `${new Date(at).toLocaleString()} · ${action} · ${year} · ${count} records`)));
+      const rowsOut = entries.slice(0, 100).map((entry) => {
+        const row = element("tr");
+        const when = new Date(entry.at);
+        row.append(
+          element("td", when.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + " " + when.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })),
+          element("td", roleNames[entry.role] || "—"),
+          element("td", entry.action),
+          element("td", entry.detail ?? `${entry.year} · ${entry.count} records`)
+        );
+        return row;
+      });
+      if (!rowsOut.length) {
+        const empty = element("tr");
+        const cell = element("td", "No activity yet. Previews, exports and template changes will be listed here.");
+        cell.colSpan = 4;
+        empty.append(cell);
+        rowsOut.push(empty);
+      }
+      get("register-history").replaceChildren(...rowsOut);
       return true;
     } catch {
-      get("register-history").replaceChildren(element("li", "Local report history is unavailable."));
+      const row = element("tr");
+      const cell = element("td", "Local report history is unavailable.");
+      cell.colSpan = 4;
+      row.append(cell);
+      get("register-history").replaceChildren(row);
       return false;
     }
   }
+
+  /* ---------- Applying the role ---------- */
+  function applyRole() {
+    get("register-role").value = role;
+    for (const key of [...groups.fields]) if (isBlocked(key)) groups.fields.delete(key);
+    const blocked = policy().blocked.map(fieldLabel);
+    get("fields-note").hidden = !blocked.length;
+    get("fields-note").textContent = blocked.length ? `${roleNames[role]} role: ${blocked.length} sensitive fields are locked (${blocked.slice(0, 4).join(", ")}${blocked.length > 4 ? "…" : ""}).` : "";
+    get("records-note").hidden = !policy().activeOnly;
+    get("records-note").textContent = policy().activeOnly ? `${roleNames[role]} role: only Active students are included.` : "";
+    for (const input of get("share-options").querySelectorAll("input")) input.disabled = !policy().share;
+    get("share-panel").classList.toggle("is-restricted", !policy().share);
+    get("schedule-panel").classList.toggle("is-restricted", !policy().schedule);
+    syncSchedule();
+    get("delete-template").disabled = !policy().deleteTemplates;
+    for (const button of preview.querySelectorAll("[data-export]")) {
+      const allowed = policy().exports.includes(button.dataset.export);
+      button.hidden = !allowed;
+    }
+    const missing = allExports.filter((type) => !policy().exports.includes(type));
+    get("export-note").hidden = !missing.length;
+    get("export-note").textContent = missing.length ? `${roleNames[role]} role: ${missing.map((type) => ({ xlsx: "Excel", csv: "CSV", pdf: "PDF", print: "Print" })[type]).join(" and ")} export is not available.` : "";
+    try { refreshTemplates(); } catch { /* templates unavailable */ }
+    refresh();
+    renderColumns();
+  }
+
+  get("register-role").addEventListener("change", () => {
+    role = control("register-role");
+    try { localStorage.setItem(roleKey, role); } catch { /* storage unavailable */ }
+    applyRole();
+    history("Role switched", `Now viewing as ${roleNames[role]}`);
+    message(`Now viewing as ${roleNames[role]}.`, "info");
+  });
 
   function sortable(a, b, key) {
     const x = valueFor(a, key);
@@ -603,6 +1106,7 @@
         previousGroup = group;
       }
       const row = body.insertRow();
+      row.style.setProperty("--i", Math.min(body.rows.length, 30));
       values.forEach((value, index) => {
         const cell = row.insertCell();
         cell.style.textAlign = data.fields[index].align;
@@ -614,10 +1118,29 @@
           img.alt = "Student photograph";
           img.loading = "lazy";
           cell.append(img);
+        } else if (data.fields[index].key === "status" && value) {
+          const pill = element("span", value);
+          pill.className = "status-pill";
+          pill.dataset.status = String(value).toLowerCase().split(" ")[0];
+          cell.append(pill);
         } else cell.textContent = value;
       });
     }
-    get("preview-table").replaceChildren(data.count ? table : element("p", "No student records match the selected filters."));
+    if (data.count) return get("preview-table").replaceChildren(table);
+    const empty = element("div");
+    empty.className = "register-empty";
+    const icon = element("i");
+    icon.dataset.lucide = "search-x";
+    const tips = element("ul");
+    tips.append(element("li", "Remove a filter or switch AND to OR."), element("li", "Select more classes or sections."), element("li", "Check that the academic year is correct."));
+    const back = element("button");
+    back.type = "button";
+    back.className = "btn btn-primary";
+    back.textContent = "Change filters";
+    back.onclick = () => { get("edit-config").click(); goToStep(1); };
+    empty.append(icon, element("h3", "No students match these filters"), tips, back);
+    get("preview-table").replaceChildren(empty);
+    window.lucide?.createIcons();
   }
 
   const releasePhotos = () => photoUrls.splice(0).forEach((url) => URL.revokeObjectURL(url));
@@ -630,16 +1153,16 @@
     }
     if (!ready) return;
     if (["admit", "leave"].some((id) => control(id + "-from") && control(id + "-to") && control(id + "-from") > control(id + "-to"))) {
-      return message("The end of each date range must be on or after its start.");
+      return message("The end of each date range must be on or after its start.", "error");
     }
-    const fields = [...groups.fields].filter((key) => !column(key).hidden)
+    const fields = [...groups.fields].filter((key) => !column(key).hidden && !isBlocked(key))
       .map((key) => ({ key, ...column(key), heading: column(key).heading.trim() || fieldLabel(key) }));
-    if (!groups.classes.size || !fields.length) return message("Select one or more classes and at least one visible report field.");
+    if (!groups.classes.size || !fields.length) return message("Select one or more classes and at least one visible report field.", "error");
     form.inert = true;
     form.setAttribute("aria-busy", "true");
-    message("Preparing preview…");
+    loading(true, `Preparing preview of ${rows.length.toLocaleString()} records…`);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 40));
+      await new Promise((resolve) => setTimeout(resolve, 260));
       const group = control("group");
       const sort = control("sort");
       const direction = control("order") === "desc" ? -1 : 1;
@@ -667,20 +1190,24 @@
       get("preview-title").textContent = report.title;
       get("preview-school").textContent = report.school;
       get("preview-year").textContent = displayYear(year);
-      get("preview-meta").textContent = `${report.count.toLocaleString()} records${report.date ? " · " + report.date : ""}${report.isDemoData ? " · Demo data" : ""}`;
+      get("preview-meta").textContent = `${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}${report.date ? " · " + report.date : ""}`;
       get("preview-filters").textContent = filterSummary;
       get("preview-signatory").textContent = report.signatory ? "Authorised signatory · " + report.signatory : "";
       get("register-print-layout").textContent = `@page { size: A4 ${control("layout") === "Portrait" ? "portrait" : "landscape"}; margin: 12mm; }`;
       preview.querySelectorAll("[data-export]").forEach((button) => { button.disabled = !report.count; });
       get("export-message").textContent = history("Preview created") ? "" : "Preview created. Local history is unavailable.";
+      applyRole();
       form.hidden = true;
       preview.hidden = false;
-      message("");
+      replay(preview, "is-revealed");
       get("preview-title").focus();
+      window.dispatchEvent(new CustomEvent("register:preview", { detail: { count: report.count } }));
+      toast(report.count ? `Preview ready: ${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}.` : "Preview ready, but no records match.", report.count ? "success" : "info");
     } catch {
       releasePhotos();
-      message("The preview could not be created. Try again.");
+      message("The preview could not be created. Try again.", "error");
     } finally {
+      loading(false);
       form.removeAttribute("aria-busy");
       form.inert = false;
     }
@@ -689,6 +1216,7 @@
   get("edit-config").onclick = () => {
     preview.hidden = true;
     form.hidden = false;
+    replay(form, "is-revealed");
     get("preview-table").replaceChildren();
     releasePhotos();
     report = undefined;
@@ -733,19 +1261,23 @@
   preview.addEventListener("click", async ({ target }) => {
     const type = target.dataset.export;
     if (!type || !report?.count) return;
+    if (!policy().exports.includes(type)) return message(`The ${roleNames[role]} role cannot export this format.`, "error");
+    const formatName = { xlsx: "Excel file", csv: "CSV file", pdf: "PDF", print: "print view" }[type];
     const buttons = [...preview.querySelectorAll("button")];
     const output = get("export-message");
     buttons.forEach((button) => { button.disabled = true; });
     preview.setAttribute("aria-busy", "true");
     output.textContent = "Preparing report…";
+    loading(true, `Generating ${formatName} for ${report.count.toLocaleString()} records…`);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 40));
+      await new Promise((resolve) => setTimeout(resolve, 320));
       if (type === "print" || type === "pdf") {
         const images = [...get("preview-table").querySelectorAll("img")];
         await Promise.allSettled(images.map((img) => {
           img.loading = "eager";
           return img.decode();
         }));
+        loading(false);
         window.print();
         output.textContent = type === "pdf" ? "Choose Save as PDF in the print dialog." : "Print dialog opened.";
       } else {
@@ -755,31 +1287,45 @@
         download(blob, type);
         output.textContent = `${type === "xlsx" ? "Excel" : "CSV"} download started.`;
       }
+      toast(type === "pdf" ? "PDF ready – choose “Save as PDF” in the print dialog." : type === "print" ? "Print dialog opened." : `${formatName} downloaded.`, "success");
       if (!history(type === "print" || type === "pdf" ? "Print dialog requested" : type.toUpperCase() + " download requested")) {
         output.textContent += " Local history is unavailable.";
       }
     } catch {
       output.textContent = "The export failed. Try again or choose another format.";
+      toast("The export failed. Try again or choose another format.", "error");
     } finally {
+      loading(false);
       preview.removeAttribute("aria-busy");
       buttons.forEach((button) => { button.disabled = false; });
     }
   });
 
+  const defaultFields = ["name", "admissionNo", "className", "section", "gender", "status", "admissionDate", "father", "mobile"];
+
+  // Pre-select a class and common report fields so every step can be passed with Next.
+  function applyDefaults() {
+    const year = control("academic-year");
+    const yearClasses = records.filter((record) => yearKey(record.year) === year).map((record) => record.className);
+    const firstClass = [...new Set(yearClasses)].filter(Boolean).sort(compareClass)[0] || options.classes()[0];
+    if (!groups.classes.size && firstClass) groups.classes.add(firstClass);
+    if (!groups.fields.size) defaultFields.filter((key) => !isBlocked(key)).forEach((key) => groups.fields.add(key));
+  }
+
   const initialYear = () => options.years().map(yearKey).find(Boolean) || get("academic-year").options[1]?.value || "";
-  form.onreset = (event) => {
-    if (!window.confirm("Reset the current report configuration?")) return event.preventDefault();
-    setTimeout(() => {
-      for (const set of Object.values(groups)) set.clear();
-      config.clear();
-      custom.clear();
-      activeWizardStep = 1;
-      renderWizardStep();
-      get("academic-year").value = initialYear();
-      refresh();
-      renderColumns();
-      message("Configuration reset.");
-    }, 0);
+  get("reset-config").onclick = async () => {
+    if (!await confirmAction("Reset every step of this report to the defaults? Unsaved changes will be lost.", "Reset")) return;
+    form.reset();
+    for (const set of Object.values(groups)) set.clear();
+    config.clear();
+    custom.clear();
+    activeWizardStep = 1;
+    get("academic-year").value = initialYear();
+    applyDefaults();
+    applyRole();
+    renderWizardStep(-1);
+    history("Configuration reset", "");
+    message("Configuration reset to defaults.", "success");
   };
 
   if (window.lucide) window.lucide.createIcons();
@@ -787,28 +1333,27 @@
     if (!preview.hidden) get("edit-config").click();
     get("academic-year").focus();
   };
-  refresh();
+  applyRole();
   history();
-  try { refreshTemplates(); } catch { message("Saved templates are unavailable."); }
-  window.AdmissionRecords.readRecords().then((saved) => {
+  showTemplateExtras();
+  const savedRecords = Promise.race([
+    Promise.resolve().then(() => window.AdmissionRecords.readRecords()),
+    new Promise((resolve) => setTimeout(() => resolve([]), 3000))
+  ]).catch(() => []);
+  savedRecords.then((saved) => {
     const optionYears = options.years().map(yearKey).filter(Boolean);
     demoData = saved.length === 0;
     records = demoData ? createDemoRecords(optionYears[0] || "2026-2027") : saved;
-    if (demoData) {
-      groups.classes.add("I");
-      ["name", "admissionNo", "className", "section", "gender", "status"].forEach((key) => groups.fields.add(key));
-    }
     const years = [...new Set([...optionYears, ...records.map(({ year }) => yearKey(year))])].filter(Boolean).sort().reverse();
     const yearSelect = get("academic-year");
     yearSelect.options[0].textContent = years.length ? "Select academic year" : "No academic years available";
     populate("academic-year", years, displayYear);
     yearSelect.disabled = !years.length;
     get("academic-year").value = initialYear();
-    get("demo-data-badge").hidden = !demoData;
+    applyDefaults();
     ready = true;
     get("preview-button").disabled = !years.length;
-    refresh();
-    if (demoData) renderColumns();
+    applyRole();
   }).catch(() => {
     get("academic-year").options[0].textContent = "Academic years unavailable";
     get("register-sidebar-year").textContent = "Unavailable";
