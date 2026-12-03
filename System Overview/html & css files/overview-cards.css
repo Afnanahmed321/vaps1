@@ -627,3 +627,293 @@
 .app-shell.system-overview .overview-updates-grid .important-dates .overview-chart-heading { flex-wrap: nowrap !important; }
 .app-shell.system-overview .overview-updates-grid .important-dates .overview-chart-heading h2 { min-width: 0; white-space: nowrap; }
 .app-shell.system-overview .overview-updates-grid .important-dates-calendar { flex: none; white-space: nowrap; }
+
+/* ==========================================================================
+   Add Quick Action dialog: site theme (purple banner header with the gold wave,
+   gold accents, purple icon tiles, Gilroy).
+   ========================================================================== */
+body dialog.quick-action-editor {
+  width: min(620px, calc(100% - 28px));
+  border: 0;
+  border-radius: 24px;
+  background: #fdfbff;
+  box-shadow: 0 30px 80px -20px rgb(40 12 70 / 60%), 0 0 0 1px rgb(226 177 85 / 35%);
+}
+body dialog.quick-action-editor::backdrop {
+  background: rgb(28 8 48 / 62%);
+  backdrop-filter: blur(6px);
+}
+body dialog.quick-action-editor .quick-action-editor-panel {
+  padding: 0 22px 22px;
+  background: radial-gradient(120% 40% at 100% 30%, #f5ecfc, transparent 60%), #fdfbff;
+}
+
+/* Header = mini page banner */
+body dialog.quick-action-editor .quick-action-editor-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  margin: 0 -22px;
+  padding: 24px 24px 38px;
+  border: 0;
+  background: var(--workspace-purple-gradient, linear-gradient(145deg, #6D409A, #3D1268 52%, #23083D));
+}
+body dialog.quick-action-editor .quick-action-editor-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -1px;
+  height: 30px;
+  background: url("../Assets/preadmission-card-wave.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body dialog.quick-action-editor .quick-action-editor-header h2 {
+  color: var(--school-banner-title, #f8da8f);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+body dialog.quick-action-editor .quick-action-editor-header p {
+  margin-top: 6px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 13px;
+  font-weight: 500;
+}
+body dialog.quick-action-editor .quick-action-editor-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  transition: background .2s ease, border-color .2s ease, transform .3s ease;
+}
+body dialog.quick-action-editor .quick-action-editor-close:hover {
+  border-color: #e2b155;
+  background: rgb(226 177 85 / 25%);
+  color: #ffe2a3;
+  transform: rotate(90deg);
+}
+
+/* Search */
+body dialog.quick-action-editor .quick-action-editor-search {
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 1.5px solid #e6dbef;
+  border-radius: 14px;
+  background: #fff;
+  color: #7541a3;
+  box-shadow: 0 4px 12px -8px rgb(70 30 110 / 30%);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+body dialog.quick-action-editor .quick-action-editor-search:focus-within {
+  border-color: #e2b155;
+  box-shadow: 0 0 0 4px rgb(226 177 85 / 18%);
+}
+body dialog.quick-action-editor .quick-action-editor-search input {
+  height: 46px;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #1d1030;
+  font-size: 14px;
+  font-weight: 500;
+}
+body dialog.quick-action-editor .quick-action-editor-search input::placeholder { color: #9a8cab; }
+
+/* Status as a pill */
+body dialog.quick-action-editor .quick-action-editor-status {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 0;
+  margin: 14px 0 12px;
+  padding: 5px 12px;
+  border: 1px solid #f1d9a6;
+  border-radius: 999px;
+  background: #fff7e6;
+  color: #8a5a0c;
+  font-size: 12px;
+  font-weight: 600;
+}
+body dialog.quick-action-editor .quick-action-editor-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e2b155;
+  box-shadow: 0 0 0 3px rgb(226 177 85 / 25%);
+}
+body dialog.quick-action-editor .quick-action-editor-status:empty { display: none; }
+
+/* Options */
+body dialog.quick-action-editor .quick-action-editor-options {
+  gap: 10px;
+  max-height: 380px;
+  padding: 4px 6px 8px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #d7c4ea transparent;
+}
+body dialog.quick-action-editor .quick-action-editor-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 36px 10px 10px;
+  border: 1px solid #ece3f3;
+  border-radius: 16px;
+  background: #fff;
+  color: #1d1030;
+  text-align: left;
+  box-shadow: 0 2px 6px rgb(60 30 90 / 5%);
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .2s ease, box-shadow .25s ease, background .2s ease;
+}
+body dialog.quick-action-editor .quick-action-option-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f3ebfa;
+  color: #7541a3;
+  transition: background .25s ease, color .25s ease, transform .35s cubic-bezier(.2, .9, .3, 1.4);
+}
+body dialog.quick-action-editor .quick-action-option-icon svg { width: 19px; height: 19px; color: inherit; }
+body dialog.quick-action-editor .quick-action-editor-option > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+body dialog.quick-action-editor .quick-action-editor-option em {
+  overflow: hidden;
+  color: #9a7cb8;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body dialog.quick-action-editor .quick-action-editor-option strong {
+  color: #1d1030;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* "+" hint on pages you can add */
+body dialog.quick-action-editor .quick-action-editor-option:not(:disabled)::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border: 1px solid #ead9f5;
+  border-radius: 50%;
+  color: #7541a3;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .3s ease;
+}
+body dialog.quick-action-editor .quick-action-editor-option:not(:disabled):is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  border-color: #e2b155;
+  background: linear-gradient(135deg, #fffdf8, #fff 60%);
+  box-shadow: 0 14px 26px -14px rgb(117 65 163 / 50%);
+  outline: none;
+}
+body dialog.quick-action-editor .quick-action-editor-option:not(:disabled):is(:hover, :focus-visible) .quick-action-option-icon {
+  background: linear-gradient(145deg, #9a63cc, #5b2a8c);
+  color: #fff;
+  transform: rotate(-6deg) scale(1.05);
+}
+body dialog.quick-action-editor .quick-action-editor-option:not(:disabled):is(:hover, :focus-visible)::after {
+  border-color: #e2b155;
+  background: #e2b155;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* Already added */
+body dialog.quick-action-editor .quick-action-editor-option:disabled {
+  padding-right: 10px;
+  border-color: #efe6f6;
+  background: linear-gradient(135deg, #faf6fd, #f6f0fb);
+  box-shadow: none;
+  cursor: default;
+}
+body dialog.quick-action-editor .quick-action-editor-option:disabled .quick-action-option-icon {
+  background: linear-gradient(145deg, #9a63cc, #5b2a8c);
+  color: #fff;
+}
+body dialog.quick-action-editor .quick-action-editor-option:disabled strong { color: #4a3a5e; }
+body dialog.quick-action-editor .quick-action-editor-option small {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid #f1d9a6;
+  border-radius: 999px;
+  background: #fff4dc;
+  color: #8a5a0c;
+  font-size: 11px;
+  font-weight: 600;
+}
+body dialog.quick-action-editor .quick-action-editor-option small::before { content: "✓ "; }
+
+body dialog.quick-action-editor .quick-action-editor-empty { color: #7a6a8c; }
+
+/* Replace a shortcut */
+body dialog.quick-action-editor .quick-action-replacement {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #f1d9a6;
+  border-radius: 16px;
+  background: #fffaf0;
+}
+body dialog.quick-action-editor .quick-action-replacement h3 { color: #8a5a0c; font-size: 13px; font-weight: 600; }
+body dialog.quick-action-editor .quick-action-replacement-option {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #ece3f3;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d1030;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+body dialog.quick-action-editor .quick-action-replacement-option:hover { border-color: #e2b155; background: #fffdf6; }
+body dialog.quick-action-editor .quick-action-cancel-replacement { color: #7541a3; font-size: 12px; font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body dialog.quick-action-editor[open] .quick-action-editor-option {
+    animation: qa-option-in .45s cubic-bezier(.2, .8, .2, 1) backwards;
+  }
+  body dialog.quick-action-editor[open] .quick-action-editor-option:nth-child(2n) { animation-delay: 40ms; }
+  body dialog.quick-action-editor[open] .quick-action-editor-option:nth-child(n + 3) { animation-delay: 80ms; }
+  body dialog.quick-action-editor[open] .quick-action-editor-option:nth-child(n + 5) { animation-delay: 120ms; }
+  body dialog.quick-action-editor[open] .quick-action-editor-option:nth-child(n + 7) { animation-delay: 160ms; }
+}
+@keyframes qa-option-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 560px) {
+  body dialog.quick-action-editor .quick-action-editor-options { grid-template-columns: minmax(0, 1fr); }
+}
+body dialog.quick-action-editor .quick-action-option-icon svg { color: currentColor !important; stroke: currentColor !important; }
+body dialog.quick-action-editor .quick-action-editor-close svg { color: #fff !important; stroke: currentColor !important; }
+body dialog.quick-action-editor .quick-action-editor-close:hover svg { color: #ffe2a3 !important; }
+body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3 !important; stroke: currentColor !important; }

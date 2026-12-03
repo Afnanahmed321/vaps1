@@ -135,8 +135,22 @@
     icon.dataset.lucide = item.icon;
     icon.setAttribute("aria-hidden", "true");
     const copy = document.createElement("span");
-    copy.textContent = item.title;
-    button.append(icon, copy);
+    // "Pre Configuration / Master Configuration" → small section label + page name
+    const slash = item.title.lastIndexOf(" / ");
+    const name = document.createElement("strong");
+    if (slash > -1) {
+      const section = document.createElement("em");
+      section.textContent = item.title.slice(0, slash);
+      name.textContent = item.title.slice(slash + 3);
+      copy.append(section, name);
+    } else {
+      name.textContent = item.title;
+      copy.append(name);
+    }
+    const iconTile = document.createElement("b");
+    iconTile.className = "quick-action-option-icon";
+    iconTile.append(icon);
+    button.append(iconTile, copy);
     if (isSelected) {
       const added = document.createElement("small");
       added.textContent = "Added";
