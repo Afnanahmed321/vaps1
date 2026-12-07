@@ -6,8 +6,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tunbridge High School | System Overview</title>
 
+  <script>
+    const dashboardLogin = (() => {
+      const key = "vaps-dashboard-name";
+      const loginUrl = new URL("../../Login/name-login.html", location.href);
+      const submittedName = new URLSearchParams(location.hash.slice(1)).get("login-name")?.trim().slice(0, 80);
+      const readName = () => {
+        try {
+          return sessionStorage.getItem(key);
+        } catch {
+          return history.state?.dashboardName;
+        }
+      };
+      if (submittedName) {
+        try {
+          sessionStorage.setItem(key, submittedName);
+        } catch {}
+        history.replaceState({ ...history.state, dashboardName: submittedName }, "", location.pathname + location.search);
+      }
+      const name = submittedName || readName();
+      if (!name) {
+        document.documentElement.hidden = true;
+        location.replace(loginUrl.href);
+      }
+      function logout() {
+        try {
+          sessionStorage.removeItem(key);
+        } catch {}
+        history.replaceState({ ...history.state, dashboardName: null }, "");
+        location.replace(loginUrl.href);
+      }
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted && !readName()) location.replace(loginUrl.href);
+      });
+      return { name, playIntro: Boolean(submittedName), logout };
+    })();
+  </script>
+
+  <style>
+    .site-intro {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #10091c;
+    }
+
+    .site-intro video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .site-intro-skip,
+    .site-intro-play {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      padding: 10px 16px;
+      border: 1px solid #fff9;
+      border-radius: 8px;
+      background: #10091c;
+      color: #fff;
+      font: 600 14px system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .site-intro-play {
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=overview-dashboard-grid" />
+  <link rel="stylesheet" href="style.css?v=overview-name-login" />
   <script defer src="./quick-actions.js?v=shortcut-artwork"></script>
   <script defer src="./insights-orb.js?v=motion"></script>
   <link rel="stylesheet" href="../../workspace-shell.css?v=overview-nav-icons-3" />
@@ -29,6 +107,63 @@
   <script src="../../workspace-operations.js?v=draft-dialog-2"></script>
 </head>
 <body>
+
+<dialog class="site-intro" id="site-intro" aria-label="VAPS School ERP anniversary intro">
+  <video muted playsinline preload="none" aria-label="VAPS School ERP anniversary video"></video>
+  <button type="button" class="site-intro-play" hidden>Play intro</button>
+  <button type="button" class="site-intro-skip" autofocus>Skip intro</button>
+</dialog>
+<script>
+  (() => {
+    if (!dashboardLogin.playIntro) return;
+    const intro = document.getElementById("site-intro");
+    const video = intro.querySelector("video");
+    const playButton = intro.querySelector(".site-intro-play");
+
+    let playbackTimeout;
+    function closeIntro() {
+      clearTimeout(playbackTimeout);
+      video.pause();
+      if (intro.open) intro.close();
+    }
+
+    function watchForStalledPlayback() {
+      clearTimeout(playbackTimeout);
+      playbackTimeout = setTimeout(closeIntro, 10000);
+    }
+
+    function playIntro() {
+      playButton.hidden = true;
+      watchForStalledPlayback();
+      video.play().catch((error) => {
+        if (!intro.open) return;
+        if (error.name === "NotAllowedError") {
+          clearTimeout(playbackTimeout);
+          playButton.hidden = false;
+          playButton.focus();
+        } else {
+          closeIntro();
+        }
+      });
+    }
+
+    intro.querySelector(".site-intro-skip").addEventListener("click", closeIntro);
+    playButton.addEventListener("click", playIntro);
+    intro.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeIntro();
+    });
+    video.addEventListener("ended", closeIntro);
+    video.addEventListener("error", closeIntro);
+    video.addEventListener("waiting", watchForStalledPlayback);
+    video.addEventListener("playing", () => clearTimeout(playbackTimeout));
+
+    intro.showModal();
+    video.muted = true;
+    video.src = "../../assets/video/VAPS%20School%20ERP%20%C2%B7%20Anniversary%20splash%20-%203.mp4";
+    playIntro();
+  })();
+</script>
 
 <div class="app-shell system-overview">
 
@@ -130,13 +265,16 @@
           <span>AI Edge</span>
         </button>
 
-        <button class="top-pill" id="overview-insights-trigger" type="button" aria-controls="overview-insights-card" data-dashboard-roles="admin principal">
+        <button class="top-pill" id="overview-insights-trigger" type="button" aria-controls="overview-insights-card" aria-expanded="false" data-dashboard-roles="admin principal">
           <i data-lucide="sparkles" aria-hidden="true"></i>
-          <span>Ask AI</span>
+          <span class="ask-ai-label">Ask AI</span>
         </button>
         <button class="notification" id="activity-notification-trigger" type="button" aria-label="View notifications" aria-haspopup="dialog" aria-controls="activity-notifications">
           <i data-lucide="bell" aria-hidden="true"></i>
           <b hidden></b>
+        </button>
+        <button class="top-pill" id="dashboard-logout" type="button">
+          <i data-lucide="log-out" aria-hidden="true"></i><span>Logout</span>
         </button>
       </div>
     </header>
@@ -245,7 +383,7 @@
 
           </div>
         </div>
-        <section class="overview-insights" id="overview-insights-card" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal">
+        <section class="overview-insights" id="overview-insights-card" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal" data-prompt-hidden hidden>
           <header class="overview-chart-heading">
             <div>
               <h2 id="overview-insights-title"><i data-lucide="sparkles" aria-hidden="true"></i>Ask AI</h2>
@@ -1389,21 +1527,99 @@
   const insightsQuestion = document.getElementById("overview-insights-question");
   const insightsAsk = insightsForm.closest(".overview-insights-ask");
   const insightsAskTrigger = insightsAsk.querySelector("button");
+  const insightsCard = document.getElementById("overview-insights-card");
+  const insightsTrigger = document.getElementById("overview-insights-trigger");
+  const quickActionsCard = document.querySelector(".overview-primary-grid > .quick-actions");
+  if (!quickActionsCard) throw new Error("Quick Actions card is missing from the dashboard.");
+  const quickActionsHome = document.createComment("Quick Actions home");
+  quickActionsCard.before(quickActionsHome);
+  insightsCard.before(quickActionsCard);
+  let insightsReturnPosition = null;
+  let insightsTransitioning = false;
+
   function openInsightsQuestion() {
     insightsAskTrigger.hidden = true;
     insightsForm.hidden = false;
     insightsQuestion.focus({ preventScroll: true });
   }
+
+  function animateInsightsCard(fromTrigger, onFinish) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !insightsCard.animate) {
+      onFinish();
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      const triggerBounds = insightsTrigger.getBoundingClientRect();
+      const cardBounds = insightsCard.getBoundingClientRect();
+      if (!cardBounds.width || !cardBounds.height) {
+        onFinish();
+        return;
+      }
+
+      const scaleX = triggerBounds.width / cardBounds.width;
+      const scaleY = triggerBounds.height / cardBounds.height;
+      const offsetX = triggerBounds.left - cardBounds.left;
+      const offsetY = triggerBounds.top - cardBounds.top;
+      const collapsed = {
+        transformOrigin: "top left",
+        transform: `translate(${offsetX}px, ${offsetY}px) scale(${scaleX}, ${scaleY})`,
+        opacity: 0.35
+      };
+      const expanded = {
+        transformOrigin: "top left",
+        transform: "translate(0, 0) scale(1, 1)",
+        opacity: 1
+      };
+      const animation = insightsCard.animate(
+        fromTrigger ? [collapsed, expanded] : [expanded, collapsed],
+        {
+          duration: fromTrigger ? 680 : 320,
+          easing: fromTrigger ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.4, 0, 1, 1)"
+        }
+      );
+      animation.addEventListener("finish", () => {
+        animation.cancel();
+        onFinish();
+      }, { once: true });
+    });
+  }
+
   insightsAskTrigger.addEventListener("click", openInsightsQuestion);
-  document.getElementById("overview-insights-trigger").addEventListener("click", () => {
-    document.getElementById("overview-insights-card").scrollIntoView({ block: "nearest" });
-    openInsightsQuestion();
+  insightsTrigger.addEventListener("click", () => {
+    if (insightsTransitioning) return;
+
+    if (insightsCard.hasAttribute("data-prompt-hidden")) {
+      insightsTransitioning = true;
+      insightsReturnPosition = { left: window.scrollX, top: window.scrollY };
+      quickActionsHome.parentNode.insertBefore(quickActionsCard, quickActionsHome.nextSibling);
+      insightsCard.hidden = false;
+      insightsCard.removeAttribute("data-prompt-hidden");
+      insightsTrigger.setAttribute("aria-expanded", "true");
+      insightsCard.scrollIntoView({ block: "nearest" });
+      openInsightsQuestion();
+      animateInsightsCard(true, () => { insightsTransitioning = false; });
+      return;
+    }
+
+    insightsTransitioning = true;
+    animateInsightsCard(false, () => {
+      insightsTrigger.focus({ preventScroll: true });
+      insightsCard.setAttribute("data-prompt-hidden", "");
+      insightsCard.hidden = true;
+      insightsCard.before(quickActionsCard);
+      insightsTrigger.setAttribute("aria-expanded", "false");
+      if (insightsReturnPosition) {
+        window.scrollTo({ ...insightsReturnPosition, behavior: "instant" });
+        insightsReturnPosition = null;
+      }
+      insightsTransitioning = false;
+    });
   });
 
   const insightTopics = [/attendan|absen|present/i, /fee|payment|pending/i, /result|class|score|exam|performance/i];
   const insightSummaries = [...insightsForm.closest(".overview-insights").querySelectorAll(".overview-insights-list li")];
 
-  const insightsCard = insightsForm.closest(".overview-insights");
   const insightsList = insightsCard.querySelector(".overview-insights-list");
   const insightsChat = document.getElementById("overview-insights-chat");
   const insightsThread = insightsChat.querySelector(".overview-insights-thread");
@@ -2853,17 +3069,9 @@
     queriesSearchInput?.focus();
   });
 
-  // Sync the hero greeting with the profile role selection.
-  const heroRoleName = document.getElementById("hero-role-name");
-  const roleRadios = [...document.querySelectorAll('.dashboard-role-switcher input[name="dashboard-role"]')];
-  function syncRoleControls() {
-    const checked = roleRadios.find((radio) => radio.checked) ?? roleRadios[0];
-    if (!checked) return;
-    const label = checked.labels?.[0]?.textContent.trim() || "Admin";
-    if (heroRoleName) heroRoleName.textContent = label;
-  }
-  document.querySelector(".dashboard-role-switcher")?.addEventListener("change", syncRoleControls);
-  syncRoleControls();
+  document.getElementById("hero-role-name").textContent = dashboardLogin.name || "Admin";
+  document.getElementById("dashboard-logout").addEventListener("click", dashboardLogin.logout);
+  document.querySelector(".profile-signout")?.addEventListener("click", dashboardLogin.logout);
 
   // Live Global Search across pages, modules, quick actions, and queries
   const globalSearchInput = document.getElementById("global-search-input");
