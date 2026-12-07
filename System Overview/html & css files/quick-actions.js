@@ -141,12 +141,54 @@
     }
   }
 
+  const shortcutArtwork = {
+    "layout-grid": `
+      <rect x="2.5" y="2.5" width="8" height="8" rx="2" fill="#cf8afa" stroke="#8916cf" stroke-width="1.6"/>
+      <rect x="13.5" y="2.5" width="8" height="8" rx="2" fill="#bb6ff1" stroke="#8916cf" stroke-width="1.6"/>
+      <rect x="2.5" y="13.5" width="8" height="8" rx="2" fill="#bb6ff1" stroke="#6c13b2" stroke-width="1.6"/>
+      <rect x="13.5" y="13.5" width="8" height="8" rx="2" fill="#b864ef" stroke="#6c13b2" stroke-width="1.6"/>`,
+    "graduation-cap": `
+      <path d="M5.5 11v5.2c0 2 3.6 3.9 6.5 3.9s6.5-1.9 6.5-3.9V11" fill="#6d19b7"/>
+      <path d="m1.7 9.9 9.5-5.1a1.7 1.7 0 0 1 1.6 0l9.5 5.1a1 1 0 0 1 0 1.8l-9.5 5.1a1.7 1.7 0 0 1-1.6 0l-9.5-5.1a1 1 0 0 1 0-1.8Z" fill="#9829df" stroke="#b967ed"/>
+      <path d="m12 10 5.9 1.8c.6.2 1 .8 1 1.4v4" fill="none" stroke="#ffc629" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M18.1 17h1.6l.6 2.7h-2.8z" fill="#ffb500"/>`,
+    "chart-no-axes-column-increasing": `
+      <rect x="2.5" y="15" width="5.5" height="6" rx="1.4" fill="#ae48ed"/>
+      <rect x="9.3" y="12" width="5.5" height="9" rx="1.4" fill="#9533db"/>
+      <rect x="16.1" y="9" width="5.5" height="12" rx="1.4" fill="#7516bc"/>
+      <path d="M3 11.8c6.2-.7 12-3.5 16.1-8.2" fill="none" stroke="#ffb700" stroke-width="2" stroke-linecap="round"/>
+      <path d="m16 3.5 5.1-1.7-.7 5.4Z" fill="#ffc229" stroke="#ffc229" stroke-linejoin="round"/>`,
+    "users-round": `
+      <circle cx="16.8" cy="8.5" r="3.8" fill="#c779f6"/>
+      <path d="M16 12.9c3.9 0 6 2.6 6 5.5 0 1.2-.5 1.7-1.5 1.7h-6.3V13Z" fill="#ae51e6"/>
+      <circle cx="8.2" cy="7.7" r="4.3" fill="#9329db" stroke="#b95bf0"/>
+      <path d="M2 18.8c0-3 2.8-5.6 6.2-5.6s6.2 2.6 6.2 5.6c0 1.1-.5 1.6-1.6 1.6H3.6C2.5 20.4 2 19.9 2 18.8Z" fill="#811cc8" stroke="#ab47e9"/>`,
+    wallet: `
+      <rect x="3.2" y="4" width="15.5" height="13" rx="3" fill="#6410ab" stroke="#b154eb"/>
+      <rect x="3.2" y="7" width="17" height="13" rx="3" fill="#9327d7" stroke="#b950f3"/>
+      <path d="M21.2 12h-5.5a2.3 2.3 0 0 0 0 4.6h5.5Z" fill="#7419bd" stroke="#bc64ef" stroke-linejoin="round"/>
+      <circle cx="16.1" cy="14.3" r="1.2" fill="#ffbf1a"/>`,
+    "calendar-days": `
+      <rect x="3.1" y="5" width="17.8" height="16" rx="3" fill="#8519cd" stroke="#b64cf2"/>
+      <rect x="4.6" y="10.3" width="14.8" height="9.1" rx="1.5" fill="#f3e4ff"/>
+      <path d="M8.1 3.7v3.9m7.8-3.9v3.9" stroke="#6d17b4" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M8.1 13.2h.1m3.8 0h.1m3.8 0h.1m-7.9 3.3h.1m3.8 0h.1m3.8 0h.1" stroke="#a044e8" stroke-width="1.8" stroke-linecap="round"/>`
+  };
+  const presetArtworkByHref = new Map(initialShortcuts.map(({ href, icon }) => [href, shortcutArtwork[icon]]));
+
   function renderShortcuts() {
     shortcuts.replaceChildren(...selected.map((item) => {
       const link = document.createElement("a");
       link.href = item.href;
-      const icon = document.createElement("i");
-      icon.dataset.lucide = item.icon;
+      const artwork = presetArtworkByHref.get(item.href);
+      const icon = artwork ? document.createElementNS("http://www.w3.org/2000/svg", "svg") : document.createElement("i");
+      if (artwork) {
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.classList.add("quick-action-artwork");
+        icon.innerHTML = artwork;
+      } else {
+        icon.dataset.lucide = item.icon;
+      }
       icon.setAttribute("aria-hidden", "true");
       link.append(icon, document.createTextNode(item.title));
       return link;

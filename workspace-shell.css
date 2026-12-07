@@ -3427,6 +3427,12 @@ body:has(.app-shell) .site-assistant-launcher,
   color: #b95517 !important;
 }
 
+.app-shell > .main-area > .topbar #intelligent-apps-trigger > svg:first-child {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .app-shell > .main-area > .topbar .top-actions :is(.top-pill, .notification)::after {
     content: "";

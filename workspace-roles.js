@@ -5,7 +5,7 @@
   const roles = [...switcher.querySelectorAll('input[name="dashboard-role"]')];
   const viewLabel = document.getElementById("dashboard-view-label");
   const viewBadge = document.getElementById("dashboard-view-badge");
-  const roleContent = document.querySelectorAll(".dashboard [data-dashboard-roles]");
+  const roleContent = document.querySelectorAll(".dashboard [data-dashboard-roles], .top-actions [data-dashboard-roles]");
   const overviewCharts = document.querySelector(".overview-charts");
   const detailGrid = document.querySelector(".overview-detail-grid");
   const importantDates = document.querySelector(".important-dates");

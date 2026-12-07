@@ -7,12 +7,12 @@
   <title>Tunbridge High School | System Overview</title>
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=overview-insights-white" />
-  <script defer src="./quick-actions.js?v=auto-loop-1"></script>
+  <link rel="stylesheet" href="style.css?v=overview-dashboard-grid" />
+  <script defer src="./quick-actions.js?v=shortcut-artwork"></script>
   <script defer src="./insights-orb.js?v=motion"></script>
-  <link rel="stylesheet" href="../../workspace-shell.css?v=inter-2" />
+  <link rel="stylesheet" href="../../workspace-shell.css?v=overview-nav-icons-2" />
   <link rel="stylesheet" href="../../gilroy.css?v=inter-2" />
-  <script defer src="../../workspace-roles.js?v=performance-first"></script>
+  <script defer src="../../workspace-roles.js?v=welcome-metrics"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
   <script defer src="../../workspace-activity.js?v=sample-updates"></script>
   <script defer src="../../workspace-calendar.js?v=dated-events-1"></script>
@@ -25,7 +25,7 @@
   <script defer src="../../workspace-pdf-converter.js"></script>
   <script defer src="../../workspace-media-compressor.js"></script>
   <link rel="stylesheet" href="../../workspace-operations.css?v=min-11" />
-  <link rel="stylesheet" href="overview-cards.css?v=inter-2" />
+  <link rel="stylesheet" href="overview-cards.css?v=heading-icons" />
   <script src="../../workspace-operations.js?v=draft-dialog-2"></script>
 </head>
 <body>
@@ -103,7 +103,12 @@
       <div class="top-actions">
         <div class="intelligent-apps-dropdown">
           <button class="top-pill" id="intelligent-apps-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intelligent-apps-menu">
-            <i data-lucide="sparkles"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <g transform="translate(0.32 0.17)">
+                <path d="M9.64 6.64C9.89 6.02 10.11 6.02 10.36 6.64L11.98 10.6C12.06 10.81 12.19 10.94 12.4 11.02L16.36 12.64C16.98 12.89 16.98 13.11 16.36 13.36L12.4 14.98C12.19 15.06 12.06 15.19 11.98 15.4L10.36 19.36C10.11 19.98 9.89 19.98 9.64 19.36L8.02 15.4C7.94 15.19 7.81 15.06 7.6 14.98L3.64 13.36C3.02 13.11 3.02 12.89 3.64 12.64L7.6 11.02C7.81 10.94 7.94 10.81 8.02 10.6L9.64 6.64Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/>
+                <path d="M18.23 3.4C18.42 2.94 18.58 2.94 18.77 3.4L19.18 4.4C19.26 4.61 19.39 4.74 19.6 4.82L20.6 5.23C21.05 5.42 21.05 5.58 20.6 5.77L19.6 6.18C19.39 6.26 19.26 6.39 19.18 6.6L18.77 7.6C18.58 8.05 18.42 8.05 18.23 7.6L17.82 6.6C17.74 6.39 17.61 6.26 17.4 6.18L16.4 5.77C15.95 5.58 15.95 5.42 16.4 5.23L17.4 4.82C17.61 4.74 17.74 4.61 17.82 4.4L18.23 3.4Z" fill="#141B34"/>
+              </g>
+            </svg>
             <span>Intelligent Apps</span>
             <i data-lucide="chevron-down" class="tiny-chevron"></i>
           </button>
@@ -125,6 +130,10 @@
           <span>AI Edge</span>
         </button>
 
+        <button class="top-pill" id="overview-insights-trigger" type="button" aria-controls="overview-insights-card" data-dashboard-roles="admin principal">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Ask AI</span>
+        </button>
         <button class="notification" id="activity-notification-trigger" type="button" aria-label="View notifications" aria-haspopup="dialog" aria-controls="activity-notifications">
           <i data-lucide="bell" aria-hidden="true"></i>
           <b hidden></b>
@@ -148,130 +157,196 @@
         <div class="module-tool-list"></div>
       </div>
       <footer class="page-footer">
-        <span><i data-lucide="shield"></i> © Tunbridge High School</span>
-        <span>VAPS Digital Campus</span>
-        <span><i data-lucide="phone"></i> School ERP</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c2.1 0 3 2.2 6.8 2.5.7.1 1.2.6 1.2 1.3v5.3c0 4.1-3 7.3-8 9.4-5-2.1-8-5.3-8-9.4V6.5c0-.7.5-1.2 1.2-1.3C9 4.9 9.9 2.7 12 2.7Z"/></svg> © Tunbridge High School</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7d36b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5V6a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6v10.5M5 16.5h14l2.4 2.1c.4.4.1 1-.4 1H3c-.5 0-.8-.6-.4-1Z"/></svg> VAPS Digital Campus</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 3.5c.7-.4 1.4-.2 1.8.5l1.7 3.1c.3.6.2 1.2-.3 1.6l-1.2 1.1a13.2 13.2 0 0 0 6.6 6.6l1.1-1.2c.4-.5 1-.6 1.6-.3l3.1 1.7c.7.4.9 1.1.5 1.8l-1 1.7c-.4.7-1.2 1.1-2 1-7.4-1-13.7-7.2-14.6-14.6-.1-.8.3-1.6 1-2Z"/><path d="M14 3.2a7 7 0 0 1 6.8 6.8M14 6.8a3.4 3.4 0 0 1 3.2 3.2"/></svg> School ERP</span>
       </footer>
     </section>
 
-    <section class="welcome-hero" aria-labelledby="welcome-title">
-      <div class="hero-copy">
-        <p class="hero-greeting">Welcome back, <span id="hero-role-name">Admin</span> <span aria-hidden="true">👋</span></p>
-        <h1 id="welcome-title">Tunbridge <span class="hero-school-name-accent">High School</span></h1>
-        <p class="hero-description">A unified platform to manage academics, students, staff and school operations.</p>
-        <div class="hero-details">
-          <button type="button" class="hero-badge hero-badge-interactive" id="hero-date-calendar-btn" title="Open School Calendar">
-            <i data-lucide="calendar-days" aria-hidden="true"></i>
-            <time id="welcome-date"></time>
-          </button>
-          <div class="hero-badge">
-            <i data-lucide="graduation-cap" aria-hidden="true"></i>
-            <span>Academic Year: <span id="welcome-academic-year">2026 – 2027</span></span>
+    <section class="dashboard">
+      <section class="welcome-hero" aria-labelledby="welcome-title">
+        <div class="welcome-overview-main">
+          <div class="hero-copy">
+            <p class="hero-greeting">Welcome back, <span id="hero-role-name">Admin</span> <span aria-hidden="true">👋</span></p>
+            <h1 id="welcome-title">Tunbridge <span class="hero-school-name-accent">High School</span></h1>
+            <p class="hero-description">A unified platform to manage academics, students, staff and school operations.</p>
+            <div class="hero-details">
+              <button type="button" class="hero-badge hero-badge-interactive" id="hero-date-calendar-btn" title="Open School Calendar">
+                <i data-lucide="calendar-days" aria-hidden="true"></i>
+                <time id="welcome-date"></time>
+              </button>
+              <div class="hero-badge">
+                <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                <span>Academic Year: <span id="welcome-academic-year">2026 – 2027</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="metrics-grid students-overview-grid">
+
+            <a href="../../Applications/html%20%26%20css%20files/application.html#register-form" class="metric-card overview-stat-card blue" data-dashboard-roles="admin principal">
+              <div class="metric-icon">
+                <svg class="metric-card-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.5 4.5h6.8l4.2 4.2v10.8H6.5zM13 4.5V9h4.5M9 11.5h2.5M9 14.2h6M9 16.9h4" fill="none" stroke="#0676cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="metric-divider" aria-hidden="true"></span>
+              <div class="metric-content"><span>Applications</span><strong>6,183</strong><small class="operations-kpi-trend" data-current="6183" data-previous="5945"></small></div>
+              <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
+            </a>
+
+            <a href="../../Students/html%20%26%20css%20files/students.html#student-form" class="metric-card overview-stat-card orange" data-dashboard-roles="admin principal teacher">
+              <div class="metric-icon">
+                <svg class="metric-card-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.1 12.4a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4Zm-2 2c2.9-.9 5.9.9 5.9 4.2 0 .8-.4 1.1-1.1 1.1h-4.1c.3-1.9-.1-3.8-.7-5.3ZM8.7 12.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6ZM2.4 18.7c0-3.3 2.8-5.5 6.3-5.5s6.3 2.2 6.3 5.5c0 .7-.4 1-1.1 1H3.5c-.7 0-1.1-.3-1.1-1Z" fill="#e97500"/>
+                </svg>
+              </div>
+              <span class="metric-divider" aria-hidden="true"></span>
+              <div class="metric-content"><span>Students</span><strong>104</strong><small class="operations-kpi-trend" data-current="104" data-previous="100"></small></div>
+              <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
+            </a>
+
+            <a href="../../Teachers/html%20%26%20css%20files/teachers.html" class="metric-card overview-stat-card green" data-dashboard-roles="admin principal">
+              <div class="metric-icon">
+                <svg class="metric-card-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m2.3 9.2 8.9-4.1a2 2 0 0 1 1.6 0l8.9 4.1a1.2 1.2 0 0 1 0 2.2l-8.9 4.1a2 2 0 0 1-1.6 0l-8.9-4.1a1.2 1.2 0 0 1 0-2.2ZM5.4 14l5.5 2.6c.7.3 1.5.3 2.2 0l5.5-2.6v3.2c0 1.4-3.8 3.3-6.6 3.3s-6.6-1.9-6.6-3.3Z" fill="#299c15"/>
+                  <path d="M21 11v6" stroke="#299c15" stroke-width="1.4"/>
+                  <circle cx="21" cy="18" r="1.3" fill="#299c15"/>
+                </svg>
+              </div>
+              <span class="metric-divider" aria-hidden="true"></span>
+              <div class="metric-content"><span>Teachers</span><strong>80</strong><small class="operations-kpi-trend" data-current="80" data-previous="81"></small></div>
+              <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
+            </a>
+
+            <a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-operations" class="metric-card overview-stat-card purple" data-dashboard-roles="admin principal accountant">
+              <div class="metric-icon">
+                <svg class="metric-card-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 9 11.1-4.2a1.3 1.3 0 0 1 1.8 1.2v2.8" fill="none" stroke="#7e1ac4" stroke-width="1.6" stroke-linejoin="round"/>
+                  <rect x="3.5" y="8.8" width="16.2" height="10.6" rx="2" fill="#7e1ac4"/>
+                  <path d="M19.8 12h-3.3a2 2 0 0 0 0 4h3.3Z" fill="#f7eaff"/>
+                  <circle cx="16.7" cy="14" r=".65" fill="#7e1ac4"/>
+                </svg>
+              </div>
+              <span class="metric-divider" aria-hidden="true"></span>
+              <div class="metric-content"><span>Fee Collection</span><strong>₹36,140</strong><small class="operations-kpi-trend" data-current="36140" data-previous="34750"></small></div>
+              <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
+            </a>
+
+            <a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-operations" class="metric-card overview-stat-card annual-revenue-metric" data-dashboard-roles="accountant" hidden>
+              <div class="metric-icon" aria-hidden="true"><i data-lucide="indian-rupee"></i></div>
+              <span class="metric-divider" aria-hidden="true"></span>
+              <div class="metric-content">
+                <span>Revenue for the Year</span>
+                <strong title="Example annual revenue">₹4,82,750</strong>
+                <small class="operations-kpi-trend" data-current="482750" data-previous="466350"></small><small id="annual-revenue-year"></small>
+              </div>
+              <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
+            </a>
+
           </div>
         </div>
-      </div>
-      <div class="hero-ribbon" aria-hidden="true"></div>
-      <div class="hero-building" role="img" aria-label="Tunbridge High School campus"></div>
-      <span class="hero-laurel" aria-hidden="true"></span>
-    </section>
-
-    <script>
-      (() => {
-        const timeZone = "Asia/Kolkata";
-        const today = new Date();
-        const welcomeDate = document.getElementById("welcome-date");
-        welcomeDate.dateTime = today.toLocaleDateString("sv-SE", { timeZone });
-        welcomeDate.textContent = today.toLocaleDateString("en-GB", {
-          timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric"
-        });
-        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-
-        function typeBannerText(element, start, interval) {
-          const text = element.textContent.trim();
-          const accessible = document.createElement("span");
-          accessible.className = "hero-typed-accessible";
-          accessible.textContent = text;
-
-          const visual = document.createElement("span");
-          visual.setAttribute("aria-hidden", "true");
-          let delay = start;
-          for (const part of element.childNodes) {
-            const segment = part.nodeType === Node.ELEMENT_NODE
-              ? part.cloneNode(false)
-              : document.createDocumentFragment();
-            for (const character of part.textContent) {
-              if (/\s/.test(character)) {
-                segment.append(character);
-                continue;
-              }
-              const letter = document.createElement("span");
-              letter.className = "hero-typed-letter";
-              letter.textContent = character;
-              letter.style.setProperty("--hero-letter-delay", `${delay}ms`);
-              segment.append(letter);
-              delay += interval;
-            }
-            visual.append(segment);
-          }
-          element.replaceChildren(accessible, visual);
-        }
-
-        const title = document.getElementById("welcome-title");
-        typeBannerText(title, 250, 95);
-        typeBannerText(title.parentElement.querySelector(".hero-description"), 2800, 38);
-      })();
-    </script>
-
-    <section class="dashboard">
-      <div class="metrics-grid students-overview-grid">
-
-        <a href="../../Applications/html%20%26%20css%20files/application.html#register-form" class="metric-card overview-stat-card blue" data-dashboard-roles="admin principal">
-          <div class="metric-icon"><img src="../../assets/application.png" alt="" aria-hidden="true" /></div>
-          <span class="metric-divider" aria-hidden="true"></span>
-          <div class="metric-content"><span>Applications</span><strong>6,183</strong><small class="operations-kpi-trend" data-current="6183" data-previous="5945"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-        </a>
-
-        <a href="../../Students/html%20%26%20css%20files/students.html#student-form" class="metric-card overview-stat-card orange" data-dashboard-roles="admin principal teacher">
-          <div class="metric-icon"><img src="../../assets/students.png" alt="" aria-hidden="true" /></div>
-          <span class="metric-divider" aria-hidden="true"></span>
-          <div class="metric-content"><span>Students</span><strong>104</strong><small class="operations-kpi-trend" data-current="104" data-previous="100"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-        </a>
-
-        <a href="../../Teachers/html%20%26%20css%20files/teachers.html" class="metric-card overview-stat-card green" data-dashboard-roles="admin principal">
-          <div class="metric-icon"><img src="../../assets/teachers.png" alt="" aria-hidden="true" /></div>
-          <span class="metric-divider" aria-hidden="true"></span>
-          <div class="metric-content"><span>Teachers</span><strong>80</strong><small class="operations-kpi-trend" data-current="80" data-previous="81"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-        </a>
-
-        <a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-operations" class="metric-card overview-stat-card purple" data-dashboard-roles="admin principal accountant">
-          <div class="metric-icon"><img src="../../assets/fee-collection.png" alt="" aria-hidden="true" /></div>
-          <span class="metric-divider" aria-hidden="true"></span>
-          <div class="metric-content"><span>Fee Collection</span><strong>₹36,140</strong><small class="operations-kpi-trend" data-current="36140" data-previous="34750"></small></div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-        </a>
-
-        <a href="../../Fees/html%20%26%20css%20files/fee-collection.html#fee-operations" class="metric-card overview-stat-card annual-revenue-metric" data-dashboard-roles="accountant" hidden>
-          <div class="metric-icon" aria-hidden="true"><i data-lucide="indian-rupee"></i></div>
-          <span class="metric-divider" aria-hidden="true"></span>
-          <div class="metric-content">
-            <span>Revenue for the Year</span>
-            <strong title="Example annual revenue">₹4,82,750</strong>
-            <small class="operations-kpi-trend" data-current="482750" data-previous="466350"></small><small id="annual-revenue-year"></small>
+        <section class="overview-insights" id="overview-insights-card" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal">
+          <header class="overview-chart-heading">
+            <div>
+              <h2 id="overview-insights-title"><i data-lucide="sparkles" aria-hidden="true"></i>Ask AI</h2>
+            </div>
+            <img class="overview-insights-robot" src="../../assets/overview-insights-robot.png" alt="" width="120" height="120" decoding="async">
+          </header>
+          <ul class="overview-insights-list">
+            <li><span>Attendance <small>Up 2 percentage points from last week</small></span> <strong>94.5%</strong></li>
+            <li><span>Pending fees <small>Follow up with parents</small></span> <strong>₹4.5 lakh</strong></li>
+            <li><span>Class 10 <small>Academic result</small></span> <strong>98%</strong></li>
+          </ul>
+          <div class="overview-insights-chat" id="overview-insights-chat" hidden>
+            <div class="overview-insights-thread" aria-live="polite"></div>
+            <button type="button" class="overview-insights-back"><i data-lucide="arrow-left" aria-hidden="true"></i>Back to insights</button>
           </div>
-          <div class="metric-ribbon" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-        </a>
+          <div class="overview-insights-ask">
+            <button class="overview-insights-ask-trigger" type="button" aria-controls="overview-insights-form"><i data-lucide="sparkles" aria-hidden="true"></i>Ask</button>
+            <form class="overview-insights-form" id="overview-insights-form" hidden>
+              <div class="overview-insights-input">
+                <span class="overview-insights-orb" aria-hidden="true"></span>
+                <div class="overview-insights-field">
+                  <input type="text" id="overview-insights-question" aria-label="Ask about attendance, fees, or results" placeholder=" " required maxlength="160">
+                  <span class="overview-insights-placeholder" aria-hidden="true">Ask <span class="overview-insights-topics"><span>Attendance</span><span>Fees</span><span>Results</span></span></span>
+                </div>
+                <button type="submit" aria-label="Ask about insights"><i data-lucide="send" aria-hidden="true"></i></button>
+              </div>
+              <p class="overview-insights-answer" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </section>
 
-      </div>
+      <script>
+        (() => {
+          const timeZone = "Asia/Kolkata";
+          const today = new Date();
+          const welcomeDate = document.getElementById("welcome-date");
+          welcomeDate.dateTime = today.toLocaleDateString("sv-SE", { timeZone });
+          welcomeDate.textContent = today.toLocaleDateString("en-GB", {
+            timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric"
+          });
+          if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+          function typeBannerText(element, start, interval) {
+            const text = element.textContent.trim();
+            const accessible = document.createElement("span");
+            accessible.className = "hero-typed-accessible";
+            accessible.textContent = text;
+            const visual = document.createElement("span");
+            visual.setAttribute("aria-hidden", "true");
+            let delay = start;
+            for (const part of element.childNodes) {
+              const segment = part.nodeType === Node.ELEMENT_NODE
+                ? part.cloneNode(false)
+                : document.createDocumentFragment();
+              for (const character of part.textContent) {
+                if (/\s/.test(character)) {
+                  segment.append(character);
+                  continue;
+                }
+                const letter = document.createElement("span");
+                letter.className = "hero-typed-letter";
+                letter.textContent = character;
+                letter.style.setProperty("--hero-letter-delay", `${delay}ms`);
+                segment.append(letter);
+                delay += interval;
+              }
+              visual.append(segment);
+            }
+            element.replaceChildren(accessible, visual);
+          }
+          const title = document.getElementById("welcome-title");
+          typeBannerText(title, 250, 95);
+          typeBannerText(title.parentElement.querySelector(".hero-description"), 2800, 38);
+        })();
+      </script>
 
       <div class="overview-primary-grid">
         <article class="overview-chart" aria-labelledby="performance-title" data-dashboard-roles="admin principal teacher">
           <header class="overview-chart-heading">
-            <h2 id="performance-title" tabindex="-1"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i>Academic Performance</h2>
+            <h2 id="performance-title" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="3" y="22" width="6" height="8" rx="1.5" fill="#bc86ed"/>
+                <rect x="12" y="18" width="6" height="12" rx="1.5" fill="#a557e6"/>
+                <rect x="21" y="12" width="7" height="18" rx="1.5" fill="#7d22d4"/>
+                <path d="M2 19C11 18 19 13 25 5.5" stroke="#f58a00" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="m21 5 6.5-2.5-1 7z" fill="#ff9d0a" stroke="#ff9d0a" stroke-linejoin="round"/>
+              </svg>
+              <span class="performance-title-divider" aria-hidden="true"></span>
+              Academic Performance
+            </h2>
             <details class="performance-term-picker" id="performance-term-picker">
-              <summary><i data-lucide="calendar-days" aria-hidden="true"></i><span id="performance-term-label">Term 1</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+              <summary>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="16" rx="3.5" fill="#f2e5fb" stroke="#581c87" stroke-width="1.9"/>
+                  <path d="M8 3.4v4.2m8-4.2v4.2M4 10h16" stroke="#672493" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M8 13.3h.1m-.1 3.6h.1" stroke="#672493" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M12 13.3h.1m3.9 0h.1M12 16.9h.1m3.9 0h.1" stroke="#f58208" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+                <span id="performance-term-label">Term 1</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </summary>
               <fieldset class="performance-term-panel">
                 <legend>Academic period</legend>
                 <label><input type="radio" name="performance-term" value="term1" data-label="Term 1" checked><span><strong>Term 1</strong><small>Apr 2026 – Jul 2026</small></span></label>
@@ -332,7 +407,16 @@
 
         <section class="overview-chart quick-actions" aria-labelledby="quick-actions-title">
           <header class="overview-chart-heading">
-            <h2 id="quick-actions-title"><i data-lucide="zap" aria-hidden="true"></i>Quick Actions</h2>
+            <h2 id="quick-actions-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#7820c6" stroke="#bd69f4"/>
+                <rect x="3" y="3" width="26" height="26" rx="6.5" fill="#6211ad" stroke="#a33be7"/>
+                <path d="M4 15V10a6 6 0 0 1 6-6h6c-1.5 3.6-9.6 3.2-12 11Z" fill="#ecd0ff" opacity=".68"/>
+                <path d="M21 28c4.3-1.5 6.4-3.7 7-7.2v1.8a5.4 5.4 0 0 1-5.4 5.4Z" fill="#d18aff" opacity=".8"/>
+                <path d="m19.6 6.7-9.2 10.4a.65.65 0 0 0 .5 1.1h4.2l-1.9 6.9a.65.65 0 0 0 1.13.61l9.15-10.4a.65.65 0 0 0-.49-1.08h-4.1l1.81-6.87a.65.65 0 0 0-1.1-.66Z" fill="#fff7ff"/>
+              </svg>
+              Quick Actions
+            </h2>
             <button type="button" class="quick-action-add-button" id="quick-action-add" aria-haspopup="dialog" aria-controls="quick-action-editor">
               <i data-lucide="plus" aria-hidden="true"></i><span>Add Quick Action</span>
             </button>
@@ -377,43 +461,21 @@
             </section>
           </div>
         </dialog>
-        <section class="overview-chart overview-insights" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal">
-          <header class="overview-chart-heading">
-            <div>
-              <h2 id="overview-insights-title"><i data-lucide="sparkles" aria-hidden="true"></i>AI Insights</h2>
-            </div>
-            <img class="overview-insights-robot" src="../../assets/overview-insights-robot.png" alt="" width="120" height="120" decoding="async">
-          </header>
-          <ul class="overview-insights-list">
-            <li><span>Attendance <small>Up 2 percentage points from last week</small></span> <strong>94.5%</strong></li>
-            <li><span>Pending fees <small>Follow up with parents</small></span> <strong>₹4.5 lakh</strong></li>
-            <li><span>Class 10 <small>Academic result</small></span> <strong>98%</strong></li>
-          </ul>
-          <div class="overview-insights-chat" id="overview-insights-chat" hidden>
-            <div class="overview-insights-thread" aria-live="polite"></div>
-            <button type="button" class="overview-insights-back"><i data-lucide="arrow-left" aria-hidden="true"></i>Back to insights</button>
-          </div>
-          <div class="overview-insights-ask">
-            <button class="overview-insights-ask-trigger" type="button" aria-controls="overview-insights-form"><i data-lucide="sparkles" aria-hidden="true"></i>Ask</button>
-            <form class="overview-insights-form" id="overview-insights-form" hidden>
-              <div class="overview-insights-input">
-                <span class="overview-insights-orb" aria-hidden="true"></span>
-                <div class="overview-insights-field">
-                  <input type="text" id="overview-insights-question" aria-label="Ask about attendance, fees, or results" placeholder=" " required maxlength="160">
-                  <span class="overview-insights-placeholder" aria-hidden="true">Ask <span class="overview-insights-topics"><span>Attendance</span><span>Fees</span><span>Results</span></span></span>
-                </div>
-                <button type="submit" aria-label="Ask about insights"><i data-lucide="send" aria-hidden="true"></i></button>
-              </div>
-              <p class="overview-insights-answer" role="status"></p>
-            </form>
-          </div>
-        </section>
       </div>
 
       <section class="overview-charts" aria-label="Attendance and fee collection">
         <article class="overview-chart" aria-labelledby="attendance-title" data-dashboard-roles="admin principal teacher">
           <header class="overview-chart-heading">
-            <h2 id="attendance-title" tabindex="-1"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i>Student Attendance</h2>
+            <h2 id="attendance-title" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="3" y="22" width="6" height="8" rx="1.5" fill="#bc86ed"/>
+                <rect x="12" y="18" width="6" height="12" rx="1.5" fill="#a557e6"/>
+                <rect x="21" y="12" width="7" height="18" rx="1.5" fill="#7d22d4"/>
+                <path d="M2 19C11 18 19 13 25 5.5" stroke="#f58a00" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="m21 5 6.5-2.5-1 7z" fill="#ff9d0a" stroke="#ff9d0a" stroke-linejoin="round"/>
+              </svg>
+              Student Attendance
+            </h2>
           </header>
           <div class="attendance-filters" role="group" aria-label="Attendance filters">
             <label class="attendance-filter attendance-date-field">
@@ -470,7 +532,15 @@
 
         <article class="overview-chart staff-attendance" aria-labelledby="staff-attendance-title" data-dashboard-roles="admin principal">
           <header class="overview-chart-heading">
-            <h2 id="staff-attendance-title" tabindex="-1"><i data-lucide="users-round" aria-hidden="true"></i>Staff Attendance</h2>
+            <h2 id="staff-attendance-title" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="16.8" cy="8.5" r="3.8" fill="#c779f6"/>
+                <path d="M16 12.9c3.9 0 6 2.6 6 5.5 0 1.2-.5 1.7-1.5 1.7h-6.3V13Z" fill="#ae51e6"/>
+                <circle cx="8.2" cy="7.7" r="4.3" fill="#9329db" stroke="#b95bf0"/>
+                <path d="M2 18.8c0-3 2.8-5.6 6.2-5.6s6.2 2.6 6.2 5.6c0 1.1-.5 1.6-1.6 1.6H3.6C2.5 20.4 2 19.9 2 18.8Z" fill="#811cc8" stroke="#ab47e9"/>
+              </svg>
+              Staff Attendance
+            </h2>
           </header>
           <div class="attendance-filters" role="group" aria-label="Staff attendance filters">
             <label class="attendance-filter attendance-date-field"><span>Date</span><input type="date" id="staff-attendance-date" required></label>
@@ -505,7 +575,15 @@
         </article>
         <article class="overview-chart fee-overview" aria-labelledby="fee-overview-title" data-dashboard-roles="admin accountant">
           <header class="overview-chart-heading">
-            <h2 id="fee-overview-title" tabindex="-1"><i data-lucide="wallet-cards" aria-hidden="true"></i>Fee Collection</h2>
+            <h2 id="fee-overview-title" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.2" y="4" width="15.5" height="13" rx="3" fill="#6410ab" stroke="#b154eb"/>
+                <rect x="3.2" y="7" width="17" height="13" rx="3" fill="#9327d7" stroke="#b950f3"/>
+                <path d="M21.2 12h-5.5a2.3 2.3 0 0 0 0 4.6h5.5Z" fill="#7419bd" stroke="#bc64ef" stroke-linejoin="round"/>
+                <circle cx="16.1" cy="14.3" r="1.2" fill="#ffbf1a"/>
+              </svg>
+              Fee Collection
+            </h2>
             <a class="fee-overview-open" href="../../Fees/html%20%26%20css%20files/fee-collection.html">Open Collection <i data-lucide="arrow-right" aria-hidden="true"></i></a>
           </header>
           <div class="attendance-filters" role="group" aria-label="Fee collection filters">
@@ -530,7 +608,20 @@
       <div class="overview-updates-grid">
         <section class="overview-chart timetable-card" aria-labelledby="timetable-title">
           <header class="overview-chart-heading">
-            <h2 id="timetable-title"><i data-lucide="calendar-clock" aria-hidden="true"></i>Timetable</h2>
+            <h2 id="timetable-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="timetable-rim" x2="0%" y2="100%"><stop stop-color="#d36bff"/><stop offset=".25" stop-color="#9615de"/><stop offset=".76" stop-color="#6b13bd"/><stop offset="1" stop-color="#3e075f"/></linearGradient>
+                  <radialGradient id="timetable-face" cx="34%" cy="28%" r="78%"><stop stop-color="#fff"/><stop offset="1" stop-color="#e5d5f7"/></radialGradient>
+                  <linearGradient id="timetable-hands" x2="100%" y2="100%"><stop stop-color="#be47f6"/><stop offset=".7" stop-color="#8610d7"/><stop offset="1" stop-color="#470877"/></linearGradient>
+                </defs>
+                <circle cx="16" cy="16" r="14.5" fill="url(#timetable-rim) #871bc7" stroke="#601089" stroke-width=".6"/>
+                <circle cx="16" cy="16" r="11.9" fill="url(#timetable-face) #f4e8ff" stroke="#58118e" stroke-width=".65"/>
+                <path d="M5 12A11.7 11.7 0 0 1 17 3.3m1.6 25.3a12.8 12.8 0 0 0 8.8-6.5" stroke="#efb7ff" stroke-opacity=".65" stroke-width=".8" stroke-linecap="round"/>
+                <path d="M16.2 9.3v7l5.6 3.4" stroke="url(#timetable-hands) #881aca" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Timetable
+            </h2>
           </header>
           <div class="timetable-filters" role="group" aria-label="Timetable filters">
             <label class="attendance-filter">
@@ -574,7 +665,19 @@
         </section>
         <section class="overview-chart recent-activities" id="recent-activities" aria-labelledby="recent-activities-title">
           <header class="overview-chart-heading">
-            <h2 id="recent-activities-title"><i data-lucide="activity" aria-hidden="true"></i>Recent Activities</h2>
+            <h2 id="recent-activities-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="activity-pulse" x2="0%" y2="100%"><stop stop-color="#32c7ff"/><stop offset=".48" stop-color="#0097ed"/><stop offset="1" stop-color="#0054be"/></linearGradient>
+                  <radialGradient id="activity-dot" cx="29%" cy="24%" r="76%"><stop stop-color="#57d7ff"/><stop offset=".48" stop-color="#079fe9"/><stop offset="1" stop-color="#0055b3"/></radialGradient>
+                </defs>
+                <path d="M2.7 17.2h7.5l5.4-10.8 4.9 18 4.2-8.9h3.7" stroke="#0650a0" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.7 16.9h7.5l5.4-10.8 4.9 18 4.2-8.9h3.7" stroke="url(#activity-pulse) #058ddf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 16.1h6.8l5.4-10.4" stroke="#8fe8ff" stroke-opacity=".75" stroke-width=".7" stroke-linecap="round"/>
+                <circle cx="27.9" cy="14.7" r="3" fill="url(#activity-dot) #078cdb" stroke="#0764bb" stroke-width=".55"/>
+              </svg>
+              Recent Activities
+            </h2>
           </header>
           <dl class="recent-activity-totals" aria-label="Workspace activity totals">
             <div><i data-lucide="calendar-check" aria-hidden="true"></i><dt>Calendar updates</dt><dd id="recent-calendar-update-count">0</dd></div>
@@ -587,7 +690,20 @@
         </section>
         <section class="overview-chart important-dates" aria-labelledby="important-dates-title">
           <header class="overview-chart-heading">
-            <h2 id="important-dates-title" tabindex="-1"><i data-lucide="calendar-days" aria-hidden="true"></i>Important Dates</h2>
+            <h2 id="important-dates-title" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dates-frame" x2="0%" y2="100%"><stop stop-color="#ffbb32"/><stop offset=".42" stop-color="#ff8906"/><stop offset="1" stop-color="#e65000"/></linearGradient>
+                  <linearGradient id="dates-tile" x2="0%" y2="100%"><stop stop-color="#ffac22"/><stop offset="1" stop-color="#f35a00"/></linearGradient>
+                </defs>
+                <rect x="2.7" y="6" width="26.6" height="23.4" rx="6.1" fill="url(#dates-frame) #ff8009" stroke="#d24b00" stroke-width=".8"/>
+                <rect x="4.8" y="12" width="22.4" height="15.4" rx="3.3" fill="#fff3ef" stroke="#ef6700" stroke-width=".7"/>
+                <rect x="8" y="2.7" width="3.5" height="7.1" rx="1.75" fill="url(#dates-tile) #ff8307" stroke="#d85a00" stroke-width=".5"/>
+                <rect x="20.5" y="2.7" width="3.5" height="7.1" rx="1.75" fill="url(#dates-tile) #ff8307" stroke="#d85a00" stroke-width=".5"/>
+                <path d="M9.4 15.7h.5m5.9 0h.5m5.9 0h.5M9.4 22.3h.5m5.9 0h.5m5.9 0h.5" stroke="url(#dates-tile) #fc7700" stroke-width="3.4" stroke-linecap="round"/>
+              </svg>
+              Important Dates
+            </h2>
             <button class="important-dates-calendar" type="button" id="updates-view-school-calendar" aria-haspopup="dialog" aria-controls="school-calendar">View Calendar</button>
           </header>
           <div class="important-dates-content" tabindex="0" role="region" aria-label="School events">
@@ -616,14 +732,75 @@
       <section class="query-filter-bar" aria-labelledby="query-filter-heading">
         <p class="query-filter-label" id="query-filter-heading">FILTER BY CATEGORY</p>
         <div class="topic-pills" role="group" aria-label="Filter administrative queries">
-            <button class="selected" type="button" data-query-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-query-filter="operations" aria-pressed="false"><i data-lucide="briefcase-business"></i>Operations</button>
-            <button type="button" data-query-filter="overview" aria-pressed="false"><i data-lucide="chart-no-axes-column-increasing"></i>Overview</button>
-            <button type="button" data-query-filter="academics" aria-pressed="false"><i data-lucide="book-open"></i>Academics</button>
-            <button type="button" data-query-filter="attendance" aria-pressed="false"><i data-lucide="calendar-days"></i>Attendance</button>
-            <button type="button" data-query-filter="finance" aria-pressed="false"><i data-lucide="wallet"></i>Finance</button>
-            <button type="button" data-query-filter="staff" aria-pressed="false"><i data-lucide="users-round"></i>Staff</button>
-            <button type="button" data-query-filter="admissions" aria-pressed="false"><i data-lucide="user-round-plus"></i>Admissions</button>
+            <button class="selected" type="button" data-query-filter="all" aria-pressed="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="8" height="8" rx="2.3" fill="#f2e3fb" stroke="#6722a5" stroke-width="1.4"/>
+                <rect x="13.5" y="2.5" width="8" height="8" rx="2.3" fill="#efdcfa" stroke="#6722a5" stroke-width="1.4"/>
+                <rect x="2.5" y="13.5" width="8" height="8" rx="2.3" fill="#edd8f9" stroke="#6722a5" stroke-width="1.4"/>
+                <rect x="13.5" y="13.5" width="8" height="8" rx="2.3" fill="#e6cdf6" stroke="#6722a5" stroke-width="1.4"/>
+              </svg>
+              All
+            </button>
+            <button type="button" data-query-filter="operations" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 7V5.7A1.7 1.7 0 0 1 9.7 4h4.6A1.7 1.7 0 0 1 16 5.7V7" stroke="#dc6900" stroke-width="1.5"/>
+                <rect x="2.5" y="7.2" width="19" height="13.2" rx="3" fill="#ffd48c" stroke="#d66200" stroke-width="1.5"/>
+                <path d="M3 10.5c0 3.2 4.7 4.2 9 4.2s9-1 9-4.2" fill="#ffe8bd" stroke="#e16d00" stroke-width="1.4"/>
+                <rect x="10" y="12.8" width="4" height="3.8" rx="1" fill="#fff7e9" stroke="#dd6800" stroke-width="1.2"/>
+              </svg>
+              Operations
+            </button>
+            <button type="button" data-query-filter="overview" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="13" width="4.5" height="7.5" rx="1.6" fill="#e7c8f9" stroke="#6924a7" stroke-width="1.3"/>
+                <rect x="9.7" y="9.5" width="4.5" height="11" rx="1.6" fill="#dfb6f7" stroke="#6924a7" stroke-width="1.3"/>
+                <rect x="16.4" y="4.2" width="4.5" height="16.3" rx="1.6" fill="#d4a3f4" stroke="#6924a7" stroke-width="1.3"/>
+              </svg>
+              Overview
+            </button>
+            <button type="button" data-query-filter="academics" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.8 6.6c0-.9.6-1.4 1.5-1.5C7.7 4.7 10 5.5 12 7.4c2-1.9 4.3-2.7 7.7-2.3.9.1 1.5.6 1.5 1.5v11c0 .9-.6 1.4-1.5 1.3-3.2-.3-5.7.5-7.7 2.2-2-1.7-4.5-2.5-7.7-2.2-.9.1-1.5-.4-1.5-1.3Z" fill="#f0defa" stroke="#6821a2" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M12 8v11.5M4.5 7.2c2.4-.5 4.5.2 6 1.3m3 0c1.5-1.1 3.6-1.8 6-1.3" stroke="#cca8e5" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+              Academics
+            </button>
+            <button type="button" data-query-filter="attendance" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.1" y="5.4" width="17.8" height="15.6" rx="3.1" fill="#fff0db" stroke="#dd6b00" stroke-width="1.5"/>
+                <path d="M4 9.3h16" stroke="#e57b08" stroke-width="1.5"/>
+                <path d="M8 3.8v3m8-3v3" stroke="#da6800" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M8 12.8h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1" stroke="#7c2aad" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              Attendance
+            </button>
+            <button type="button" data-query-filter="finance" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.3" y="5.2" width="15.2" height="13.1" rx="3" fill="#e8caf7" stroke="#64229e" stroke-width="1.4"/>
+                <rect x="3.3" y="7.6" width="17" height="12" rx="3" fill="#e8cef8" stroke="#64229e" stroke-width="1.4"/>
+                <path d="M20.6 11.2h-4a2.5 2.5 0 0 0 0 5h4a.7.7 0 0 0 .7-.7v-3.6a.7.7 0 0 0-.7-.7Z" fill="#ffcd65" stroke="#d47705" stroke-width="1.2"/>
+                <circle cx="16.8" cy="13.7" r="1" fill="#fff3d7"/>
+              </svg>
+              Finance
+            </button>
+            <button type="button" data-query-filter="staff" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="16.9" cy="9" r="3.3" fill="#ead3f8" stroke="#8d44bc" stroke-width="1.25"/>
+                <path d="M12.4 18.6c0-3 1.8-5 4.5-5 2.9 0 4.7 2 4.7 5v.5h-9.2Z" fill="#e4c7f7" stroke="#8d44bc" stroke-width="1.25" stroke-linejoin="round"/>
+                <circle cx="8.4" cy="7.7" r="3.9" fill="#e9cdf8" stroke="#6621a5" stroke-width="1.4"/>
+                <path d="M2.4 18.6c0-3.3 2.5-5.7 6-5.7s6 2.4 6 5.7v.7h-12Z" fill="#e0bdf6" stroke="#6621a5" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+              Staff
+            </button>
+            <button type="button" data-query-filter="admissions" aria-pressed="false">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5.3 11v5.4c0 1.9 3.6 3.6 6.7 3.6s6.7-1.7 6.7-3.6V11" fill="#d8aef2" stroke="#66229f" stroke-width="1.3"/>
+                <path d="m1.7 10 10.3-5.5L22.3 10 12 15.4Z" fill="#ead0f9" stroke="#66229f" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="m12 9.2 6.5 2.2c.8.2 1.2.6 1.2 1.3v4.6" stroke="#f5a715" stroke-width="1.55" stroke-linecap="round"/>
+                <path d="M18.9 17h1.6l.6 2.5h-2.8Z" fill="#ffbf28"/>
+              </svg>
+              Admissions
+            </button>
         </div>
       </section>
 
@@ -647,37 +824,96 @@
           <div class="query-column">
 
             <a class="query-item" href="#">
-              <div class="query-icon blue"><i data-lucide="calendar"></i></div>
+              <div class="query-icon blue">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="2" y="5" width="22" height="22" rx="4" fill="#8b28ce"/>
+                  <path d="M3 11h20v12q0 3-3 3H6q-3 0-3-3Z" fill="#efe4fc"/>
+                  <path d="M7 4v5m12-5v5" stroke="#ffac15" stroke-width="2.7" stroke-linecap="round"/>
+                  <path d="M7 15h1m4 0h1m4 0h1M7 20h1m4 0h1m4 0h1" stroke="#a569df" stroke-width="2.7" stroke-linecap="round"/>
+                  <circle cx="24" cy="23" r="7" fill="#ffa817"/>
+                  <path d="m20.5 23 2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
               <div><b>OPERATIONS</b><span>What are the upcoming COE details and events?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon orange"><i data-lucide="calendar-days"></i></div>
+              <div class="query-icon orange">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="2" y="5" width="22" height="22" rx="4" fill="#8b28ce"/>
+                  <path d="M3 11h20v12q0 3-3 3H6q-3 0-3-3Z" fill="#efe4fc"/>
+                  <path d="M7 4v5m12-5v5" stroke="#ffac15" stroke-width="2.7" stroke-linecap="round"/>
+                  <path d="M7 15h1m4 0h1m4 0h1M7 20h1m4 0h1m4 0h1" stroke="#a569df" stroke-width="2.7" stroke-linecap="round"/>
+                  <path d="m5 14 2 2 3-3m3 2 2 2 3-3" fill="none" stroke="#24a950" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="m23.6 17.7-6.3 10a1.4 1.4 0 0 0 1.2 2.1h12a1.4 1.4 0 0 0 1.1-2.1l-5.9-10a1.2 1.2 0 0 0-2.1 0Z" fill="#ef521b" stroke="#ffb534"/>
+                  <path d="M24.6 21v3.5m0 2.2v.3" stroke="#fff4dd" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>ATTENDANCE</b><span>Which classes have attendance problems?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon green"><i data-lucide="users-round"></i></div>
+              <div class="query-icon green">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="16" y="14" width="14" height="4" rx="1.5" fill="#fb9016"/>
+                  <rect x="16" y="19" width="14" height="4" rx="1.5" fill="#7740be"/>
+                  <rect x="16" y="24" width="14" height="4" rx="1.5" fill="#ac5be2"/>
+                  <path d="M2 28v-3c0-5 4-8 10-8s10 3 10 8v3Z" fill="#7421b8"/>
+                  <path d="m8 18 4 3 4-3 3 10H5Z" fill="#f4eaff"/>
+                  <circle cx="12" cy="12" r="6.5" fill="#ffbb85"/>
+                  <path d="M5.2 13C2.5 4.7 9.7 1.9 14.7 3.4c3.8.4 5.8 4.9 3.5 8.8L16.6 8c-2.8 2.7-6.4 3.9-10 3.4Z" fill="#522081"/>
+                  <circle cx="9.5" cy="12" r="2.2" fill="none" stroke="#271738"/>
+                  <circle cx="15" cy="12" r="2.2" fill="none" stroke="#271738"/>
+                </svg>
+              </div>
               <div><b>STAFF</b><span>Which teachers are overloaded?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon purple"><i data-lucide="book-open"></i></div>
+              <div class="query-icon purple">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M2 8q7-3 14 2 7-5 14-2v18q-7-3-14 2-7-5-14-2Z" fill="#6b1baa" stroke="#9d45dc"/>
+                  <path d="M4 6q7-2 12 3 5-5 12-3v17q-7-2-12 3-5-5-12-3Z" fill="#f1e5ff"/>
+                  <path d="M7 12h5m-5 4h5m7-4h5" stroke="#b680de" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="24" cy="23" r="6" fill="#f8dcff" stroke="#fb9413" stroke-width="2.2"/>
+                  <path d="M22 21c0-2 5-2 4 .5-.3.8-2 1-2 2.4m0 1.8v.2" fill="none" stroke="#6822a5" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>ACADEMICS</b><span>Which subjects need extra help?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon green"><i data-lucide="graduation-cap"></i></div>
+              <div class="query-icon green">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="18" y="4" width="12" height="23" rx="2" fill="#9f63de"/>
+                  <path d="M21 13h6m-3-3 3 3-3 3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M2 28v-3c0-5 4-8 10-8s10 3 10 8v3Z" fill="#7421b8"/>
+                  <path d="m8 18 4 3 4-3 3 10H5Z" fill="#f4eaff"/>
+                  <circle cx="12" cy="12" r="6.5" fill="#ffbb85"/>
+                  <path d="M5.2 13C2.5 4.7 9.7 1.9 14.7 3.4c3.8.4 5.8 4.9 3.5 8.8L16.6 8c-2.8 2.7-6.4 3.9-10 3.4Z" fill="#522081"/>
+                  <circle cx="24" cy="24" r="5.8" fill="#e95128" stroke="#ffb055" stroke-width="1.4"/>
+                  <path d="M21 24h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>ADMISSIONS</b><span>Which new admissions might drop out?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon blue"><i data-lucide="book-open"></i></div>
+              <div class="query-icon blue">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="21" height="6" rx="2" fill="#8e32ca"/>
+                  <rect x="2" y="12" width="22" height="6" rx="2" fill="#f58a0b"/>
+                  <rect x="3" y="19" width="21" height="6" rx="2" fill="#7426b1"/>
+                  <path d="M6 8h15M5 15h15M6 22h13" stroke="#fff3eb" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="23" r="7" fill="#fff2e8" stroke="#f07414" stroke-width="2.4"/>
+                  <path d="M24 19v4l3 2" fill="none" stroke="#722291" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>OPERATIONS</b><span>Who has overdue library books?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
@@ -687,37 +923,92 @@
           <div class="query-column">
 
             <a class="query-item" href="#">
-              <div class="query-icon green"><i data-lucide="chart-no-axes-column-increasing"></i></div>
+              <div class="query-icon green">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="5" width="27" height="23" rx="3.5" fill="#7934bd"/>
+                  <rect x="4" y="10" width="24" height="16" rx="1.5" fill="#ede4ff"/>
+                  <rect x="8" y="19" width="4.5" height="7" rx="1" fill="#b26aed"/>
+                  <rect x="14" y="15" width="4.5" height="11" rx="1" fill="#9e44de"/>
+                  <rect x="20" y="10" width="4.5" height="16" rx="1" fill="#7e27c8"/>
+                  <path d="M5 17h5l2-4 3 7 3-8 2 5h5" fill="none" stroke="#27a45b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M21 7c1-4 5-4 5-1 4-3 6 2 2 5l-3 2Z" fill="#f4535d"/>
+                </svg>
+              </div>
               <div><b>OVERVIEW</b><span>Overall school health score?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon amber"><i data-lucide="database"></i></div>
+              <div class="query-icon amber">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="8" y="19" width="4.5" height="7" rx="1" fill="#b26aed"/>
+                  <rect x="14" y="15" width="4.5" height="11" rx="1" fill="#9e44de"/>
+                  <rect x="20" y="10" width="4.5" height="16" rx="1" fill="#7e27c8"/>
+                  <path d="M6 13c9-1 15-5 20-9m-5 0 5-1-.6 5" fill="none" stroke="#fa910a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <ellipse cx="9" cy="23" rx="5" ry="4" fill="#ffc62b" stroke="#dd8b00"/>
+                  <circle cx="13" cy="24" r="5.5" fill="#ffb917" stroke="#f7d978"/>
+                  <text x="13" y="26.4" fill="#8e4b00" font-size="7" font-weight="bold" text-anchor="middle">?</text>
+                </svg>
+              </div>
               <div><b>FINANCE</b><span>How much fee will we collect this year?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon purple"><i data-lucide="book-open"></i></div>
+              <div class="query-icon purple">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="m2 9 14-6 14 6-14 6Z" fill="#9f47db"/>
+                  <path d="M8 12v5q8 5 16 0v-5l-8 3Z" fill="#7023a8"/>
+                  <path d="M17 9l8 1.5v6" fill="none" stroke="#ffbc20" stroke-width="1.5"/>
+                  <path d="M10 17h12v3c0 4-2 6-5 6v2h4v2H11v-2h4v-2c-3 0-5-2-5-6Z" fill="#f9b916"/>
+                  <path d="M10 18H6c0 4 2 5 5 5m11-5h4c0 4-2 5-5 5" fill="none" stroke="#ee9b0a" stroke-width="1.4"/>
+                </svg>
+              </div>
               <div><b>ACADEMICS</b><span>Who are the top students?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon green"><i data-lucide="users-round"></i></div>
+              <div class="query-icon green">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M2 28v-3c0-5 4-8 10-8s10 3 10 8v3Z" fill="#7421b8"/>
+                  <path d="m8 18 4 3 4-3 3 10H5Z" fill="#f4eaff"/>
+                  <circle cx="12" cy="12" r="6.5" fill="#ffbb85"/>
+                  <path d="M5.2 13C2.5 4.7 9.7 1.9 14.7 3.4c3.8.4 5.8 4.9 3.5 8.8L16.6 8c-2.8 2.7-6.4 3.9-10 3.4Z" fill="#522081"/>
+                  <circle cx="24" cy="22" r="6" fill="#ffb713" stroke="#ffe784" stroke-width="1.2"/>
+                  <path d="m24 18 1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4Z" fill="#fff3c8"/>
+                </svg>
+              </div>
               <div><b>STAFF</b><span>Which teachers get best results?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon pink"><i data-lucide="bus-front"></i></div>
+              <div class="query-icon pink">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="2" y="11" width="23" height="14" rx="4" fill="#ffb315" stroke="#ea7c00"/>
+                  <path d="M5 14h4v5H5zm6 0h4v5h-4zm6 0h4v5h-4z" fill="#7143ac"/>
+                  <circle cx="7" cy="25" r="3" fill="#42275e"/>
+                  <circle cx="20" cy="25" r="3" fill="#42275e"/>
+                  <path d="M23 8a4 4 0 1 1 8 0c0 2-4 6-4 6s-4-4-4-6Z" fill="#ff651b"/>
+                  <circle cx="27" cy="8" r="1.5" fill="#ffc169"/>
+                </svg>
+              </div>
               <div><b>OPERATIONS</b><span>Which bus routes are underused?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon pink"><i data-lucide="package"></i></div>
+              <div class="query-icon pink">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M6 13h20v15H6Z" fill="#ec9b30"/>
+                  <path d="m3 14 5-5h16l5 5-5 3-8-2-8 2Z" fill="#ffd17b"/>
+                  <path d="m10 4 3 1-1.5 10H8.5zm6 0 3 1-1.5 10h-3Z" fill="#f78624"/>
+                  <path d="M20 6h4v9h-4Z" fill="#f8e9dc"/>
+                  <path d="m23.6 17.7-6.3 10a1.4 1.4 0 0 0 1.2 2.1h12a1.4 1.4 0 0 0 1.1-2.1l-5.9-10a1.2 1.2 0 0 0-2.1 0Z" fill="#ef521b" stroke="#ffb534"/>
+                  <path d="M24.6 21v3.5m0 2.2v.3" stroke="#fff4dd" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>OPERATIONS</b><span>What supplies are running low?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
@@ -727,31 +1018,73 @@
           <div class="query-column">
 
             <a class="query-item" href="#">
-              <div class="query-icon purple"><i data-lucide="book-open"></i></div>
+              <div class="query-icon purple">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M2 28v-3c0-5 4-8 10-8s10 3 10 8v3Z" fill="#7421b8"/>
+                  <path d="m8 18 4 3 4-3 3 10H5Z" fill="#f4eaff"/>
+                  <circle cx="12" cy="12" r="6.5" fill="#ffbb85"/>
+                  <path d="M5.2 13C2.5 4.7 9.7 1.9 14.7 3.4c3.8.4 5.8 4.9 3.5 8.8L16.6 8c-2.8 2.7-6.4 3.9-10 3.4Z" fill="#522081"/>
+                  <path d="m23.6 17.7-6.3 10a1.4 1.4 0 0 0 1.2 2.1h12a1.4 1.4 0 0 0 1.1-2.1l-5.9-10a1.2 1.2 0 0 0-2.1 0Z" fill="#ef521b" stroke="#ffb534"/>
+                  <path d="M24.6 21v3.5m0 2.2v.3" stroke="#fff4dd" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>ACADEMICS</b><span>Which students might fail this term?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon amber"><i data-lucide="database"></i></div>
+              <div class="query-icon amber">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="m6 12 2-7 14 3-2 8Z" fill="#69b148" stroke="#a9d779"/>
+                  <rect x="3" y="11" width="24" height="17" rx="4" fill="#8124cb" stroke="#af63e5"/>
+                  <rect x="21" y="16" width="9" height="7" rx="2" fill="#f89b16"/>
+                  <circle cx="24" cy="19.5" r="1.4" fill="#ffdf82"/>
+                  <text x="13.5" y="23" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">?</text>
+                </svg>
+              </div>
               <div><b>FINANCE</b><span>Today's money summary?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon purple"><i data-lucide="book-open"></i></div>
+              <div class="query-icon purple">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M2 8q7-3 14 2 7-5 14-2v18q-7-3-14 2-7-5-14-2Z" fill="#6b1baa" stroke="#9d45dc"/>
+                  <path d="M4 6q7-2 12 3 5-5 12-3v17q-7-2-12 3-5-5-12-3Z" fill="#f1e5ff"/>
+                  <path d="M8 20v-6m4 6v-4m4 4v-3m4 3v-2" stroke="#8d42cf" stroke-width="2.1"/>
+                  <path d="m8 10 15 7m-4 1 4-1-1-4" fill="none" stroke="#e64b42" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
               <div><b>ACADEMICS</b><span>Which subjects have low pass rate?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon green"><i data-lucide="users-round"></i></div>
+              <div class="query-icon green">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M2 28v-3c0-5 4-8 10-8s10 3 10 8v3Z" fill="#7421b8"/>
+                  <path d="m8 18 4 3 4-3 3 10H5Z" fill="#f4eaff"/>
+                  <circle cx="12" cy="12" r="6.5" fill="#ffbb85"/>
+                  <path d="M5.2 13C2.5 4.7 9.7 1.9 14.7 3.4c3.8.4 5.8 4.9 3.5 8.8L16.6 8c-2.8 2.7-6.4 3.9-10 3.4Z" fill="#522081"/>
+                  <path d="M5.5 10Q5 2 12 2t7 8l-5-2Z" fill="#9243d0"/>
+                  <circle cx="24" cy="23" r="7" fill="#fff2e8" stroke="#f07414" stroke-width="2.4"/>
+                  <path d="M24 19v4l3 2" fill="none" stroke="#722291" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>STAFF</b><span>Which staff come late often?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
 
             <a class="query-item" href="#">
-              <div class="query-icon pink"><i data-lucide="package"></i></div>
+              <div class="query-icon pink">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M2.7 11 16 4l13.3 7v2H2.7Z" fill="#8b2acb"/>
+                  <path d="M5 13h22v13H5Z" fill="#ffd381"/>
+                  <path d="M8 15h3v3H8zm5 0h3v3h-3zm5 0h3v3h-3zm5 0h2v3h-2zm-9 5h5v6h-5z" fill="#8352bf"/>
+                  <rect x="6" y="24" width="21" height="5" rx="2.5" fill="#f1e3ff"/>
+                  <path d="M11 26.5h.1m5.9 0h.1m5.9 0h.1" stroke="#9551cb" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+              </div>
               <div><b>OPERATIONS</b><span>How full is the hostel?</span></div>
               <i class="open-icon" data-lucide="arrow-up-right"></i>
             </a>
@@ -767,9 +1100,9 @@
 
     </section>
     <footer class="page-footer">
-      <span><i data-lucide="shield" aria-hidden="true"></i> © Tunbridge High School</span>
-      <span>VAPS Digital Campus</span>
-      <span><i data-lucide="phone" aria-hidden="true"></i> School ERP</span>
+      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c2.1 0 3 2.2 6.8 2.5.7.1 1.2.6 1.2 1.3v5.3c0 4.1-3 7.3-8 9.4-5-2.1-8-5.3-8-9.4V6.5c0-.7.5-1.2 1.2-1.3C9 4.9 9.9 2.7 12 2.7Z"/></svg> © Tunbridge High School</span>
+      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7d36b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5V6a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6v10.5M5 16.5h14l2.4 2.1c.4.4.1 1-.4 1H3c-.5 0-.8-.6-.4-1Z"/></svg> VAPS Digital Campus</span>
+      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 3.5c.7-.4 1.4-.2 1.8.5l1.7 3.1c.3.6.2 1.2-.3 1.6l-1.2 1.1a13.2 13.2 0 0 0 6.6 6.6l1.1-1.2c.4-.5 1-.6 1.6-.3l3.1 1.7c.7.4.9 1.1.5 1.8l-1 1.7c-.4.7-1.2 1.1-2 1-7.4-1-13.7-7.2-14.6-14.6-.1-.8.3-1.6 1-2Z"/><path d="M14 3.2a7 7 0 0 1 6.8 6.8M14 6.8a3.4 3.4 0 0 1 3.2 3.2"/></svg> School ERP</span>
     </footer>
   </main>
 </div>
@@ -1013,9 +1346,9 @@
         <p class="tool-empty" id="tool-empty" hidden>No sections match your search.</p>
       </div>
       <footer class="page-footer">
-        <span><i data-lucide="shield"></i> © Tunbridge High School</span>
-        <span>VAPS Digital Campus</span>
-        <span><i data-lucide="phone"></i> School ERP</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c2.1 0 3 2.2 6.8 2.5.7.1 1.2.6 1.2 1.3v5.3c0 4.1-3 7.3-8 9.4-5-2.1-8-5.3-8-9.4V6.5c0-.7.5-1.2 1.2-1.3C9 4.9 9.9 2.7 12 2.7Z"/></svg> © Tunbridge High School</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7d36b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5V6a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6v10.5M5 16.5h14l2.4 2.1c.4.4.1 1-.4 1H3c-.5 0-.8-.6-.4-1Z"/></svg> VAPS Digital Campus</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 3.5c.7-.4 1.4-.2 1.8.5l1.7 3.1c.3.6.2 1.2-.3 1.6l-1.2 1.1a13.2 13.2 0 0 0 6.6 6.6l1.1-1.2c.4-.5 1-.6 1.6-.3l3.1 1.7c.7.4.9 1.1.5 1.8l-1 1.7c-.4.7-1.2 1.1-2 1-7.4-1-13.7-7.2-14.6-14.6-.1-.8.3-1.6 1-2Z"/><path d="M14 3.2a7 7 0 0 1 6.8 6.8M14 6.8a3.4 3.4 0 0 1 3.2 3.2"/></svg> School ERP</span>
       </footer>
     </section>
   </div>
@@ -1056,17 +1389,15 @@
   const insightsQuestion = document.getElementById("overview-insights-question");
   const insightsAsk = insightsForm.closest(".overview-insights-ask");
   const insightsAskTrigger = insightsAsk.querySelector("button");
-  insightsAskTrigger.addEventListener("click", () => {
+  function openInsightsQuestion() {
     insightsAskTrigger.hidden = true;
     insightsForm.hidden = false;
     insightsQuestion.focus({ preventScroll: true });
-  });
-  insightsForm.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    event.preventDefault();
-    insightsForm.hidden = true;
-    insightsAskTrigger.hidden = false;
-    insightsAskTrigger.focus({ preventScroll: true });
+  }
+  insightsAskTrigger.addEventListener("click", openInsightsQuestion);
+  document.getElementById("overview-insights-trigger").addEventListener("click", () => {
+    document.getElementById("overview-insights-card").scrollIntoView({ block: "nearest" });
+    openInsightsQuestion();
   });
 
   const insightTopics = [/attendan|absen|present/i, /fee|payment|pending/i, /result|class|score|exam|performance/i];
