@@ -68,7 +68,7 @@
       </button>
       <button class="notification" type="button" aria-label="View notifications"><i data-lucide="bell" aria-hidden="true"></i><b hidden></b></button>
       <div class="profile-menu-container">
-        <button class="profile profile-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-dropdown">
+        <button class="profile profile-trigger" type="button" aria-label="Account profile" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-dropdown">
           <span class="avatar">T</span>
           <span class="profile-trigger-copy"><strong>TBHSADMIN</strong><small>Admin</small></span>
           <i data-lucide="chevron-down" aria-hidden="true"></i>
@@ -241,6 +241,7 @@
   });
 
   const profileMenu = topbar.querySelector(".profile-menu-container");
+  sidebar?.append(profileMenu);
   const profileTrigger = profileMenu.querySelector(".profile-trigger");
   const setProfileOpen = (open) => {
     profileMenu.dataset.open = String(open);

@@ -358,17 +358,11 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
   backdrop-filter: none;
 }
 
-/* Rows: text only, compact */
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
-  min-height: 32px;
-  padding: 5px 10px;
-  border-radius: 8px;
-}
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button {
   margin-bottom: 1px;
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button:not([aria-current="page"]) {
-  color: #e9dcf5;
+  color: var(--sidebar-muted-text);
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button .module-nav-copy strong {
   font-size: 13.5px;
@@ -395,11 +389,10 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-card {
   max-height: none;
-  margin: 2px 0 4px 14px;
+  margin: 2px 0 6px 22px;
   padding: 2px 0 2px 10px;
   overflow: visible;
   border: 0;
-  border-left: 1px solid #ffffff2e;
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -410,8 +403,7 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
   gap: 1px;
   padding: 0;
 }
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list::before,
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list li::before {
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list::before {
   display: none;
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-item {
@@ -421,9 +413,6 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-copy strong {
   font-size: 13px;
   font-weight: 500;
-}
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-item {
-  min-height: 32px;
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar a.module-menu-item:is(:hover, :focus-visible) {
   border-color: transparent;
@@ -454,58 +443,96 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-summary { display: none; }
 
-/* --------------------------------------------------------------------------
-   Tree rows: flat full-width band from the guide line to the edge,
-   with a gold bar on the right for the active row (hover = softer band).
-   -------------------------------------------------------------------------- */
+/* Tree row spacing and states. */
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules,
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-card {
   padding-left: 0;
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
-  min-height: 34px;
-  margin: 0;
-  padding: 6px 12px 6px 18px;
+  box-sizing: border-box;
+  min-height: 40px;
+  margin: 0 4px 0 0;
+  padding: 6px 12px 6px 14px;
   border: 0;
-  border-radius: 0;
+  border-radius: 7px;
   box-shadow: none;
   transform: none;
-  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  transition:
+    background-color var(--sidebar-selection-transition),
+    color var(--sidebar-selection-transition),
+    box-shadow var(--sidebar-selection-transition);
 }
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-list { gap: 0; }
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-row { gap: 0; }
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-toggle { flex-basis: 30px; width: 30px; height: 34px; border-radius: 0; }
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-list {
+  --module-tree-line: #ffffff57;
+  gap: 0;
+  padding-inline-start: 18px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list > li::before {
+  box-sizing: border-box;
+  inset: 0 auto auto -18px;
+  width: 12px;
+  height: 50%;
+  border: 0;
+  border-left: 1px solid var(--module-tree-line);
+  border-bottom: 1px solid var(--module-tree-line);
+  border-radius: 0 0 0 9px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list > li:has(~ li:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -18px;
+  border-left: 1px solid var(--module-tree-line);
+  pointer-events: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list > li:has(> [aria-current="page"])::before {
+  border-color: var(--sidebar-current-edge);
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-row {
+  gap: 0;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-toggle {
+  align-self: stretch;
+  flex-basis: 30px;
+  width: 30px;
+  height: auto;
+  color: #eee5f8;
+  border-radius: 0;
+}
 
-/* Resting text: muted lavender */
+/* Resting text is muted until the page is selected. */
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
-  color: #cdbde0;
+  color: var(--sidebar-muted-text);
   background: none;
 }
 
 /* Hover */
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, a.module-menu-item):is(:hover, :focus-visible) {
-  color: #fff;
-  background: #ffffff12;
+  color: var(--sidebar-muted-text);
+  background: var(--sidebar-hover-surface);
   box-shadow: none;
   transform: none;
-  outline: none;
 }
 
-/* Active / open */
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item)[aria-current="page"],
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-open="true"] .module-menu-row {
-  color: #fff;
-  background: #ffffff1f;
-  box-shadow: inset -3px 0 0 #e2b155;
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-item:focus-visible {
+  outline: 2px solid var(--sidebar-current-edge);
+  outline-offset: -2px;
 }
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-open="true"] .module-menu-row > .sidebar-module-button {
+
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu:is(.is-current, [data-open="true"]) .module-menu-row .module-nav-copy {
+  color: #eee5f8;
+}
+
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-item[aria-current="page"] {
   color: #fff;
-  background: none;
+  background: var(--sidebar-current-surface);
   box-shadow: none;
 }
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item)[aria-current="page"] :is(strong, .module-nav-copy strong, .module-menu-copy strong) {
-  color: #fff;
-  font-weight: 600;
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-item[aria-current="page"] strong {
+  color: inherit;
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-nav-copy strong { color: inherit; }
 
@@ -516,7 +543,4 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-copy strong,
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-copy strong {
   font-size: 14.5px;
-}
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
-  min-height: 36px;
 }

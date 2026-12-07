@@ -271,13 +271,13 @@
     wrapper.dataset.module = key;
     link.replaceWith(wrapper);
     link.classList.add("module-menu-link");
+    link.removeAttribute("aria-current");
 
     const panelId = `module-menu-${key}`;
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "module-menu-toggle";
     const title = link.textContent.trim();
-    toggle.setAttribute("aria-label", `Show ${title} pages`);
     toggle.setAttribute("aria-controls", panelId);
     toggle.innerHTML = '<i data-lucide="chevron-down" aria-hidden="true"></i>';
     const row = document.createElement("div");
@@ -373,6 +373,7 @@
     const setOpen = (open) => {
       if (open) menus.forEach((menu) => { if (menu !== api) menu.close(); });
       wrapper.dataset.open = String(open);
+      toggle.setAttribute("aria-label", `${open ? "Hide" : "Show"} ${title} pages`);
       toggle.setAttribute("aria-expanded", String(open));
       panel.inert = !open;
     };
@@ -381,7 +382,6 @@
     setOpen(onModulePage);
     if (onModulePage) {
       wrapper.classList.add("is-current");
-      link.setAttribute("aria-current", "page");
       revealModulesList(wrapper);
     }
 
@@ -430,6 +430,44 @@
   }, true);
 
   const selector = ".sidebar-modules [data-workspace-page]";
+  const sidebarDestinations = '.sidebar .side-nav a[href]:not(.active, .is-soon, .module-menu-link, [aria-current="page"], [href*="#"], [download], [target])';
+
+  function prepareSidebarDestinations() {
+    if (!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
+    if (HTMLScriptElement.supports?.("speculationrules")) {
+      const rules = document.createElement("script");
+      rules.type = "speculationrules";
+      rules.textContent = JSON.stringify({
+        prerender: [{
+          source: "document",
+          where: { selector_matches: sidebarDestinations },
+          eagerness: "immediate"
+        }]
+      });
+      document.head.append(rules);
+      return;
+    }
+
+    const prefetched = new Set();
+    const prefetch = (event) => {
+      const link = event.target.closest?.(sidebarDestinations);
+      if (!link || link.origin !== location.origin || prefetched.has(link.href)) return;
+      const hint = document.createElement("link");
+      hint.rel = "prefetch";
+      hint.href = link.href;
+      prefetched.add(link.href);
+      document.head.append(hint);
+    };
+    document.addEventListener("pointerover", prefetch);
+    document.addEventListener("focusin", prefetch);
+  }
+
+  if (document.prerendering) {
+    document.addEventListener("prerenderingchange", prepareSidebarDestinations, { once: true });
+  } else {
+    prepareSidebarDestinations();
+  }
+
   const scan = () => {
     disableSoonLinks();
     document.querySelectorAll(selector).forEach(enhance);
