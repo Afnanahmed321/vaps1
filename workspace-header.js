@@ -72,6 +72,9 @@
       <button class="top-pill" id="ai-edge-trigger" type="button" data-workspace-dialog="ai-edge" aria-haspopup="dialog">
         <i data-lucide="bot" aria-hidden="true"></i><span>AI Edge</span>
       </button>
+      <button class="top-pill ask-ai-trigger" type="button" data-workspace-dialog="ask-ai" aria-label="Ask AI">
+        <i data-lucide="sparkles" aria-hidden="true"></i><span>Ask AI</span>
+      </button>
       <button class="notification" type="button" aria-label="View notifications"><i data-lucide="bell" aria-hidden="true"></i><b hidden></b></button>
       <div class="profile-menu-container">
         <button class="profile profile-trigger" type="button" aria-label="Account profile" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-dropdown">

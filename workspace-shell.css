@@ -2758,6 +2758,11 @@ body:has(.app-shell) .site-assistant-launcher,
 }
 
 @media (max-width: 760px) {
+  .app-shell[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > .intelligent-apps-dropdown { grid-column: 1 / 5; }
+  .app-shell[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > #ai-edge-trigger { grid-column: 5 / 8; }
+  .app-shell[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > .ask-ai-trigger { grid-column: 8 / 10; }
+  .app-shell[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > .notification { grid-column: 10 / -1; }
+
   .app-shell[data-mobile-navigation] .top-actions > .intelligent-apps-dropdown {
     grid-column: 1 / 5;
   }
@@ -3529,50 +3534,8 @@ body:has(.app-shell) .site-assistant-launcher,
   filter: brightness(1.12);
 }
 
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::before,
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
-  content: "";
-  display: block;
-  position: absolute;
-  z-index: 2;
-  width: 22px;
-  height: 22px;
-  background: radial-gradient(circle, #fff6d0 12%, #ffdd85 42%, #e7a43b 76%);
-  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
-  opacity: .8;
-  pointer-events: none;
-}
-
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::before {
-  inset: 14% auto auto 12%;
-}
-
-.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
-  inset: auto 10% 14% auto;
-  width: 18px;
-  height: 18px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::before,
-  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
-    animation: sidebar-logo-sparkle 3.2s ease-in-out infinite;
-  }
-
-  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
-    animation-delay: -1.6s;
-  }
-
-  @keyframes sidebar-logo-sparkle {
-    0%, 100% {
-      opacity: .65;
-      transform: scale(.82) rotate(-8deg);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.2) rotate(8deg);
-    }
-  }
+.app-shell > .sidebar .brand > .brand-logo[src$="/legacy.png"] {
+  scale: .70;
 }
 
 .app-shell > .sidebar > .brand + .side-nav,
@@ -3812,6 +3775,26 @@ html.modules-page .main-area :is(
 .sidebar .sidebar-module-button.is-soon { gap: 7px; }
 .sidebar .sidebar-module-button.is-soon .nav-soon { padding-inline: 6px; letter-spacing: .03em; }
 
+@media (max-width: 760px) {
+  .app-shell:not(.system-overview)[data-mobile-navigation] > .main-area > .topbar {
+    height: auto;
+    min-height: 0;
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .app-shell:not(.system-overview)[data-mobile-navigation] > .main-area > .topbar .global-search {
+    height: 44px;
+    gap: 7px;
+    padding: 0 10px;
+  }
+
+  .app-shell:not(.system-overview)[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > .intelligent-apps-dropdown { grid-column: 1 / 5; }
+  .app-shell:not(.system-overview)[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > #ai-edge-trigger { grid-column: 5 / 8; }
+  .app-shell:not(.system-overview)[data-mobile-navigation] .top-actions > .ask-ai-trigger { grid-column: 8 / 10; font-size: 12px; }
+  .app-shell:not(.system-overview)[data-mobile-navigation] .top-actions:has(> .ask-ai-trigger) > .notification { grid-column: 10 / -1; }
+}
+
 .app-shell > .sidebar {
   background: var(--workspace-sidebar-surface);
   box-shadow:
@@ -3846,4 +3829,11 @@ html.modules-page .main-area :is(
       background-position: 100% 0, 0 0;
     }
   }
+}
+
+.app-shell svg,
+.app-shell i,
+.app-shell :is([class*="icon"], [class*="mark"], [class*="lucide"], .choice-badge, .choice-tick, .important-dates-page, .overview-insights-robot) {
+  animation: none !important;
+  transition: none !important;
 }

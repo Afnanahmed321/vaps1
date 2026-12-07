@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css?v=overview-dashboard-grid" />
   <script defer src="./quick-actions.js?v=shortcut-artwork"></script>
   <script defer src="./insights-orb.js?v=motion"></script>
-  <link rel="stylesheet" href="../../workspace-shell.css?v=overview-nav-icons-2" />
+  <link rel="stylesheet" href="../../workspace-shell.css?v=overview-nav-icons-3" />
   <link rel="stylesheet" href="../../gilroy.css?v=inter-2" />
   <script defer src="../../workspace-roles.js?v=welcome-metrics"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
@@ -3129,6 +3129,9 @@
     openModulesDialog();
   } else if (requestedDialog === "ai-edge") {
     aiEdgeDialog.showModal();
+  } else if (requestedDialog === "ask-ai") {
+    document.getElementById("overview-insights-card").scrollIntoView({ block: "nearest" });
+    openInsightsQuestion();
   }
 </script>
 

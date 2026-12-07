@@ -13,7 +13,7 @@
   const root = document.createElement("div");
   root.className = "site-assistant-root";
   root.innerHTML = `
-    <button class="site-assistant-launcher" type="button" aria-label="Open Principal Assistant" aria-haspopup="dialog" aria-expanded="false">
+    <button class="site-assistant-launcher" type="button" hidden aria-label="Open Principal Assistant" aria-haspopup="dialog" aria-expanded="false">
       <span class="site-assistant-launcher-avatar" aria-hidden="true">
         <span class="site-assistant-bot-avatar">
           <span class="site-assistant-bot-antenna"></span>

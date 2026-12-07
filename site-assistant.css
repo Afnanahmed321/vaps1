@@ -29,6 +29,8 @@
   pointer-events: auto;
 }
 
+.site-assistant-launcher[hidden] { display: none !important; }
+
 .site-assistant-launcher {
   width: 62px;
   height: 62px;
