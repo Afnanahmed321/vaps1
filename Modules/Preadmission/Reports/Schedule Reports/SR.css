@@ -39,7 +39,7 @@ button { cursor: pointer; }
   pointer-events: none;
 }
 .sr-banner-copy { position: relative; z-index: 1; }
-.sr-eyebrow { margin: 0 0 8px; color: #d7def8; font-size: 11px; letter-spacing: 1.2px; }
+.sr-eyebrow { margin: 0 0 8px; color: #d7def8; font-size: 12px; letter-spacing: 1.2px; }
 .sr-eyebrow span { padding: 0 7px; color: #aab8ec; }
 .sr-banner h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(27px,3vw,37px); font-weight: 600; letter-spacing: -.7px; }
 .sr-banner h1 svg { width: 25px; height: 25px; }
@@ -119,7 +119,7 @@ button { cursor: pointer; }
 .sr-status { display:none; margin:12px 2px 0; color:#357650; font-size:12px; font-weight:600; }
 .sr-status.is-visible { display:block; }
 .sr-status.is-error { color:#bd3d4b; }
-.sr-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:11px; }
+.sr-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:12px; }
 .sr-footer span { display:inline-flex; align-items:center; gap:7px; }
 .sr-footer svg { width:15px; height:15px; color:var(--sr-blue); }
 .sr-footer b { margin:0 4px; color:#aab4c4; }

@@ -39,7 +39,7 @@ button { cursor: pointer; }
   pointer-events: none;
 }
 .registration-banner-copy { position: relative; z-index: 1; }
-.registration-eyebrow { margin: 0 0 8px; color: #d7def8; font-size: 11px; letter-spacing: 1.2px; }
+.registration-eyebrow { margin: 0 0 8px; color: #d7def8; font-size: 12px; letter-spacing: 1.2px; }
 .registration-eyebrow span { padding: 0 7px; color: #aab8ec; }
 .registration-banner h1 { display:flex; align-items:center; gap:10px; margin:0; font-size:clamp(27px,3vw,37px); font-weight:600; letter-spacing:-.7px; }
 .registration-banner h1 svg { width:25px; height:25px; }
@@ -100,7 +100,7 @@ button { cursor: pointer; }
 .registration-status { display:none; margin:12px 3px 0; color:#52617b; font-size:12px; font-weight:600; }
 .registration-status.is-visible { display:block; }
 .registration-status.is-error { color:#bd3d4b; }
-.registration-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:11px; }
+.registration-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:12px; }
 .registration-footer span { display:inline-flex; align-items:center; gap:7px; }
 .registration-footer svg { width:15px; height:15px; color:var(--registration-blue); }
 .registration-footer b { margin:0 4px; color:#aab4c4; }

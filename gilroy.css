@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
 
 :root {
-  --site-font: "Newsreader", Georgia, "Times New Roman", serif;
+  --site-font: "Figtree", "Gilroy", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body,
@@ -13,17 +12,35 @@ body * {
   font-weight: 600;
 }
 
+/* Figtree: project-wide typeface (Circular-style). Every alias below also loads Figtree files. */
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-300.woff2") format("woff2"); font-weight: 300; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-400.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-500.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-600.woff2") format("woff2"); font-weight: 600; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-700.woff2") format("woff2"); font-weight: 700; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-800.woff2") format("woff2"); font-weight: 800; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/Figtree-900.woff2") format("woff2"); font-weight: 900; font-display: swap; size-adjust: 106%; }
+
+/* Inter (site typeface). The "Gilroy" family names below are kept as aliases and now load Inter files. */
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-300.woff2") format("woff2"); font-weight: 300; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-400.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-500.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-600.woff2") format("woff2"); font-weight: 600; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-700.woff2") format("woff2"); font-weight: 700; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-800.woff2") format("woff2"); font-weight: 800; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Figtree-900.woff2") format("woff2"); font-weight: 900; font-display: swap; size-adjust: 106%; }
+
 /* Gilroy, bundled with the site so every computer shows it (not only ones with Gilroy installed).
    Files: assets/fonts. Gilroy ships without SemiBold/Bold here, so 600 uses Medium and 700 uses ExtraBold. */
-@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 700 800; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Heavy.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Figtree-400.woff2") format("woff2"); font-weight: 300; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Figtree-500.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Figtree-600.woff2") format("woff2"); font-weight: 500 600; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Figtree-800.woff2") format("woff2"); font-weight: 700 800; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Gilroy"; src: url("assets/fonts/Figtree-900.woff2") format("woff2"); font-weight: 900; font-display: swap; size-adjust: 106%; }
 
 /* Module pages use Gilroy only */
 html.modules-page {
-  --site-font: "Gilroy", sans-serif;
+  --site-font: "Figtree", "Gilroy", sans-serif;
 }
 html.modules-page :where(h1, h2, h3, h4, h5, h6, th) {
   font-weight: 700;
@@ -36,12 +53,12 @@ html.modules-page body {
 /* ==========================================================================
    Shared shell typography: the System Overview header + sidebar, on every page
    ========================================================================== */
-@font-face { font-family: "Shell Gilroy"; src: local("Gilroy Light"), local("Gilroy-Light"), url("assets/fonts/Gilroy-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Shell Gilroy"; src: local("Gilroy Regular"), local("Gilroy-Regular"), url("assets/fonts/Gilroy-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Shell Gilroy"; src: local("Gilroy Medium"), local("Gilroy-Medium"), url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 500 600; font-display: swap; }
-@font-face { font-family: "Shell Gilroy"; src: local("Gilroy ExtraBold"), local("Gilroy-ExtraBold"), url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 700 800; font-display: swap; }
-@font-face { font-family: "Shell Gilroy"; src: local("Gilroy Heavy"), local("Gilroy-Heavy"), url("assets/fonts/Gilroy-Heavy.ttf") format("truetype"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Shell Gilroy Bold"; src: local("Gilroy Bold"), local("Gilroy-Bold"), url("assets/fonts/Gilroy-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Shell Gilroy"; src: url("assets/fonts/Figtree-400.woff2") format("woff2"); font-weight: 300; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Shell Gilroy"; src: url("assets/fonts/Figtree-500.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Shell Gilroy"; src: url("assets/fonts/Figtree-600.woff2") format("woff2"); font-weight: 500 600; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Shell Gilroy"; src: url("assets/fonts/Figtree-800.woff2") format("woff2"); font-weight: 700 800; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Shell Gilroy"; src: url("assets/fonts/Figtree-900.woff2") format("woff2"); font-weight: 900; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Shell Gilroy Bold"; src: url("assets/fonts/Figtree-700.woff2") format("woff2"); font-weight: 700; font-display: swap; size-adjust: 106%; }
 
 html body :is(.sidebar, #app-sidebar, .topbar),
 html body :is(.sidebar, #app-sidebar, .topbar) * {

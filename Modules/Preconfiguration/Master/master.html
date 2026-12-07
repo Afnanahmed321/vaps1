@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#17234b" />
   <title>Master Configuration | Tunbridge High School</title>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="master.css?v=registration-setting-labels" />
-  <link rel="stylesheet" href="../../../workspace-shell.css?v=shell-match-1" />
-  <link rel="stylesheet" href="../../../site-assistant.css" />
-  <link rel="stylesheet" href="../../../gilroy.css?v=shell-gilroy-1" />
+  <link rel="stylesheet" href="master.css?v=config-page-2" />
+  <link rel="stylesheet" href="../../../workspace-shell.css?v=inter-2" />
+  <link rel="stylesheet" href="../../../site-assistant.css?v=min-11" />
+  <link rel="stylesheet" href="../../../gilroy.css?v=inter-2" />
   <link rel="stylesheet" href="../preconfiguration.css" />
-  <script defer src="../../../workspace-header.js?v=no-modules-btn"></script>
+  <script defer src="../../../workspace-header.js?v=bright-nav-1"></script>
   <script defer src="../../../workspace-mobile-nav.js"></script>
   <script defer src="../../../workspace-whatsapp.js"></script>
   <script defer src="../../../workspace-chatgpt.js"></script>
@@ -118,6 +118,110 @@
             </div>
           </div>
         </section>
+
+        <section class="config-page" id="config-page" aria-labelledby="dialog-title" hidden>
+          <form id="record-form" class="config-form">
+            <header class="config-top">
+              <h1 id="dialog-title">Add Master Configuration</h1>
+              <button class="config-back" id="close-dialog" type="button"><i data-lucide="arrow-left"></i>Back to records</button>
+            </header>
+            <div class="config-grid">
+            <section class="cfg-section" aria-labelledby="general-settings-title">
+              <header class="cfg-head">
+                <h3 id="general-settings-title">General Settings</h3>
+                <button class="cfg-toggle" type="button" aria-label="Collapse General Settings" aria-expanded="true" aria-controls="general-settings-body"><i data-lucide="chevron-up"></i></button>
+              </header>
+              <div class="cfg-body cfg-fields" id="general-settings-body">
+                <label class="cfg-field">Trust<input name="trust" type="text" required maxlength="100" placeholder="e.g. Tunbridge Education Trust" /></label>
+                <label class="cfg-field">Institute<input name="institute" type="text" required maxlength="100" placeholder="e.g. Tunbridge High School" /></label>
+                <label class="cfg-field cfg-wide">Academic Year
+                  <span class="cfg-select"><select name="academicYear" required>
+                    <option value="2026–2027" selected>2026–2027</option>
+                    <option value="2025–2026">2025–2026</option>
+                    <option value="2024–2025">2024–2025</option>
+                  </select><i data-lucide="chevron-down" aria-hidden="true"></i></span>
+                </label>
+              </div>
+            </section>
+            <section class="cfg-section" aria-labelledby="registration-settings-title">
+              <header class="cfg-head">
+                <h3 id="registration-settings-title">General Registration Settings</h3>
+                <button class="cfg-toggle" type="button" aria-label="Collapse General Registration Settings" aria-expanded="true" aria-controls="registration-settings-body"><i data-lucide="chevron-up"></i></button>
+              </header>
+              <div class="cfg-body cfg-list" id="registration-settings-body">
+                <label class="cfg-check"><input type="checkbox" name="prospectusFee"><span>Prospectus fee</span></label>
+                <label class="cfg-check"><input type="checkbox" name="registrationSms"><span>Registration SMS</span></label>
+                <label class="cfg-check"><input type="checkbox" name="registrationEmail"><span>Registration email</span></label>
+                <label class="cfg-check"><input type="checkbox" name="applicationFeeApplicable"><span>Application fee applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="applicationSms"><span>Application SMS</span></label>
+                <label class="cfg-check"><input type="checkbox" name="applicationEmail"><span>Application email</span></label>
+                <label class="cfg-check"><input type="checkbox" name="healthCertificateApplicable"><span>Health certificate applicable</span></label>
+                <label class="cfg-number"><span>Maximum applications per user, class, and year</span><input type="number" name="maxApplications" value="1" min="1" step="1" required /></label>
+                <label class="cfg-number"><span>Increment application number by</span><input type="number" name="applicationNumberIncrement" value="0" min="0" step="1" required /></label>
+              </div>
+            </section>
+            <section class="cfg-section" aria-labelledby="student-form-settings-title">
+              <header class="cfg-head">
+                <h3 id="student-form-settings-title">Student Application Form Settings</h3>
+                <button class="cfg-toggle" type="button" aria-label="Collapse Student Application Form Settings" aria-expanded="true" aria-controls="student-form-settings-body"><i data-lucide="chevron-up"></i></button>
+              </header>
+              <div class="cfg-body cfg-list cfg-two" id="student-form-settings-body">
+                <label class="cfg-check"><input type="checkbox" name="onlineApplicationCutOffDate"><span>Online application cut-off date</span></label>
+                <label class="cfg-check"><input type="checkbox" name="parentConcession"><span>Parent concession</span></label>
+                <label class="cfg-check"><input type="checkbox" name="admissionMaximumAge"><span>Admission maximum age</span></label>
+                <label class="cfg-check"><input type="checkbox" name="ecsOptionApplicable"><span>ECS option applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="admissionMinimumAge"><span>Admission minimum age</span></label>
+                <label class="cfg-check"><input type="checkbox" name="gymApplicable"><span>Gym applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="hostelApplicable"><span>Hostel applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="fatherAlive"><span>Father alive</span></label>
+                <label class="cfg-check"><input type="checkbox" name="transportApplicable"><span>Transport applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="motherAlive"><span>Mother alive</span></label>
+                <label class="cfg-check"><input type="checkbox" name="siblingConcession"><span>Sibling concession</span></label>
+                <label class="cfg-check"><input type="checkbox" name="maritalStatus"><span>Marital status</span></label>
+              </div>
+            </section>
+            <section class="cfg-section" aria-labelledby="enquiry-settings-title">
+              <header class="cfg-head">
+                <h3 id="enquiry-settings-title">Enquiry &amp; Prospectus Settings</h3>
+                <button class="cfg-toggle" type="button" aria-label="Collapse Enquiry &amp; Prospectus Settings" aria-expanded="true" aria-controls="enquiry-settings-body"><i data-lucide="chevron-up"></i></button>
+              </header>
+              <div class="cfg-body cfg-list" id="enquiry-settings-body">
+                <label class="cfg-check"><input type="checkbox" name="enquiryApplicable"><span>Enquiry applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="prospectusFeesApplicable"><span>Prospectus fees applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="prospectusDownload"><span>Prospectus download</span></label>
+              </div>
+            </section>
+            <section class="cfg-section" aria-labelledby="scheduling-settings-title">
+              <header class="cfg-head">
+                <h3 id="scheduling-settings-title">General Scheduling</h3>
+                <button class="cfg-toggle" type="button" aria-label="Collapse General Scheduling" aria-expanded="true" aria-controls="scheduling-settings-body"><i data-lucide="chevron-up"></i></button>
+              </header>
+              <div class="cfg-body cfg-list" id="scheduling-settings-body">
+                <label class="cfg-check"><input type="checkbox" name="oraltestApplicable"><span>Oral test applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="writtentestApplicable"><span>Written test applicable</span></label>
+                <label class="cfg-check"><input type="checkbox" name="commonScheduleFlag"><span>Common schedule flag</span></label>
+              </div>
+            </section>
+            <section class="cfg-section" aria-labelledby="preadmission-settings-title">
+              <header class="cfg-head">
+                <h3 id="preadmission-settings-title">Preadmission Settings</h3>
+                <button class="cfg-toggle" type="button" aria-label="Collapse Preadmission Settings" aria-expanded="true" aria-controls="preadmission-settings-body"><i data-lucide="chevron-up"></i></button>
+              </header>
+              <div class="cfg-body cfg-list" id="preadmission-settings-body">
+                <label class="cfg-check"><input type="checkbox" name="transferToAdmissionOnFullPayment"><span>Transfer directly to admission on full payment</span></label>
+                <label class="cfg-check"><input type="checkbox" name="transferToAdmissionWithoutPaymentConfirmation"><span>Transfer to admission without partial or full payment confirmation</span></label>
+                <label class="cfg-check"><input type="checkbox" name="feePaymentWithoutAdmissionConfirmation"><span>Allow fee payment without admission confirmation</span></label>
+                <label class="cfg-check"><input type="checkbox" name="admissionConfirmation"><span>Admission confirmation</span></label>
+                <label class="cfg-check"><input type="checkbox" name="offlineFeeApplicable"><span>Offline fee applicable</span></label>
+              </div>
+            </section>
+            </div>
+            <footer class="config-actions">
+              <button class="config-cancel" id="cancel-dialog" type="button">Cancel</button>
+              <button class="config-save" id="save-record" type="submit"><i data-lucide="save"></i>Save Configuration</button>
+            </footer>
+          </form>
+        </section>
       </section>
 
       <footer class="page-footer">
@@ -128,149 +232,6 @@
     </main>
   </div>
 
-  <dialog class="record-dialog" id="record-dialog" aria-labelledby="dialog-title">
-    <form id="record-form">
-      <header class="settings-header module-action-header module-banner">
-        <div class="settings-title">
-          <h2 id="dialog-title">Add General Settings</h2>
-        </div>
-        <button class="settings-close" id="close-dialog" type="button" aria-label="Close dialog"><i data-lucide="x"></i></button>
-      </header>
-
-      <div class="settings-layout">
-        <div class="settings-column">
-          <section class="settings-card" aria-labelledby="general-settings-title">
-            <header class="settings-card-header">
-              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="building-2"></i></span>
-              <div class="settings-card-heading"><h3 id="general-settings-title">General Settings</h3><p>Trust, institute and academic year</p></div>
-              <button class="settings-toggle" type="button" aria-label="Collapse General Settings" aria-expanded="true" aria-controls="general-settings-body"><i data-lucide="chevron-down"></i></button>
-            </header>
-            <div class="settings-card-body settings-fields" id="general-settings-body">
-              <label class="form-field">Trust
-                <input name="trust" type="text" required maxlength="100" placeholder="e.g. Tunbridge Education Trust" />
-              </label>
-              <label class="form-field">Institute
-                <input name="institute" type="text" required maxlength="100" placeholder="e.g. Tunbridge High School" />
-              </label>
-              <label class="form-field"><span>Academic Year <b class="required-mark">*</b></span>
-                <select name="academicYear" required>
-                  <option value="2026–2027" selected>2026-2027</option>
-                  <option value="2025–2026">2025-2026</option>
-                  <option value="2024–2025">2024-2025</option>
-                </select>
-              </label>
-            </div>
-          </section>
-
-          <section class="settings-card" aria-labelledby="enquiry-settings-title">
-            <header class="settings-card-header">
-              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="messages-square"></i></span>
-              <div class="settings-card-heading"><h3 id="enquiry-settings-title">Enquiry &amp; Prospectus Settings</h3><p>What families can request before applying</p></div>
-              <span class="settings-card-count" aria-hidden="true"></span>
-              <button class="settings-toggle" type="button" aria-label="Collapse Enquiry and Prospectus Settings" aria-expanded="true" aria-controls="enquiry-settings-body"><i data-lucide="chevron-down"></i></button>
-            </header>
-            <div class="settings-card-body settings-checks" id="enquiry-settings-body">
-              <label class="setting-option"><input type="checkbox" name="enquiryApplicable"><span>Enquiry Applicable</span></label>
-              <label class="setting-option"><input type="checkbox" name="prospectusFeesApplicable"><span>Prospectus Fees Applicable</span></label>
-              <label class="setting-option"><input type="checkbox" name="prospectusDownload"><span>Prospectus Download</span></label>
-            </div>
-          </section>
-
-          <section class="settings-card" aria-labelledby="registration-settings-title">
-            <header class="settings-card-header">
-              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="clipboard-list"></i></span>
-              <div class="settings-card-heading"><h3 id="registration-settings-title">General Registration Settings</h3><p>Fees, notifications and application limits</p></div>
-              <span class="settings-card-count" aria-hidden="true"></span>
-              <button class="settings-toggle" type="button" aria-label="Collapse General Registration Settings" aria-expanded="true" aria-controls="registration-settings-body"><i data-lucide="chevron-down"></i></button>
-            </header>
-            <div class="settings-card-body registration-settings" id="registration-settings-body">
-              <div class="nested-settings">
-                <p class="registration-setting-label">Prospectus Fee</p>
-                <div class="nested-options">
-                  <label class="setting-option"><input type="checkbox" name="registrationSms"><span>Registration SMS</span></label>
-                  <label class="setting-option"><input type="checkbox" name="registrationEmail"><span>Registration Email</span></label>
-                </div>
-              </div>
-              <div class="nested-settings">
-                <p class="registration-setting-label">Application Fee Applicable</p>
-                <div class="nested-options">
-                  <label class="setting-option"><input type="checkbox" name="applicationSms"><span>Application SMS</span></label>
-                  <label class="setting-option"><input type="checkbox" name="applicationEmail"><span>Application Email</span></label>
-                </div>
-              </div>
-              <p class="registration-setting-label">Health Certificate Applicable</p>
-              <label class="number-setting"><span>Maximum application can be filled by a user per class for this year:</span><input type="number" name="maxApplications" value="1" min="1" step="1" required aria-label="Maximum applications per user per class" /></label>
-              <label class="number-setting"><span>Increment Application No. By:</span><input type="number" name="applicationNumberIncrement" value="0" min="0" step="1" required aria-label="Application number increment" /></label>
-            </div>
-          </section>
-        </div>
-
-        <div class="settings-column">
-          <section class="settings-card" aria-labelledby="student-form-settings-title">
-            <header class="settings-card-header">
-              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
-              <div class="settings-card-heading"><h3 id="student-form-settings-title">Student Application Form Settings</h3><p>Fields shown on the application form</p></div>
-              <span class="settings-card-count" aria-hidden="true"></span>
-              <button class="settings-toggle" type="button" aria-label="Collapse Student Application Form Settings" aria-expanded="true" aria-controls="student-form-settings-body"><i data-lucide="chevron-down"></i></button>
-            </header>
-            <div class="settings-card-body settings-check-columns" id="student-form-settings-body">
-              <div class="settings-checks">
-                <label class="setting-option"><input type="checkbox" name="onlineApplicationCutOffDate"><span>Online Application Cut Off Date</span></label>
-                <label class="setting-option"><input type="checkbox" name="admissionMaximumAge"><span>Admission maximum age</span></label>
-                <label class="setting-option"><input type="checkbox" name="admissionMinimumAge"><span>Admission minimum age</span></label>
-                <label class="setting-option"><input type="checkbox" name="hostelApplicable"><span>Hostel Applicable</span></label>
-                <label class="setting-option"><input type="checkbox" name="transportApplicable"><span>Transport Applicable</span></label>
-                <label class="setting-option"><input type="checkbox" name="siblingConcession"><span>Sibling concession</span></label>
-              </div>
-              <div class="settings-checks">
-                <label class="setting-option"><input type="checkbox" name="parentConcession"><span>Parent concession</span></label>
-                <label class="setting-option"><input type="checkbox" name="ecsOptionApplicable"><span>ECS option Applicable</span></label>
-                <label class="setting-option"><input type="checkbox" name="gymApplicable"><span>Gym Applicable</span></label>
-                <label class="setting-option"><input type="checkbox" name="fatherAlive"><span>Father Alive</span></label>
-                <label class="setting-option"><input type="checkbox" name="motherAlive"><span>Mother Alive</span></label>
-                <label class="setting-option"><input type="checkbox" name="maritalStatus"><span>Marital Status</span></label>
-              </div>
-            </div>
-          </section>
-
-          <section class="settings-card" aria-labelledby="scheduling-settings-title">
-            <header class="settings-card-header">
-              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="calendar-clock"></i></span>
-              <div class="settings-card-heading"><h3 id="scheduling-settings-title">General Scheduling</h3><p>Tests used during admission</p></div>
-              <span class="settings-card-count" aria-hidden="true"></span>
-              <button class="settings-toggle" type="button" aria-label="Collapse General Scheduling" aria-expanded="true" aria-controls="scheduling-settings-body"><i data-lucide="chevron-down"></i></button>
-            </header>
-            <div class="settings-card-body settings-checks" id="scheduling-settings-body">
-              <label class="setting-option"><input type="checkbox" name="oraltestApplicable"><span>Oraltest Applicable</span></label>
-              <label class="setting-option"><input type="checkbox" name="writtentestApplicable"><span>Writtentest Applicable</span></label>
-              <label class="setting-option"><input type="checkbox" name="commonScheduleFlag"><span>CommonSchedule Flag</span></label>
-            </div>
-          </section>
-
-          <section class="settings-card" aria-labelledby="preadmission-settings-title">
-            <header class="settings-card-header">
-              <span class="settings-card-icon" aria-hidden="true"><i data-lucide="badge-check"></i></span>
-              <div class="settings-card-heading"><h3 id="preadmission-settings-title">Preadmission Settings</h3><p>How applicants move into admission</p></div>
-              <span class="settings-card-count" aria-hidden="true"></span>
-              <button class="settings-toggle" type="button" aria-label="Collapse Preadmission Settings" aria-expanded="true" aria-controls="preadmission-settings-body"><i data-lucide="chevron-down"></i></button>
-            </header>
-            <div class="settings-card-body settings-checks" id="preadmission-settings-body">
-              <label class="setting-option"><input type="checkbox" name="transferToAdmissionOnFullPayment"><span>Transfer To Admission directly while making full Payment</span></label>
-              <label class="setting-option"><input type="checkbox" name="transferToAdmissionWithoutPaymentConfirmation"><span>Transfer To Admission Without Partial/Full payment Confirmation</span></label>
-              <label class="setting-option"><input type="checkbox" name="feePaymentWithoutAdmissionConfirmation"><span>Option for fee Payment Without Admission Confirmation</span></label>
-              <label class="setting-option"><input type="checkbox" name="admissionConfirmation"><span>Admission Confirmation</span></label>
-              <label class="setting-option"><input type="checkbox" name="offlineFeeApplicable"><span>Offline Fee Applicable</span></label>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <div class="settings-actions">
-        <button class="button button-primary" id="save-record" type="submit"><i data-lucide="save"></i>Save</button>
-        <button class="button button-secondary" id="cancel-dialog" type="button">Cancel</button>
-      </div>
-    </form>
-  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -289,7 +250,22 @@
     const previousPage = document.querySelector("#previous-page");
     const nextPage = document.querySelector("#next-page");
     const emptyState = document.querySelector("#empty-state");
-    const recordDialog = document.querySelector("#record-dialog");
+    const configPage = document.querySelector("#config-page");
+    const recordsCard = document.querySelector(".master-card");
+    const recordDialog = {
+      showModal() {
+        document.body.classList.add("is-config-view");
+        recordsCard.hidden = true;
+        configPage.hidden = false;
+        window.scrollTo({ top: 0 });
+      },
+      close() {
+        document.body.classList.remove("is-config-view");
+        configPage.hidden = true;
+        recordsCard.hidden = false;
+        window.scrollTo({ top: 0 });
+      }
+    };
     const recordForm = document.querySelector("#record-form");
     const toast = document.querySelector("#toast");
     let currentPage = 1;
@@ -394,26 +370,23 @@
       });
       recordForm.elements.namedItem("maxApplications").value = record?.settings?.maxApplications ?? "1";
       recordForm.elements.namedItem("applicationNumberIncrement").value = record?.settings?.applicationNumberIncrement ?? "0";
-      document.querySelectorAll(".settings-toggle").forEach((button) => {
+      document.querySelectorAll(".cfg-toggle").forEach((button) => {
         document.getElementById(button.getAttribute("aria-controls")).hidden = false;
         button.setAttribute("aria-expanded", "true");
-        const heading = button.closest(".settings-card").querySelector("h3").textContent;
+        const heading = button.closest(".cfg-section").querySelector("h3").textContent;
         button.setAttribute("aria-label", `Collapse ${heading}`);
       });
-      document.querySelector("#dialog-title").textContent = record ? "Edit General Configuration" : "Add General Configuration";
-      document.querySelector("#save-record").innerHTML = '<i data-lucide="save"></i>Save';
+      document.querySelector("#dialog-title").textContent = record ? "Edit Master Configuration" : "Add Master Configuration";
+      document.querySelector("#save-record").innerHTML = record ? '<i data-lucide="save"></i>Update Configuration' : '<i data-lucide="save"></i>Save Configuration';
       if (window.lucide) lucide.createIcons();
       updateSettingCounts();
-      recordDialog.classList.remove("is-opening");
-      void recordDialog.offsetWidth;
-      recordDialog.classList.add("is-opening");
       recordDialog.showModal();
       recordForm.elements.namedItem("trust").focus();
     }
 
     function updateSettingCounts() {
-      recordForm.querySelectorAll(".settings-card").forEach((card) => {
-        const badge = card.querySelector(".settings-card-count");
+      recordForm.querySelectorAll(".cfg-section").forEach((card) => {
+        const badge = card.querySelector(".cfg-count");
         if (!badge) return;
         const boxes = [...card.querySelectorAll('input[type="checkbox"]')];
         const on = boxes.filter((box) => box.checked).length;
@@ -423,20 +396,20 @@
     }
     recordForm.addEventListener("change", (event) => {
       updateSettingCounts();
-      const tile = event.target.closest(".setting-option");
+      const tile = event.target.closest(".cfg-check");
       if (tile) {
         tile.classList.remove("just-toggled");
         void tile.offsetWidth;
         tile.classList.add("just-toggled");
-        const badge = tile.closest(".settings-card")?.querySelector(".settings-card-count");
+        const badge = tile.closest(".cfg-section")?.querySelector(".cfg-count");
         if (badge) { badge.classList.remove("is-bumped"); void badge.offsetWidth; badge.classList.add("is-bumped"); }
       }
     });
-    recordForm.querySelectorAll(".settings-card").forEach((card, cardIndex) => {
+    recordForm.querySelectorAll(".cfg-section").forEach((card, cardIndex) => {
       card.style.setProperty("--card-i", cardIndex);
-      card.querySelectorAll(".setting-option, .number-setting, .form-field").forEach((tile, tileIndex) => tile.style.setProperty("--i", tileIndex));
+      card.querySelectorAll(".cfg-check, .cfg-number, .cfg-field").forEach((tile, tileIndex) => tile.style.setProperty("--i", tileIndex));
     });
-    document.querySelectorAll(".settings-toggle").forEach((button) => button.addEventListener("click", () => {
+    document.querySelectorAll(".cfg-toggle").forEach((button) => button.addEventListener("click", () => {
       const body = document.getElementById(button.getAttribute("aria-controls"));
       if (!body.hidden) { body.classList.remove("is-revealing"); void body.offsetWidth; body.classList.add("is-revealing"); }
     }));
@@ -444,16 +417,13 @@
     document.querySelector("#add-record").addEventListener("click", () => openRecordDialog());
     document.querySelector("#close-dialog").addEventListener("click", () => recordDialog.close());
     document.querySelector("#cancel-dialog").addEventListener("click", () => recordDialog.close());
-    recordDialog.addEventListener("click", (event) => {
-      if (event.target === recordDialog) recordDialog.close();
-    });
-    document.querySelectorAll(".settings-toggle").forEach((button) => {
+    document.querySelectorAll(".cfg-toggle").forEach((button) => {
       button.addEventListener("click", () => {
         const body = document.getElementById(button.getAttribute("aria-controls"));
         const expanded = button.getAttribute("aria-expanded") === "true";
         body.hidden = expanded;
         button.setAttribute("aria-expanded", String(!expanded));
-        const heading = button.closest(".settings-card").querySelector("h3").textContent;
+        const heading = button.closest(".cfg-section").querySelector("h3").textContent;
         button.setAttribute("aria-label", `${expanded ? "Expand" : "Collapse"} ${heading}`);
       });
     });

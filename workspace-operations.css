@@ -62,7 +62,7 @@
 .operations-bar { display: block; height: var(--bar-height); margin-inline: auto; width: min(72%, 29px); border-radius: 4px 4px 1px 1px; background: linear-gradient(var(--operations-indigo), var(--operations-indigo-dark)); }
 .operations-bar.is-low { background: #b47437; }
 .operations-bar-label,
-.operations-bar-value { color: #536475; font: 600 10px/1.2 system-ui, sans-serif; overflow-wrap: anywhere; }
+.operations-bar-value { color: #536475; font: 600 11px/1.2 system-ui, sans-serif; overflow-wrap: anywhere; }
 .operations-dialog { width: min(440px, calc(100% - 32px)); padding: 22px; border: 1px solid #d9c69e; border-radius: 17px; color: #162a41; background: #fffdf8; }
 .operations-dialog::backdrop { background: #03182e99; }
 .operations-dialog h2 { margin: 0; }
@@ -176,7 +176,7 @@ dialog.operations-dialog .ops-count {
   border-radius: 999px;
   background: #f3eef9;
   color: #6c4a99;
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 600;
 }

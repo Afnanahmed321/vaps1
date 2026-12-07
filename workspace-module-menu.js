@@ -7,7 +7,7 @@
   if (!document.querySelector("link[data-module-menu]")) {
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = new URL("workspace-module-menu.css?v=5", siteRoot).href;
+    style.href = new URL("workspace-module-menu.css?v=bright-nav-1", siteRoot).href;
     style.dataset.moduleMenu = "";
     document.head.append(style);
   }
@@ -426,14 +426,8 @@
       item.setAttribute("aria-disabled", "true");
       item.setAttribute("tabindex", "-1");
       item.dataset.wmOff = "";
-      const label = item.querySelector("span")?.textContent.trim() || "This section";
-      item.title = `${label} · Coming soon`;
-      if (!item.querySelector(".nav-soon")) {
-        const pill = document.createElement("em");
-        pill.className = "nav-soon";
-        pill.textContent = "Soon";
-        item.append(pill);
-      }
+      item.removeAttribute("title");
+      item.querySelectorAll(".nav-soon").forEach((pill) => pill.remove());
     });
   };
   document.addEventListener("click", (event) => {

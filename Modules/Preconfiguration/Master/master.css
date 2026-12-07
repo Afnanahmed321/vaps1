@@ -91,7 +91,7 @@ button {
 .crest span {
   position: absolute;
   color: #f6d66e;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .brand-copy {
@@ -175,7 +175,7 @@ button {
 
 .academic-year small {
   color: #65749a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .academic-year strong {
@@ -325,12 +325,12 @@ button {
 
 .profile strong {
   color: #18213a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profile small {
   color: #78839a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profile > svg {
@@ -373,7 +373,7 @@ button {
 .eyebrow {
   margin: 0 0 8px;
   color: #d7def8;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.25px;
 }
 
@@ -766,7 +766,7 @@ button {
   border-top: 1px solid #e8ebf4;
   color: #74809c;
   background: rgba(255,255,255,.78);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .page-footer span {
@@ -1046,7 +1046,7 @@ select:focus-visible {
   .page-footer {
     flex-wrap: wrap;
     gap: 8px 14px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .page-footer span + span {
@@ -1087,7 +1087,7 @@ select:focus-visible {
   }
 
   .global-search input {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .notification {
@@ -1633,9 +1633,10 @@ select:focus-visible {
    ========================================================================== */
 @font-face {
   font-family: "Master Gilroy Bold";
-  src: local("Gilroy Bold"), local("Gilroy-Bold"), url("../../../assets/fonts/Gilroy-Bold.ttf") format("truetype");
+  src: url("../../../assets/fonts/Figtree-700.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
+  size-adjust: 106%;
 }
 
 #record-dialog .settings-layout {
@@ -1714,7 +1715,7 @@ select:focus-visible {
   border-radius: 999px;
   background: #f4f1f8;
   color: #8a7ea0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   transition: background .25s, color .25s;
@@ -1930,13 +1931,13 @@ select:focus-visible {
 #record-dialog .settings-card-icon svg { width: 16px; height: 16px; }
 #record-dialog .settings-card:hover .settings-card-icon { animation: cfg-wiggle .7s ease; }
 #record-dialog .settings-card-header h3 { font-size: 14.5px; }
-#record-dialog .settings-card-heading p { margin-top: 1px; font-size: 11.5px; color: color-mix(in srgb, var(--accent) 45%, #6b5f80); }
+#record-dialog .settings-card-heading p { margin-top: 1px; font-size: 12px; color: color-mix(in srgb, var(--accent) 45%, #6b5f80); }
 #record-dialog .settings-card-count {
   padding: 3px 9px;
   background: #fff;
   color: color-mix(in srgb, var(--accent) 55%, #8a7ea0);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, white);
-  font-size: 11px;
+  font-size: 12px;
 }
 #record-dialog .settings-card-count.has-on {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 75%, white), var(--accent));
@@ -2064,3 +2065,293 @@ select:focus-visible {
 }
 #record-dialog .settings-card-icon svg { color: #fff !important; stroke: #fff !important; }
 #record-dialog #preadmission-settings-body { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+/* ===================================================================
+   Add / Edit Master Configuration — full page view (no banner)
+   =================================================================== */
+body.is-config-view .page-banner { display: none !important; }
+body.is-config-view .content-area { margin-top: 0; padding-top: clamp(14px, 2vh, 22px); }
+.master-card[hidden], .config-page[hidden] { display: none !important; }
+
+.config-page {
+  --cfg-purple: #6f32a3;
+  --cfg-purple-deep: #4c1d78;
+  --cfg-label: #5b2a95;
+  --cfg-ink: #221a33;
+  --cfg-line: #d9cde9;
+  border: 1px solid #ebe5f3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(52, 24, 92, .08), 0 2px 6px rgba(52, 24, 92, .04);
+  padding: clamp(20px, 3vh, 30px) clamp(20px, 2.4vw, 36px) 0;
+  animation: cfg-in .28s ease both;
+}
+@keyframes cfg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.config-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.config-top h1 {
+  margin: 0; color: var(--cfg-ink);
+  font-size: clamp(24px, 2vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15;
+}
+.config-back {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+  border: 1px solid #d9c9ef; border-radius: 11px; background: #f7f2fd;
+  color: var(--cfg-purple-deep); font-size: 14.5px; font-weight: 600; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.config-back svg { width: 17px; height: 17px; }
+.config-back:hover { background: #efe5fb; border-color: #c4a9e6; transform: translateX(-2px); }
+
+.config-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 48px); row-gap: clamp(22px, 3.4vh, 34px);
+  align-items: start; margin-top: clamp(18px, 2.8vh, 26px);
+}
+.cfg-section { min-width: 0; }
+.cfg-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 7px; border-bottom: 1.5px solid var(--cfg-line);
+}
+.cfg-head h3 { margin: 0; color: var(--cfg-ink); font-size: 16px; font-weight: 650; letter-spacing: -.005em; }
+.cfg-toggle {
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: 7px; background: transparent; color: #6b5a85;
+  transition: background .15s, transform .2s;
+}
+.cfg-toggle:hover { background: #f3edf9; color: var(--cfg-purple); }
+.cfg-toggle svg { width: 17px; height: 17px; transition: transform .2s; }
+.cfg-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+.cfg-body { padding-top: 12px; }
+.cfg-body[hidden] { display: none; }
+
+/* fields */
+.cfg-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 12px; }
+.cfg-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--cfg-label); font-size: 14px; font-weight: 600; }
+.cfg-field.cfg-wide { grid-column: 1 / -1; }
+.cfg-field input, .cfg-select select, .cfg-number input {
+  width: 100%; height: 40px; padding: 0 12px;
+  border: 1px solid #cfc3e0; border-radius: 9px; background: #fff;
+  color: var(--cfg-ink); font-size: 14.5px; font-weight: 450;
+  transition: border-color .15s, box-shadow .15s;
+}
+.cfg-field input::placeholder { color: #a39cb3; }
+.cfg-field input:hover, .cfg-select select:hover, .cfg-number input:hover { border-color: #b39fd2; }
+.cfg-field input:focus, .cfg-select select:focus, .cfg-number input:focus {
+  outline: none; border-color: var(--cfg-purple); box-shadow: 0 0 0 3px rgba(111, 50, 163, .14);
+}
+.cfg-select { position: relative; display: block; }
+.cfg-select select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
+.cfg-select svg {
+  position: absolute; right: 7px; top: 50%; width: 26px; height: 26px; padding: 5px; transform: translateY(-50%);
+  border-radius: 7px; background: #f3edf9; color: var(--cfg-purple); pointer-events: none;
+}
+
+/* checkbox rows */
+.cfg-list { display: grid; gap: 8px; }
+.cfg-list.cfg-two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+.cfg-check {
+  display: flex; align-items: flex-start; gap: 10px; min-width: 0; cursor: pointer;
+  color: #2f2842; font-size: 14.5px; font-weight: 450; line-height: 1.35;
+}
+.cfg-check:hover span { color: var(--cfg-purple-deep); }
+.cfg-check input {
+  appearance: none; -webkit-appearance: none; flex: 0 0 17px; width: 17px; height: 17px; margin: 1px 0 0;
+  border: 1.5px solid #b9b0c8; border-radius: 4.5px; background: #fff center / 11px no-repeat;
+  cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.cfg-check:hover input { border-color: #9a7fc4; }
+.cfg-check input:checked {
+  border-color: var(--cfg-purple); background-color: var(--cfg-purple);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3l2.4 2.4 5.2-5.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.cfg-check input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(111, 50, 163, .2); }
+.cfg-check:has(input:checked) span { color: var(--cfg-purple-deep); font-weight: 550; }
+.cfg-check.just-toggled input:checked { animation: cfg-pop .25s ease; }
+@keyframes cfg-pop { 50% { transform: scale(1.18); } }
+
+/* number settings */
+.cfg-number {
+  display: grid; grid-template-columns: minmax(0, 1fr) 72px; align-items: center; gap: 14px;
+  margin-top: 4px; color: var(--cfg-label); font-size: 14px; font-weight: 600; line-height: 1.3;
+}
+.cfg-check + .cfg-number { margin-top: 10px; padding-top: 12px; border-top: 1px dashed #e4dbef; }
+.cfg-number input { height: 36px; padding: 0 10px; text-align: center; }
+
+/* footer actions */
+.config-actions {
+  display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+  margin: clamp(22px, 3.4vh, 32px) calc(-1 * clamp(20px, 2.4vw, 36px)) 0;
+  padding: 14px clamp(20px, 2.4vw, 36px);
+  border-top: 1px solid #eee8f5; border-radius: 0 0 20px 20px; background: #fcfbfe;
+}
+.config-cancel, .config-save {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px;
+  border-radius: 11px; font-size: 15px; font-weight: 600; white-space: nowrap;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.config-cancel { border: 1px solid #d9c9ef; background: #f5f0fb; color: var(--cfg-purple-deep); }
+.config-cancel:hover { background: #ede3f9; }
+.config-save {
+  border: 1px solid #5a2690; color: #fff;
+  background: linear-gradient(180deg, #7d3fb8 0%, #5a2690 100%);
+  box-shadow: 0 6px 16px rgba(90, 38, 144, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.config-save svg { width: 18px; height: 18px; }
+.config-save:hover { transform: translateY(-1px); box-shadow: 0 9px 20px rgba(90, 38, 144, .34), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.config-save:focus-visible, .config-cancel:focus-visible, .config-back:focus-visible, .cfg-toggle:focus-visible { outline: 3px solid #cdb3ec; outline-offset: 2px; }
+
+@media (max-width: 1180px) {
+  .config-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .config-grid { grid-template-columns: minmax(0, 1fr); }
+  .config-top { flex-wrap: wrap; }
+  .config-actions { position: sticky; bottom: 0; }
+}
+
+/* config page · fixes + compact so it fits laptop screens */
+.config-page svg { color: currentColor !important; stroke: currentColor !important; }
+.config-page .cfg-select select { background-image: none !important; }
+.config-page :is(input, select):focus, .config-page :is(input, select):focus-visible { outline: none !important; }
+.config-page .cfg-field input:focus, .config-page .cfg-select select:focus, .config-page .cfg-number input:focus {
+  border-color: var(--cfg-purple) !important; box-shadow: 0 0 0 3px rgba(111, 50, 163, .14) !important;
+}
+.config-page .cfg-check input:focus { outline: none !important; }
+.config-back svg { color: var(--cfg-purple) !important; }
+.config-page { padding-top: clamp(16px, 2.4vh, 26px); }
+.config-top h1 { font-size: clamp(23px, 1.8vw, 28px); }
+.config-back { height: 36px; font-size: 14px; }
+.config-grid { margin-top: clamp(12px, 2vh, 20px); row-gap: clamp(16px, 2.6vh, 26px); }
+.cfg-head { padding-bottom: 5px; }
+.cfg-head h3 { font-size: 15.5px; }
+.cfg-body { padding-top: 9px; }
+.cfg-list { gap: 5px; }
+.cfg-check { font-size: 14px; line-height: 1.3; gap: 9px; }
+.cfg-check input { flex-basis: 16px; width: 16px; height: 16px; margin-top: 1px; }
+.cfg-fields { gap: 10px 12px; }
+.cfg-field { font-size: 13.5px; gap: 5px; }
+.cfg-field input, .cfg-select select { height: 38px; font-size: 14px; }
+.cfg-number { font-size: 13.5px; margin-top: 2px; gap: 12px; grid-template-columns: minmax(0, 1fr) 64px; }
+.cfg-check + .cfg-number { margin-top: 8px; padding-top: 9px; }
+.cfg-number input { height: 32px; font-size: 14px; }
+.config-actions { margin-top: clamp(16px, 2.6vh, 26px); padding-block: 11px; }
+.config-cancel, .config-save { height: 40px; font-size: 14.5px; }
+@media (min-width: 1050px) and (max-height: 820px) {
+  .config-page { padding-top: 14px; }
+  .config-top h1 { font-size: 22px; }
+  .config-back { height: 32px; }
+  .config-grid { margin-top: 10px; row-gap: 14px; }
+  .cfg-list { gap: 3px; }
+  .cfg-check { font-size: 13.5px; line-height: 1.25; }
+  .cfg-body { padding-top: 7px; }
+  .cfg-field input, .cfg-select select { height: 34px; }
+  .cfg-number input { height: 30px; }
+  .config-actions { margin-top: 12px; padding-block: 8px; }
+  .config-cancel, .config-save { height: 36px; }
+  body.is-config-view .content-area { padding-top: 10px; padding-bottom: 10px; }
+}
+#config-page .config-save svg { color: #fff !important; stroke: #fff !important; }
+#config-page :is(.config-back, .config-cancel) svg { color: #6f32a3 !important; stroke: #6f32a3 !important; }
+#config-page .cfg-toggle svg { color: inherit !important; stroke: currentColor !important; }
+#config-page .cfg-toggle { color: #7a6a93 !important; }
+#config-page .cfg-toggle:hover { color: #6f32a3 !important; }
+#config-page .cfg-select svg { color: #6f32a3 !important; stroke: #6f32a3 !important; }
+#config-page .cfg-select select { appearance: none !important; -webkit-appearance: none !important; background-image: none !important; background-color: #fff !important; }
+#config-page .cfg-select select::picker-icon { display: none !important; }
+
+/* config page · slightly larger text (page title unchanged) */
+#config-page .cfg-head h3 { font-size: 17px; }
+#config-page .cfg-check { font-size: 15px; }
+#config-page .cfg-field, #config-page .cfg-number { font-size: 14.5px; }
+#config-page .cfg-field input, #config-page .cfg-select select, #config-page .cfg-number input { font-size: 15px; }
+#config-page .cfg-check input { flex-basis: 17px; width: 17px; height: 17px; margin-top: 1.5px; }
+@media (min-width: 1050px) and (max-height: 820px) {
+  #config-page .cfg-head h3 { font-size: 16px; }
+  #config-page .cfg-check { font-size: 14.5px; }
+  #config-page .cfg-field, #config-page .cfg-number { font-size: 14px; }
+}
+@media (min-width: 1181px) {
+  #config-page .config-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1fr) minmax(0, 1.18fr); column-gap: clamp(22px, 2.6vw, 44px); }
+}
+
+/* config page · fill the screen height, text scales with available height */
+body.is-config-view .content-area { display: flex; flex-direction: column; }
+body.is-config-view #config-page:not([hidden]) { flex: 1 0 auto; display: flex; flex-direction: column; }
+#config-page .config-form { flex: 1 0 auto; display: flex; flex-direction: column; }
+#config-page .config-grid { flex: 1 0 auto; align-content: space-evenly; row-gap: clamp(16px, 3.2vh, 40px); }
+#config-page .config-actions { margin-top: clamp(14px, 2.4vh, 28px); }
+@media (min-width: 1050px) and (min-height: 821px) {
+  #config-page .cfg-head h3 { font-size: clamp(17px, calc(1.2vh + 6.5px), 19.5px); }
+  #config-page .cfg-check { font-size: clamp(15px, calc(1.05vh + 6px), 17px); }
+  #config-page .cfg-list { gap: clamp(5px, calc(1.2vh - 4px), 10px); }
+  #config-page .cfg-field, #config-page .cfg-number { font-size: clamp(14.5px, calc(0.9vh + 7px), 16px); }
+  #config-page .cfg-field input, #config-page .cfg-select select { height: clamp(38px, 4.4vh, 46px); font-size: clamp(15px, calc(0.9vh + 7px), 16.5px); }
+  #config-page .cfg-number input { height: clamp(32px, 3.8vh, 40px); font-size: clamp(15px, calc(0.9vh + 7px), 16.5px); }
+  #config-page .cfg-check input { flex-basis: 18px; width: 18px; height: 18px; }
+  #config-page .cfg-body { padding-top: clamp(9px, 1.4vh, 14px); }
+  #config-page .cfg-fields { gap: clamp(10px, 1.6vh, 16px) 14px; }
+}
+@media (min-width: 1050px) and (min-height: 821px) {
+  #config-page .cfg-list { gap: clamp(4px, calc(1.1vh - 4px), 10px); }
+}
+@media (min-width: 1050px) and (max-height: 820px) {
+  #config-page .config-grid { row-gap: 10px; }
+  #config-page .config-actions { margin-top: 10px; }
+}
+
+/* General Settings · Trust, Institute and Academic Year stacked one below the other */
+#config-page .cfg-fields { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* section headings · a touch lighter */
+#config-page .cfg-head h3 { font-weight: 600 !important; }
+
+/* section dividers · thin vertical lines between columns, one line between the two rows */
+@media (min-width: 1181px) {
+  #config-page .config-grid { --cg: clamp(36px, 3.4vw, 60px); --rg: clamp(20px, 3.4vh, 44px); column-gap: var(--cg) !important; row-gap: var(--rg) !important; }
+  #config-page .cfg-section { position: relative; }
+  #config-page .cfg-section:not(:nth-child(3n + 1))::before {
+    content: ""; position: absolute; top: 2px; bottom: 0; left: calc(var(--cg) / -2);
+    width: 1px; background: #e8e1f1; pointer-events: none;
+  }
+  #config-page .cfg-section:nth-child(-n + 3)::after {
+    content: ""; position: absolute; bottom: calc(var(--rg) / -2); height: 1px; pointer-events: none;
+    left: calc(var(--cg) / -2); right: calc(var(--cg) / -2); background: #ece6f4;
+  }
+  #config-page .cfg-section:nth-child(1)::after { left: 0; }
+  #config-page .cfg-section:nth-child(3)::after { right: 0; }
+  /* make every section in a row the same height so the vertical lines line up */
+  #config-page .config-grid { align-items: stretch !important; }
+}
+@media (min-width: 1181px) and (max-height: 820px) {
+  #config-page .config-grid { --cg: 30px; --rg: 14px; }
+}
+
+/* Save Configuration · light orange like the Report Builder primary buttons */
+#config-page .config-save {
+  border: 1px solid #ec8a26 !important;
+  background: linear-gradient(180deg, #fbab55 0%, #f39433 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 5px 14px rgba(243, 148, 51, .28), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  text-shadow: 0 1px 1px rgba(150, 70, 0, .22);
+}
+#config-page .config-save:hover {
+  background: linear-gradient(180deg, #f9a043 0%, #ec8721 100%) !important;
+  box-shadow: 0 8px 18px rgba(236, 135, 33, .34), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+#config-page .config-save:focus-visible { outline: 3px solid #fcd3a6 !important; outline-offset: 2px; }
+
+/* "Add Master Configuration" (records toolbar) · light orange */
+.preconfiguration-page #add-record.button-primary {
+  border: 1px solid #ec8a26 !important;
+  background: linear-gradient(180deg, #fbab55 0%, #f39433 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 5px 14px rgba(243, 148, 51, .28), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  text-shadow: 0 1px 1px rgba(150, 70, 0, .22);
+}
+.preconfiguration-page #add-record.button-primary svg { color: #fff !important; stroke: #fff !important; }
+.preconfiguration-page #add-record.button-primary:hover {
+  background: linear-gradient(180deg, #f9a043 0%, #ec8721 100%) !important;
+  box-shadow: 0 8px 18px rgba(236, 135, 33, .34), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+.preconfiguration-page #add-record.button-primary:focus-visible { outline: 3px solid #fcd3a6 !important; outline-offset: 2px; }
+.preconfiguration-page #add-record.button-primary { font-weight: 700 !important; }

@@ -1,0 +1,12 @@
+/* Loaded after gilroy.css so these faces win for the same family + weight.
+   Applications page only: regular text renders at 450, medium at 560 (between medium and semibold). */
+/* ===== Applications page: a touch heavier text (regular -> 450, medium -> 560) =====
+   Later @font-face rules win for the same family + weight, so this only re-maps this page's content fonts. */
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Figtree-450.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Figtree-560.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("../../assets/fonts/Figtree-450.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Figtree"; src: url("../../assets/fonts/Figtree-560.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Register Gilroy"; src: url("../../assets/fonts/Figtree-450.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Register Gilroy"; src: url("../../assets/fonts/Figtree-560.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Register Gilroy"; src: url("../../assets/fonts/Figtree-560.woff2") format("woff2"); font-weight: 600; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: "Register Gilroy Value"; src: url("../../assets/fonts/Figtree-560.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 106%; }

@@ -41,6 +41,34 @@
       event.preventDefault();
       closeFolder();
     });
+
+    // Auto-play: open for 5 s, close for 5 s, repeat. Pauses while the user
+    // hovers or focuses the folder, and restarts the 5 s count after a click.
+    const AUTO_DELAY = 5000;
+    let autoTimer = 0;
+    let hovering = false;
+    let focused = false;
+    const scheduleAuto = () => {
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(autoToggle, AUTO_DELAY);
+    };
+    function autoToggle() {
+      if (!hovering && !focused && !document.hidden && !folder.hasAttribute("data-closing")) {
+        if (folder.open) closeFolder();
+        else folder.open = true;
+      }
+      scheduleAuto();
+    }
+    folder.addEventListener("pointerenter", () => { hovering = true; });
+    folder.addEventListener("pointerleave", () => { hovering = false; scheduleAuto(); });
+    folder.addEventListener("focusin", () => { focused = true; });
+    folder.addEventListener("focusout", (event) => {
+      if (folder.contains(event.relatedTarget)) return;
+      focused = false;
+      scheduleAuto();
+    });
+    toggle.addEventListener("click", scheduleAuto);
+    scheduleAuto();
   }
 
   const addButton = document.querySelector("#quick-action-add");

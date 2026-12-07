@@ -30,7 +30,7 @@ button { cursor: pointer; }
   border:1px solid #ffffff20; border-radius:50%; box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff06,0 0 0 120px #ffffff04; pointer-events:none;
 }
 .pmer-banner-copy { position:relative; z-index:1; }
-.pmer-eyebrow { margin:0 0 8px; color:#d7def8; font-size:11px; letter-spacing:1.2px; }
+.pmer-eyebrow { margin:0 0 8px; color:#d7def8; font-size:12px; letter-spacing:1.2px; }
 .pmer-eyebrow span { padding:0 7px; color:#aab8ec; }
 .pmer-banner h1 { display:flex; align-items:center; gap:10px; margin:0; font-size:clamp(27px,3vw,37px); font-weight:600; letter-spacing:-.7px; }
 .pmer-banner h1 svg { width:25px; height:25px; }
@@ -70,7 +70,7 @@ button { cursor: pointer; }
 .pmer-generate:hover { border-color:transparent; background:#55432e; }
 .pmer-status { display:none; margin:12px 3px 0; color:#52617b; font-size:12px; font-weight:600; }
 .pmer-status.is-visible { display:block; }
-.pmer-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:11px; }
+.pmer-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:12px; }
 .pmer-footer span { display:inline-flex; align-items:center; gap:7px; }
 .pmer-footer svg { width:15px; height:15px; color:var(--pmer-blue); }
 .pmer-footer b { margin:0 4px; color:#aab4c4; }

@@ -80,7 +80,7 @@ button {
 .oral-eyebrow {
   margin: 0 0 8px;
   color: #d7def8;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.2px;
 }
 
@@ -523,7 +523,7 @@ button {
   border-radius: 8px;
   color: #52617b;
   background: #f8faff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .oral-number-field > input[readonly] {
@@ -903,7 +903,7 @@ button {
   border-top: 1px solid #e1e8f2;
   color: #65748c;
   background: #fff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .oral-footer span {
@@ -1132,7 +1132,7 @@ textarea:focus-visible {
 
   .oral-list-filters > span {
     min-width: 0;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.35;
   }
 
@@ -1202,7 +1202,7 @@ textarea:focus-visible {
   .oral-footer {
     gap: 7px;
     padding: 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 

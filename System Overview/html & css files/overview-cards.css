@@ -114,7 +114,7 @@
   gap: 8px;
   margin: 0 0 8px;
   color: var(--card-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .015em;
 }
@@ -140,7 +140,7 @@
 
 .app-shell.system-overview .overview-updates-grid .timetable-filters .attendance-filter > span {
   color: var(--card-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -165,7 +165,7 @@
   border-radius: 999px;
   background: var(--card-tint);
   color: var(--card-accent);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .03em;
 }
@@ -191,7 +191,7 @@
   padding: 11px 12px;
   background: linear-gradient(135deg, #7541a3, #9a63cc);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -272,7 +272,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, #22a06b, #15803d);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -322,7 +322,7 @@
 
 .app-shell.system-overview .overview-updates-grid .recent-activity-totals dt {
   color: #4a6a85;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   line-height: 1.25;
 }
@@ -767,7 +767,7 @@ body dialog.quick-action-editor .quick-action-editor-option > span {
 body dialog.quick-action-editor .quick-action-editor-option em {
   overflow: hidden;
   color: #9a7cb8;
-  font-size: 10.5px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 600;
   letter-spacing: .06em;
@@ -841,7 +841,7 @@ body dialog.quick-action-editor .quick-action-editor-option small {
   border-radius: 999px;
   background: #fff4dc;
   color: #8a5a0c;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 body dialog.quick-action-editor .quick-action-editor-option small::before { content: "✓ "; }
@@ -894,9 +894,10 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
 /* AI Insights item titles: real Gilroy Bold (not the ExtraBold fallback for 700) */
 @font-face {
   font-family: "Overview Gilroy Bold";
-  src: local("Gilroy Bold"), local("Gilroy-Bold"), url("../../assets/fonts/Gilroy-Bold.ttf") format("truetype");
+  src: url("../../assets/fonts/Figtree-700.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
+  size-adjust: 106%;
 }
 .app-shell.system-overview .overview-insights-list li > span {
   font-family: "Overview Gilroy Bold", "Overview Gilroy", sans-serif !important;
@@ -1043,7 +1044,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   border-radius: 999px;
   background: color-mix(in srgb, var(--chip-color) 9%, white);
   color: #5d5070;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   animation: insights-bubble-in 380ms cubic-bezier(.2, .8, .25, 1) both;
 }
@@ -1162,7 +1163,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   padding: 3px 0 2px;
   background: var(--page-top);
   color: #fff;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600 !important;
   letter-spacing: .14em;
   text-align: center;
@@ -1208,7 +1209,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   align-items: center;
   gap: 6px;
   color: #85799a;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500 !important;
 }
 .app-shell.system-overview .overview-updates-grid .important-dates-count {
@@ -1216,7 +1217,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   border-radius: 999px;
   background: #f3eef9;
   color: #6c4a99;
-  font-size: 10.5px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 600 !important;
   white-space: nowrap;
@@ -1243,7 +1244,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   border-radius: 999px;
   background: linear-gradient(135deg, #f08a3c, #d4621a);
   color: #fff;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -1259,3 +1260,16 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
 }
 @keyframes dates-page-bob { 50% { transform: translateY(-2px) rotate(-3deg); } }
 @keyframes dates-next-glow { 50% { box-shadow: 0 3px 14px #f08a3ccc; } }
+
+/* Important Dates header: room for the full title at the larger text size */
+.app-shell.system-overview .overview-updates-grid .important-dates .overview-chart-heading { column-gap: 6px; }
+.app-shell.system-overview .overview-updates-grid .important-dates-calendar { padding: 4px 7px !important; font-size: 12px !important; letter-spacing: 0 !important; }
+.app-shell.system-overview .overview-updates-grid .important-dates .overview-chart-heading h2 { letter-spacing: -.02em; }
+
+/* Date chip: keep binder dots clear of the larger month text */
+.app-shell.system-overview .overview-updates-grid .important-dates-list li.has-date { grid-template-columns: 52px minmax(0, 1fr); }
+.app-shell.system-overview .overview-updates-grid .important-dates-page { width: 52px; }
+.app-shell.system-overview .overview-updates-grid .important-dates-page b { letter-spacing: .06em; padding: 3px 0 2px; }
+.app-shell.system-overview .overview-updates-grid .important-dates-page::before { left: 4px; top: 7px; width: 3px; height: 3px; }
+.app-shell.system-overview .overview-updates-grid .important-dates-page::after { right: 4px; top: 7px; width: 3px; height: 3px; }
+.app-shell.system-overview .overview-updates-grid .important-dates .overview-chart-heading h2 { gap: 6px; font-size: 20.4px; }

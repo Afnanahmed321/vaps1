@@ -9,7 +9,7 @@
   }
   if (!document.querySelector("script[data-module-menu]")) {
     const moduleMenu = document.createElement("script");
-    moduleMenu.src = new URL("workspace-module-menu.js?v=6", currentScript.src).href;
+    moduleMenu.src = new URL("workspace-module-menu.js?v=bright-nav-1", currentScript.src).href;
     moduleMenu.dataset.moduleMenu = "";
     document.head.append(moduleMenu);
   }

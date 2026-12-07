@@ -83,7 +83,7 @@ button {
 .count-eyebrow {
   margin: 0 0 8px;
   color: #d7def8;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.2px;
 }
 
@@ -431,7 +431,7 @@ button {
   border-top: 1px solid #e1e8f2;
   color: #65748c;
   background: #fff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .count-footer span {
@@ -520,7 +520,7 @@ select:focus-visible {
   .count-footer {
     gap: 7px;
     padding: 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -595,7 +595,7 @@ select:focus-visible {
 .count-search-button:hover { background:#55432e; }
 .count-message { display:none; margin:12px 2px 0; color:#357650; font-size:14px; font-weight:600; }
 .count-message:not(:empty) { display:block; }
-.count-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:11px; }
+.count-footer { min-height:58px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding:12px 20px; border-top:1px solid #e1e8f2; color:#65748c; background:#fff; font-size:12px; }
 .count-footer span { display:inline-flex; align-items:center; gap:7px; }
 .count-footer svg { width:15px; height:15px; color:var(--count-blue); }
 .count-footer b { color:#46536b; }

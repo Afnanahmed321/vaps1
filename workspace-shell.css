@@ -193,7 +193,7 @@
 
 .academic-year small {
   color: #7584a4;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .academic-year strong {
@@ -750,7 +750,7 @@
 .profile-identity > span {
   margin-bottom: 6px;
   color: #f0cf88;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
 }
@@ -773,7 +773,7 @@
   border-radius: 99px;
   color: #202f3b;
   background: #f1f1ee;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: .4px;
 }
 
@@ -851,7 +851,7 @@
 
 .whatsapp-brand-mark svg { width: 25px; height: 25px; }
 .whatsapp-heading-copy { min-width: 0; }
-.whatsapp-heading-copy p { margin: 0 0 4px; color: #244762; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; }
+.whatsapp-heading-copy p { margin: 0 0 4px; color: #244762; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; }
 .whatsapp-heading-copy h2 { margin: 0; color: #17234b; font-size: 23px; font-weight: 600; letter-spacing: -.5px; }
 .whatsapp-heading-copy > span { display: block; margin-top: 4px; color: #73819f; font-size: 13px; }
 
@@ -959,13 +959,13 @@
 .whatsapp-upload-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 2px; border-radius: 13px; color: #244762; background: #e7edff; }
 .whatsapp-upload-icon svg { width: 21px; height: 21px; }
 .whatsapp-upload-title { max-width: 100%; overflow: hidden; color: #293b64; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.whatsapp-upload-hint { color: #8793ac; font-size: 11px; }
+.whatsapp-upload-hint { color: #8793ac; font-size: 12px; }
 
 .whatsapp-required-columns { display: grid; gap: 10px; padding: 13px; border: 1px solid #e1e2e0; border-radius: 13px; background: #fbfcff; }
-.whatsapp-required-columns > strong { color: #667694; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.whatsapp-required-columns > strong { color: #667694; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
 .whatsapp-required-columns > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.whatsapp-required-columns > div span { padding: 5px 8px; border: 1px solid #dce4f3; border-radius: 7px; color: #455678; background: #fff; font-size: 10px; font-weight: 600; }
-.whatsapp-required-columns > small { color: #8793ac; font-size: 11px; font-style: italic; }
+.whatsapp-required-columns > div span { padding: 5px 8px; border: 1px solid #dce4f3; border-radius: 7px; color: #455678; background: #fff; font-size: 12px; font-weight: 600; }
+.whatsapp-required-columns > small { color: #8793ac; font-size: 12px; font-style: italic; }
 .whatsapp-feedback { margin: 0; padding: 9px 11px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 12px; }
 
 .whatsapp-footer {
@@ -1003,10 +1003,10 @@
   .whatsapp-header { gap: 11px; padding: 16px; }
   .whatsapp-brand-mark { width: 40px; height: 40px; border-radius: 12px; }
   .whatsapp-heading-copy h2 { font-size: 19px; }
-  .whatsapp-heading-copy > span { font-size: 11px; }
+  .whatsapp-heading-copy > span { font-size: 12px; }
   .whatsapp-body { gap: 13px; padding: 15px; }
   .whatsapp-type-field, .whatsapp-field { grid-template-columns: 75px minmax(0,1fr); gap: 9px; }
-  .whatsapp-type-field > label, .whatsapp-field > span { font-size: 11px; }
+  .whatsapp-type-field > label, .whatsapp-field > span { font-size: 12px; }
   .whatsapp-footer { padding: 11px 15px; }
   .whatsapp-send { min-width: 145px; }
 }
@@ -1038,7 +1038,7 @@
 .whatsapp-upload-icon svg { width: 18px; height: 18px; }
 .whatsapp-required-columns { gap: 7px; padding: 10px; }
 .whatsapp-required-columns > div { gap: 5px; }
-.whatsapp-required-columns > div span { padding: 4px 7px; font-size: 9px; }
+.whatsapp-required-columns > div span { padding: 4px 7px; font-size: 12px; }
 .whatsapp-footer { padding: 10px 20px; }
 .whatsapp-send { min-height: 38px; font-size: 12px; }
 
@@ -1060,14 +1060,14 @@
 .whatsapp-section-label { font-size: 15px; }
 .whatsapp-upload-title { font-size: 14px; }
 .whatsapp-upload-hint { font-size: 12px; }
-.whatsapp-required-columns > div span { font-size: 10px; }
+.whatsapp-required-columns > div span { font-size: 12px; }
 .whatsapp-required-columns > small { font-size: 12px; }
 .whatsapp-send { font-size: 13px; }
 
 @media(max-width:560px) {
   .whatsapp-dialog[open] { width: calc(100vw - 20px); }
   .whatsapp-heading-copy h2 { font-size: 19px; }
-  .whatsapp-heading-copy > span { font-size: 11px; }
+  .whatsapp-heading-copy > span { font-size: 12px; }
 }
 
 .whatsapp-required-columns > small {
@@ -1119,9 +1119,9 @@
 
 .workspace-chatgpt-mark svg { width: 22px; height: 22px; }
 .workspace-chatgpt-header > div { min-width: 0; }
-.workspace-chatgpt-header p { margin: 0 0 3px; color: #244762; font-size: 9px; font-weight: 600; letter-spacing: 1.4px; }
+.workspace-chatgpt-header p { margin: 0 0 3px; color: #244762; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; }
 .workspace-chatgpt-header h2 { margin: 0; color: #17234b; font-size: 19px; font-weight: 600; letter-spacing: -.35px; }
-.workspace-chatgpt-header small { display: block; margin-top: 3px; color: #73819f; font-size: 11px; }
+.workspace-chatgpt-header small { display: block; margin-top: 3px; color: #73819f; font-size: 12px; }
 
 .workspace-chatgpt-close {
   width: 34px;
@@ -1175,7 +1175,7 @@
 .workspace-chatgpt-send { width: 42px; height: 42px; display: grid; place-items: center; align-self: end; border: 1px solid #d5a650; border-radius: 12px; color: #fff; background: var(--intelligent-app-navy); box-shadow: 0 4px 10px #3d12682e; cursor: pointer; }
 .workspace-chatgpt-send:hover { background: linear-gradient(145deg, #5a2c86, #2b0b4c); }
 .workspace-chatgpt-send svg { width: 19px; height: 19px; }
-.workspace-chatgpt-status { grid-column: 1 / -1; margin: 0; color: #8995ad; font-size: 10px; text-align: center; }
+.workspace-chatgpt-status { grid-column: 1 / -1; margin: 0; color: #8995ad; font-size: 12px; text-align: center; }
 .workspace-chatgpt-dialog .sr-only { width: 1px; height: 1px; position: absolute; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
 @media(max-width:560px) {
@@ -1206,16 +1206,16 @@
   .workspace-chatgpt-composer { margin: 0 12px 11px; }
 }
 
-.workspace-chatgpt-header p { font-size: 10px; }
+.workspace-chatgpt-header p { font-size: 12px; }
 .workspace-chatgpt-header h2 { font-size: 21px; }
 .workspace-chatgpt-header small { font-size: 12px; }
 .workspace-chatgpt-message p { font-size: 13px; }
 .workspace-chatgpt-composer textarea { font-size: 14px; }
-.workspace-chatgpt-status { font-size: 11px; }
+.workspace-chatgpt-status { font-size: 12px; }
 
 @media(max-width:560px) {
   .workspace-chatgpt-header h2 { font-size: 18px; }
-  .workspace-chatgpt-header small { font-size: 11px; }
+  .workspace-chatgpt-header small { font-size: 12px; }
   .workspace-chatgpt-message p { font-size: 12px; }
   .workspace-chatgpt-composer textarea { font-size: 13px; }
 }
@@ -1249,7 +1249,7 @@
 .workspace-translator-mark { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 1px solid #dce5ff; border-radius: 13px; color: #244762; background: #e9efff; }
 .workspace-translator-mark svg { width: 22px; height: 22px; }
 .workspace-translator-header > div { min-width: 0; }
-.workspace-translator-header p { margin: 0 0 3px; color: #244762; font-size: 9px; font-weight: 600; letter-spacing: 1.4px; }
+.workspace-translator-header p { margin: 0 0 3px; color: #244762; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; }
 .workspace-translator-header h2 { margin: 0; color: #17234b; font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
 .workspace-translator-header small { display: block; margin-top: 3px; color: #73819f; font-size: 12px; }
 
@@ -1274,7 +1274,7 @@
 .workspace-translator-swap { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 2px; border: 1px solid #e1e2e0; border-radius: 11px; color: #244762; background: #f1f5ff; cursor: pointer; }
 .workspace-translator-swap:hover { background: #f5f5f4; }
 .workspace-translator-swap svg { width: 16px; height: 16px; }
-.workspace-translator-status { margin: 0; padding: 8px 10px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 11px; }
+.workspace-translator-status { margin: 0; padding: 8px 10px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 12px; }
 .workspace-translator-status[hidden] { display: none; }
 
 .workspace-translator-footer { display: flex; justify-content: flex-end; padding: 11px 19px; border-top: 1px solid #e8edf7; background: #fafafa; }
@@ -1312,7 +1312,7 @@
 .workspace-tts-mark { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 1px solid #dce5ff; border-radius: 13px; color: #244762; background: #e9efff; }
 .workspace-tts-mark svg { width: 22px; height: 22px; }
 .workspace-tts-header > div { min-width: 0; }
-.workspace-tts-header p { margin: 0 0 3px; color: #244762; font-size: 9px; font-weight: 600; letter-spacing: 1.4px; }
+.workspace-tts-header p { margin: 0 0 3px; color: #244762; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; }
 .workspace-tts-header h2 { margin: 0; color: #17234b; font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
 .workspace-tts-header small { display: block; margin-top: 3px; color: #73819f; font-size: 12px; }
 .workspace-tts-close { width: 34px; height: 34px; flex: none; display: grid; place-items: center; margin-left: auto; border: 1px solid #e1e2e0; border-radius: 10px; color: #5d6f98; background: #fff; cursor: pointer; }
@@ -1324,7 +1324,7 @@
 .workspace-tts-body textarea { width: 100%; min-height: 145px; max-height: 240px; resize: vertical; padding: 12px 13px; border: 1px solid #e1e2e0; border-radius: 13px; outline: none; color: #293b60; background: #fff; box-shadow: 0 2px 5px rgba(24,44,92,.04); font: inherit; font-size: 14px; line-height: 1.5; }
 .workspace-tts-body textarea:focus { border-color: #244762; box-shadow: 0 0 0 3px rgba(36, 71, 98, .13); }
 .workspace-tts-body textarea::placeholder { color: #94a1bb; }
-.workspace-tts-status { margin: 0; color: #687796; font-size: 11px; }
+.workspace-tts-status { margin: 0; color: #687796; font-size: 12px; }
 .workspace-tts-status[hidden] { display: none; }
 
 .workspace-tts-footer { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 6px 19px 18px; }
@@ -1366,7 +1366,7 @@
 .workspace-pdf-mark { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 1px solid #dce5ff; border-radius: 13px; color: #244762; background: #e9efff; }
 .workspace-pdf-mark svg { width: 22px; height: 22px; }
 .workspace-pdf-header > div { min-width: 0; }
-.workspace-pdf-header p { margin: 0 0 3px; color: #244762; font-size: 9px; font-weight: 600; letter-spacing: 1.4px; }
+.workspace-pdf-header p { margin: 0 0 3px; color: #244762; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; }
 .workspace-pdf-header h2 { margin: 0; color: #17234b; font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
 .workspace-pdf-header small { display: block; margin-top: 3px; color: #73819f; font-size: 12px; }
 .workspace-pdf-close { width: 34px; height: 34px; flex: none; display: grid; place-items: center; margin-left: auto; border: 1px solid #e1e2e0; border-radius: 10px; color: #5d6f98; background: #fff; cursor: pointer; }
@@ -1383,26 +1383,26 @@
 .workspace-pdf-upload-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 2px; border-radius: 12px; color: #244762; background: #e9efff; }
 .workspace-pdf-upload-icon svg { width: 20px; height: 20px; }
 .workspace-pdf-drop-title { max-width: 100%; overflow: hidden; color: #293b64; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.workspace-pdf-drop small { color: #8793ac; font-size: 11px; }
+.workspace-pdf-drop small { color: #8793ac; font-size: 12px; }
 
 .workspace-pdf-preview { min-width: 0; min-height: 154px; display: grid; grid-template-columns: 76px minmax(0,1fr) 28px; align-items: center; gap: 10px; padding: 12px; border: 1px solid #e1e2e0; border-radius: 15px; background: #fff; }
 .workspace-pdf-preview-visual { width: 76px; height: 100px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e2e9f6; border-radius: 10px; color: #244762; background: #f5f5f4; }
 .workspace-pdf-preview-visual > svg { width: 28px; height: 28px; }
 .workspace-pdf-preview-visual img { width: 100%; height: 100%; object-fit: contain; }
-.workspace-pdf-preview-visual p { width: 100%; height: 100%; margin: 0; overflow: hidden; padding: 8px; color: #526383; font-size: 9px; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
+.workspace-pdf-preview-visual p { width: 100%; height: 100%; margin: 0; overflow: hidden; padding: 8px; color: #526383; font-size: 12px; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
 .workspace-pdf-file-copy { min-width: 0; display: grid; gap: 5px; }
 .workspace-pdf-file-copy strong { overflow: hidden; color: #293b64; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.workspace-pdf-file-copy small { color: #8793ac; font-size: 10px; line-height: 1.4; }
+.workspace-pdf-file-copy small { color: #8793ac; font-size: 12px; line-height: 1.4; }
 .workspace-pdf-remove { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #e1e2e0; border-radius: 8px; color: #72819d; background: #fff; cursor: pointer; }
 .workspace-pdf-remove:hover { color: #b23b4b; background: #fff5f6; }
 .workspace-pdf-remove svg { width: 14px; height: 14px; }
 .workspace-pdf-preview.has-file { border-color: #c9d6f5; background: #fbfcff; }
 
-.workspace-pdf-status { grid-column: 1 / -1; margin: 0; padding: 8px 10px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 11px; }
+.workspace-pdf-status { grid-column: 1 / -1; margin: 0; padding: 8px 10px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 12px; }
 .workspace-pdf-status.is-error { border-color: #f1cbd0; color: #b33440; background: #fff7f7; }
 .workspace-pdf-status[hidden] { display: none; }
 .workspace-pdf-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 19px; border-top: 1px solid #e8edf7; background: #fafafa; }
-.workspace-pdf-footer > span { color: #8793ac; font-size: 11px; }
+.workspace-pdf-footer > span { color: #8793ac; font-size: 12px; }
 .workspace-pdf-convert { min-width: 155px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid #d5a650; border-radius: 11px; color: #fff; background: var(--intelligent-app-navy); box-shadow: 0 4px 10px #3d12682e; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .workspace-pdf-convert:hover:not(:disabled) { background: linear-gradient(145deg, #5a2c86, #2b0b4c); }
 .workspace-pdf-convert:disabled { border-color: #e1e2e0; color: #9aa6bd; background: #efefee; box-shadow: none; cursor: not-allowed; }
@@ -1419,7 +1419,7 @@
   .workspace-pdf-preview { min-height: 112px; grid-template-columns: 58px minmax(0,1fr) 28px; }
   .workspace-pdf-preview-visual { width: 58px; height: 76px; }
   .workspace-pdf-footer { padding: 9px 13px; }
-  .workspace-pdf-footer > span { font-size: 10px; }
+  .workspace-pdf-footer > span { font-size: 12px; }
   .workspace-pdf-convert { min-width: 135px; }
 }
 
@@ -1431,7 +1431,7 @@
 .workspace-media-mark { width: 43px; height: 43px; flex: none; display: grid; place-items: center; border: 1px solid #dce5ff; border-radius: 14px; color: #244762; background: #e9efff; }
 .workspace-media-mark svg { width: 22px; height: 22px; }
 .workspace-media-header > div { min-width: 0; }
-.workspace-media-header p { margin: 0 0 3px; color: #244762; font-size: 9px; font-weight: 600; letter-spacing: 1.4px; }
+.workspace-media-header p { margin: 0 0 3px; color: #244762; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; }
 .workspace-media-header h2 { margin: 0; color: #17234b; font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
 .workspace-media-header small { display: block; margin-top: 3px; color: #73819f; font-size: 12px; }
 .workspace-media-close { width: 35px; height: 35px; flex: none; display: grid; place-items: center; margin-left: auto; border: 1px solid #e1e2e0; border-radius: 11px; color: #5d6f98; background: #fff; cursor: pointer; }
@@ -1449,15 +1449,15 @@
 .workspace-media-file-icon svg { width: 19px; height: 19px; }
 .workspace-media-details > div { min-width: 0; display: grid; gap: 3px; }
 .workspace-media-name { overflow: hidden; color: #293b64; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-.workspace-media-size { color: #8793ac; font-size: 10px; }
+.workspace-media-size { color: #8793ac; font-size: 12px; }
 .workspace-media-remove { width: 27px; height: 27px; flex: none; display: grid; place-items: center; margin-left: auto; border: 1px solid #e1e2e0; border-radius: 8px; color: #72819d; background: #fff; cursor: pointer; }
 .workspace-media-remove svg { width: 14px; height: 14px; }
 .workspace-media-quality { padding: 12px 14px; border: 1px solid #e1e2e0; border-radius: 13px; background: #fff; }
 .workspace-media-quality > div { display: flex; justify-content: space-between; gap: 10px; color: #314774; font-size: 12px; }
 .workspace-media-quality-value { color: #244762; font-weight: 600; }
 .workspace-media-quality input { width: 100%; margin: 12px 0 4px; accent-color: #244762; }
-.workspace-media-quality small { color: #8793ac; font-size: 10px; }
-.workspace-media-status { margin: 0; padding: 9px 11px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 11px; }
+.workspace-media-quality small { color: #8793ac; font-size: 12px; }
+.workspace-media-status { margin: 0; padding: 9px 11px; border: 1px solid #e1e2e0; border-radius: 10px; color: #38518c; background: #f5f5f4; font-size: 12px; }
 .workspace-media-status.is-error { border-color: #f1cbd0; color: #b33440; background: #fff7f7; }
 .workspace-media-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 19px; border-top: 1px solid #e8edf7; background: #fafafa; }
 .workspace-media-footer button { min-width: 128px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -1512,7 +1512,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .whatsapp-main { min-width:0; min-height:0; display:flex; flex-direction:column; background:#fff; }
 .whatsapp-header { min-height:128px; display:flex; align-items:flex-start; gap:20px; padding:22px 30px 16px; border-bottom:0; background:#fff; }
 .whatsapp-heading-copy { min-width:0; }
-.whatsapp-heading-copy p { width:max-content; display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:6px 11px; border:1px solid #e1e2e0; border-radius:30px; color:#244762; background:#f3f3f2; font-size:10px; letter-spacing:1.15px; }
+.whatsapp-heading-copy p { width:max-content; display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:6px 11px; border:1px solid #e1e2e0; border-radius:30px; color:#244762; background:#f3f3f2; font-size:12px; letter-spacing:1.15px; }
 .whatsapp-heading-copy p svg { width:19px; height:19px; }
 .whatsapp-heading-copy h2 { font-size:27px; letter-spacing:-.8px; }
 .whatsapp-heading-copy > span { margin-top:4px; font-size:13px; }
@@ -1530,7 +1530,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .whatsapp-section-label { width:100%; font-size:15px; }
 .whatsapp-upload { width:100%; justify-self:start; min-height:140px; }
 .whatsapp-required-columns { width:100%; justify-self:start; gap:9px; }
-.whatsapp-required-columns > div span { font-size:10px; }
+.whatsapp-required-columns > div span { font-size:12px; }
 .whatsapp-footer { flex:none; min-height:70px; align-items:center; padding:10px 30px; border-top:1px solid #e7edf8; background:#fff; }
 .whatsapp-send { min-width:170px; min-height:44px; border-radius:14px; font-size:13px; }
 .whatsapp-feedback { font-size:12px; }
@@ -1555,11 +1555,11 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
   .whatsapp-window { max-height:calc(100dvh - 16px); }
   .whatsapp-header { padding:17px 15px 13px; }
   .whatsapp-heading-copy h2 { font-size:22px; }
-  .whatsapp-heading-copy > span { max-width:250px; font-size:11px; }
+  .whatsapp-heading-copy > span { max-width:250px; font-size:12px; }
   .whatsapp-body { gap:11px; padding:4px 15px 13px; }
   .whatsapp-mode-switch button { min-height:40px; font-size:12px; }
   .whatsapp-type-field,.whatsapp-field { grid-template-columns:84px minmax(0,1fr); gap:8px; }
-  .whatsapp-type-field > label,.whatsapp-field > span { gap:6px; font-size:11px; }
+  .whatsapp-type-field > label,.whatsapp-field > span { gap:6px; font-size:12px; }
   .whatsapp-type-field > label svg,.whatsapp-field > span svg { width:15px; height:15px; }
   .whatsapp-type-field select,.whatsapp-field input { width:100%; height:42px; padding-left:10px; font-size:12px; }
   .whatsapp-footer { min-height:61px; padding:8px 15px; }
@@ -1609,13 +1609,13 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .workspace-chatgpt-side::before,.workspace-chatgpt-side::after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(248, 218, 143, .16); border-radius:50%; pointer-events:none; }
 .workspace-chatgpt-side::before { top:-160px; left:-110px; box-shadow:0 0 0 28px rgba(248, 218, 143, .045),0 0 0 62px rgba(248, 218, 143, .03); }
 .workspace-chatgpt-side::after { right:-190px; bottom:45px; width:280px; height:280px; background:rgba(248, 218, 143, .08); }
-.workspace-chatgpt-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:11px; font-weight:600; line-height:1.5; letter-spacing:1px; }
+.workspace-chatgpt-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:12px; font-weight:600; line-height:1.5; letter-spacing:1px; }
 .workspace-chatgpt-side-accent { width:62px; height:5px; display:block; position:relative; z-index:1; margin-top:29px; border-radius:9px; background:#e0b75e; box-shadow:none; }
 .workspace-chatgpt-side h3 { position:relative; z-index:1; margin:16px 0 0; color:#fff; font-size:27px; font-weight:600; line-height:1.13; letter-spacing:-.8px; }
 .workspace-chatgpt-art { width:150px; height:220px; position:absolute; z-index:1; left:10px; bottom:22px; object-fit:contain; object-position:center bottom; }
 .workspace-chatgpt-main { min-width:0; min-height:0; display:flex; flex-direction:column; background:#fff; }
 .workspace-chatgpt-header { min-height:128px; align-items:flex-start; gap:16px; padding:21px 27px 13px; border:0; background:#fff; }
-.workspace-chatgpt-header p { width:max-content; display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:6px 11px; border:1px solid #e1e2e0; border-radius:30px; color:#244762; background:#f3f3f2; font-size:10px; letter-spacing:1.1px; }
+.workspace-chatgpt-header p { width:max-content; display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:6px 11px; border:1px solid #e1e2e0; border-radius:30px; color:#244762; background:#f3f3f2; font-size:12px; letter-spacing:1.1px; }
 .workspace-chatgpt-header p svg { width:18px; height:18px; }
 .workspace-chatgpt-header h2 { font-size:27px; letter-spacing:-.8px; }
 .workspace-chatgpt-header small { margin-top:4px; font-size:13px; }
@@ -1627,7 +1627,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .workspace-chatgpt-composer { grid-template-columns:minmax(0,1fr) 44px; gap:8px; margin:0 27px 13px; }
 .workspace-chatgpt-composer textarea { box-sizing:border-box; height:44px; min-height:44px; max-height:44px; padding:0 14px; line-height:42px; border-color:#244762; border-radius:15px; font-size:14px; resize:none; }
 .workspace-chatgpt-send { width:44px; height:44px; border-radius:13px; }
-.workspace-chatgpt-status { padding-top:1px; font-size:11px; }
+.workspace-chatgpt-status { padding-top:1px; font-size:12px; }
 
 @media(max-width:760px) {
   .workspace-chatgpt-dialog[open] { width:min(620px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); }
@@ -1644,7 +1644,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
   .workspace-chatgpt-window { height:min(620px,calc(100dvh - 18px)); min-height:0; }
   .workspace-chatgpt-header { min-height:96px; padding:14px 14px 9px; }
   .workspace-chatgpt-header h2 { font-size:21px; }
-  .workspace-chatgpt-header small { font-size:11px; }
+  .workspace-chatgpt-header small { font-size:12px; }
   .workspace-chatgpt-messages { min-height:120px; margin:2px 14px 9px; padding:11px; }
   .workspace-chatgpt-composer { grid-template-columns:minmax(0,1fr) 40px; margin:0 14px 11px; }
   .workspace-chatgpt-composer textarea { height:40px; min-height:40px; max-height:40px; padding:0 12px; line-height:38px; font-size:13px; }
@@ -1664,13 +1664,13 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 .workspace-translator-side::before,.workspace-translator-side::after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(248, 218, 143, .16); border-radius:50%; pointer-events:none; }
 .workspace-translator-side::before { top:-160px; left:-110px; box-shadow:0 0 0 28px rgba(248, 218, 143, .045),0 0 0 62px rgba(248, 218, 143, .03); }
 .workspace-translator-side::after { right:-190px; bottom:35px; width:280px; height:280px; background:rgba(248, 218, 143, .08); }
-.workspace-translator-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:11px; font-weight:600; line-height:1.5; letter-spacing:1px; }
+.workspace-translator-side-brand { position:relative; z-index:1; color:var(--school-banner-title); font-size:12px; font-weight:600; line-height:1.5; letter-spacing:1px; }
 .workspace-translator-side-accent { width:62px; height:5px; display:block; position:relative; z-index:1; margin-top:29px; border-radius:9px; background:#e0b75e; box-shadow:none; }
 .workspace-translator-side h3 { position:relative; z-index:1; margin:16px 0 0; color:#fff; font-size:26px; font-weight:600; line-height:1.14; letter-spacing:-.8px; }
 .workspace-translator-art { width:174px; height:174px; position:absolute; z-index:1; left:22px; bottom:44px; object-fit:contain; object-position:center; }
 .workspace-translator-main { min-width:0; min-height:0; display:flex; flex-direction:column; margin:0; background:#fff; }
 .workspace-translator-header { min-height:112px; align-items:flex-start; gap:16px; padding:19px 25px 12px; border:0; background:#fff; }
-.workspace-translator-header p { width:max-content; display:inline-flex; align-items:center; gap:8px; margin:0 0 9px; padding:6px 11px; border:1px solid #e1e2e0; border-radius:30px; color:#244762; background:#f3f3f2; font-size:10px; letter-spacing:1.1px; }
+.workspace-translator-header p { width:max-content; display:inline-flex; align-items:center; gap:8px; margin:0 0 9px; padding:6px 11px; border:1px solid #e1e2e0; border-radius:30px; color:#244762; background:#f3f3f2; font-size:12px; letter-spacing:1.1px; }
 .workspace-translator-header p svg { width:17px; height:17px; }
 .workspace-translator-header h2 { color:#17234b; font-size:25px; letter-spacing:-.8px; }
 .workspace-translator-header small { margin-top:3px; color:#73819f; font-size:13px; }
@@ -1695,7 +1695,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
   .workspace-translator-dialog[open] { width:calc(100vw - 64px); max-height:calc(100dvh - 48px); }
   .workspace-translator-window { height:min(410px,calc(100dvh - 50px)); grid-template-columns:140px minmax(0,1fr); }
   .workspace-translator-side { padding:22px 14px; }
-  .workspace-translator-side-brand { font-size:9px; }
+  .workspace-translator-side-brand { font-size:12px; }
   .workspace-translator-side-accent { width:48px; margin-top:22px; }
   .workspace-translator-side h3 { font-size:20px; }
   .workspace-translator-art { width:122px; height:122px; left:9px; bottom:24px; }
@@ -1721,7 +1721,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
   .workspace-translator-window { height:min(440px,calc(100dvh - 18px)); border-radius:19px; }
   .workspace-translator-header { min-height:92px; padding:13px 14px 9px; }
   .workspace-translator-header h2 { font-size:21px; }
-  .workspace-translator-header small { font-size:11px; }
+  .workspace-translator-header small { font-size:12px; }
   .workspace-translator-body { gap:9px; padding:8px 14px 11px; }
   .workspace-translator-field textarea { min-height:74px; }
   .workspace-translator-field output { min-height:52px; }
@@ -1981,7 +1981,7 @@ body:has(.app-shell) .site-assistant-launcher,
     flex-wrap: wrap;
     row-gap: 5px;
     padding: 8px 12px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .page-footer span + span {
@@ -2553,7 +2553,7 @@ body:has(.app-shell) .site-assistant-launcher,
     border: 1px solid #e5e0d7;
     border-radius: 10px;
     background: #fff;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.15;
     text-align: center;
@@ -2571,7 +2571,7 @@ body:has(.app-shell) .site-assistant-launcher,
     width: 100%;
     min-width: 0;
     padding-inline: 2px;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.1;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -3042,7 +3042,7 @@ body:has(.app-shell) .site-assistant-launcher,
 
   .app-shell[data-mobile-navigation] > .main-area > .topbar .top-pill {
     padding-inline: 2px;
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
@@ -3446,7 +3446,7 @@ body:has(.app-shell) .site-assistant-launcher,
   }
 
   .app-shell[data-mobile-navigation] > .main-area > .topbar .top-pill {
-    font-size: clamp(10px, 2.82vw, 11px);
+    font-size: clamp(11px, 2.82vw, 11px);
   }
 }
 
@@ -3537,10 +3537,10 @@ body:has(.app-shell) .site-assistant-launcher,
    Module banners use the Admission Register banner type:
    title 37.4px / 800 / 1.08 / -0.035em, subtitle 14px / 500 / 1.3 (Gilroy).
    ========================================================================== */
-@font-face { font-family: "Banner Gilroy"; src: local("Gilroy Medium"), local("Gilroy-Medium"), url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 500; }
-@font-face { font-family: "Banner Gilroy"; src: local("Gilroy SemiBold"), local("Gilroy-SemiBold"), local("Gilroy Medium"), local("Gilroy-Medium"), url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 600; }
-@font-face { font-family: "Banner Gilroy"; src: local("Gilroy Bold"), local("Gilroy-Bold"), local("Gilroy ExtraBold"), local("Gilroy-ExtraBold"), url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 700; }
-@font-face { font-family: "Banner Gilroy"; src: local("Gilroy ExtraBold"), local("Gilroy-ExtraBold"), local("Gilroy Heavy"), local("Gilroy-Heavy"), url("assets/fonts/Gilroy-ExtraBold.otf") format("opentype"); font-weight: 800; }
+@font-face { font-family: "Banner Gilroy"; src: url("assets/fonts/Figtree-600.woff2") format("woff2"); font-weight: 500; size-adjust: 106%; }
+@font-face { font-family: "Banner Gilroy"; src: url("assets/fonts/Figtree-600.woff2") format("woff2"); font-weight: 600; size-adjust: 106%; }
+@font-face { font-family: "Banner Gilroy"; src: url("assets/fonts/Figtree-800.woff2") format("woff2"); font-weight: 700; size-adjust: 106%; }
+@font-face { font-family: "Banner Gilroy"; src: url("assets/fonts/Figtree-800.woff2") format("woff2"); font-weight: 800; size-adjust: 106%; }
 
 .app-shell .main-area :is(.module-banner, .page-banner) {
   --site-font: "Banner Gilroy", "Plus Jakarta Sans", "Avenir Next", system-ui, sans-serif;
@@ -3620,3 +3620,9 @@ html.modules-page .main-area :is(
 
 /* Search box rim colour: same as System Overview */
 .app-shell:not(.system-overview) .topbar .global-search { border-color: #e8dece; }
+
+/* Keep sidebar module names on one line after the font-size bump */
+.sidebar .sidebar-module-button .module-nav-copy { flex: 1 1 auto; min-width: 0; }
+.sidebar .sidebar-module-button .module-nav-copy > strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sidebar .sidebar-module-button.is-soon { gap: 7px; }
+.sidebar .sidebar-module-button.is-soon .nav-soon { padding-inline: 6px; letter-spacing: .03em; }

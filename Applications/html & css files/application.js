@@ -50,7 +50,7 @@
   };
   const wizardPanels = [...form.querySelectorAll("[data-wizard-step]")];
   const wizardItems = [...get("register-stepper").querySelectorAll("li")];
-  const wizardNames = ["Students", "Report fields", "Layout", "Templates"];
+  const wizardNames = ["Search and filters", "Classes and sections", "Report fields", "Layout", "Templates"];
   let activeWizardStep = 1;
   const leavingDate = (record) => record.leavingDate || record.withdrawalDate || record.transferDate;
   const valueFor = (record, key) => ({
@@ -73,11 +73,11 @@
   };
   const stageLabels = { pre: "Pre-primary", primary: "Primary", middle: "Middle", high: "High", senior: "Senior", other: "Class" };
   const fieldGroups = [
-    ["Student identity", "id-card", ["name", "admissionNo", "registrationNo", "firstName", "middleName", "lastName", "photo"]],
-    ["Academic", "school", ["className", "section", "rollNo", "status", "admissionDate", "leavingDate", "studentCategory", "house", "transport", "previousSchool"]],
-    ["Personal", "heart-pulse", ["gender", "birthDate", "bloodGroup"]],
-    ["Parents and guardian", "users-round", ["father", "fatherMobile", "mother", "motherMobile", "motherEmail", "guardian", "guardianMobile"]],
-    ["Contact and address", "map-pin", ["mobile", "email", "emergencyContact", "residential", "permanent", "city", "state", "country", "postalCode"]]
+    ["Student identity", ["name", "admissionNo", "registrationNo", "firstName", "middleName", "lastName", "photo"]],
+    ["Academic", ["className", "section", "rollNo", "status", "admissionDate", "leavingDate", "studentCategory", "house", "transport", "previousSchool"]],
+    ["Personal", ["gender", "birthDate", "bloodGroup"]],
+    ["Parents and guardian", ["father", "fatherMobile", "mother", "motherMobile", "motherEmail", "guardian", "guardianMobile"]],
+    ["Contact and address", ["mobile", "email", "emergencyContact", "residential", "permanent", "city", "state", "country", "postalCode"]]
   ];
   const normalizeSection = (section) => String(section ?? "").trim().toUpperCase();
   const sectionKey = (record) => JSON.stringify([record.className, normalizeSection(record.section)]);
@@ -102,8 +102,8 @@
     teacher: { blocked: contactFields, exports: ["pdf", "print"], share: false, schedule: false, deleteTemplates: false, activeOnly: true },
     accountant: { blocked: personalFields, exports: allExports, share: false, schedule: false, deleteTemplates: false, activeOnly: false }
   };
-  let role = (() => { try { return localStorage.getItem(roleKey); } catch { return null; } })();
-  if (!policies[role]) role = "admin";
+  // The "Viewing as" switcher is hidden, so always start as Admin (ignore any role saved earlier).
+  let role = "admin";
   const policy = () => policies[role];
   const isBlocked = (key) => policy().blocked.includes(key);
 
@@ -126,11 +126,19 @@
     }, type === "error" ? 5200 : 3600);
   }
 
-  function confirmAction(text, okLabel = "Confirm") {
+  function confirmAction(text, okLabel = "Confirm", { clearClassSelection = false, classRequired = false } = {}) {
     const dialog = get("register-confirm");
     if (!dialog?.showModal) return Promise.resolve(window.confirm(text));
+    const cancel = dialog.querySelector('[value="cancel"]');
+    const confirm = get("confirm-ok");
+    get("confirm-title").textContent = classRequired ? "Select a class" : "Are you sure?";
     get("confirm-text").textContent = text;
-    get("confirm-ok").textContent = okLabel;
+    confirm.textContent = okLabel;
+    cancel.hidden = classRequired;
+    cancel.toggleAttribute("autofocus", !classRequired);
+    confirm.toggleAttribute("autofocus", classRequired);
+    dialog.classList.toggle("register-dialog-clear-selection", clearClassSelection || classRequired);
+    dialog.classList.toggle("register-dialog-class-required", classRequired);
     dialog.returnValue = "";
     dialog.showModal();
     return new Promise((resolve) => dialog.addEventListener("close", () => resolve(dialog.returnValue === "ok"), { once: true }));
@@ -222,7 +230,7 @@
 
   function renderWizardStep(direction = 0) {
     wizardPanels.forEach((panel) => {
-      const visible = Number(panel.dataset.wizardStep) === activeWizardStep;
+      const visible = panel.dataset.wizardStep.split(" ").map(Number).includes(activeWizardStep);
       const wasHidden = panel.hidden;
       panel.hidden = !visible;
       if (visible && (wasHidden || direction)) {
@@ -230,6 +238,7 @@
         replay(panel, "is-step-entering");
       }
     });
+    form.dataset.step = String(activeWizardStep);
     if (direction) window.dispatchEvent(new CustomEvent("register:step", { detail: { step: activeWizardStep, direction } }));
     get("register-stepper").style.setProperty("--progress", (activeWizardStep - 1) / (wizardNames.length - 1));
     form.querySelector(".register-step-controls").style.setProperty("--step-progress", activeWizardStep / wizardNames.length);
@@ -245,7 +254,6 @@
     form.querySelector(".register-final-actions").hidden = activeWizardStep !== wizardNames.length;
     get("register-step-copy").textContent = `Step ${activeWizardStep} of ${wizardNames.length}: ${wizardNames[activeWizardStep - 1]}`;
     get("register-step-error").hidden = true;
-    if (activeWizardStep === 3) renderLayoutPreview();
 
   }
 
@@ -318,26 +326,83 @@
       const copy = element("span");
       copy.className = "choice-copy";
       copy.append(element("strong", `Class ${key}`), element("small", `${count} ${count === 1 ? "student" : "students"}`));
-      item.title = `${stageLabels[stage]} · Class ${key}`;
+      item.title = `Class ${key} · ${count} ${count === 1 ? "student" : "students"}`;
       item.append(input, badge, copy, tick);
     } else if (group === "sections") {
-      const [className, section] = JSON.parse(key);
+      const section = key;
       item.classList.add("register-section-option");
       item.dataset.letter = String(section).charCodeAt(0) % 4;
+      const noClass = !groups.classes.size;
+      if (noClass) {
+        input.disabled = true;
+        item.classList.add("is-waiting");
+      }
       const badge = element("span", section);
       badge.className = "choice-badge";
       const copy = element("span");
       copy.className = "choice-copy";
-      copy.append(element("strong", groups.classes.size === 1 ? `Section ${section}` : `Class ${className}`),
-        element("small", `${groups.classes.size === 1 ? "" : `Section ${section} · `}${count} ${count === 1 ? "match" : "matches"}`));
+      copy.append(element("strong", `Section ${section}`), element("small", noClass ? "—" : `${count} ${count === 1 ? "student" : "students"}`));
+      item.title = noClass ? "Pick a class first" : `Section ${section} in the selected classes · ${count} ${count === 1 ? "student" : "students"}`;
       item.append(input, badge, copy, tick);
     } else {
       const copy = element("span", label);
+      if (!item.title) item.title = label;
       copy.className = "choice-copy";
       item.append(input, copy, tick);
     }
     return item;
   }
+
+  const reportViewButtons = [...form.querySelectorAll("[data-report-view]")];
+  function showReportView(id) {
+    for (const button of reportViewButtons) {
+      const active = button.dataset.reportView === id;
+      button.setAttribute("aria-pressed", String(active));
+      get(button.dataset.reportView).hidden = !active;
+    }
+  }
+
+  for (const button of reportViewButtons) {
+    button.addEventListener("click", () => showReportView(button.dataset.reportView));
+  }
+
+  const reportPages = {
+    columns: { page: 0, size: 1, items: () => [...get("columns-list").children] },
+    custom: { page: 0, size: 1, items: () => [...get("custom-list").children] }
+  };
+
+  function updateReportPages(name) {
+    const state = reportPages[name];
+    const items = state.items();
+    const count = Math.max(1, Math.ceil(items.length / state.size));
+    state.page = Math.min(Math.max(0, state.page), count - 1);
+    items.forEach((item, index) => {
+      item.hidden = Math.floor(index / state.size) !== state.page;
+    });
+    const nav = get(name + "-pages");
+    nav.hidden = count < 2;
+    nav.querySelector("[role=status]").textContent = `${state.page + 1} of ${count}`;
+    nav.querySelector('[data-page-offset="-1"]').disabled = state.page === 0;
+    nav.querySelector('[data-page-offset="1"]').disabled = state.page === count - 1;
+  }
+
+  for (const name of Object.keys(reportPages)) {
+    get(name + "-pages").addEventListener("click", ({ target }) => {
+      const button = target.closest("[data-page-offset]");
+      if (!button) return;
+      reportPages[name].page += Number(button.dataset.pageOffset);
+      updateReportPages(name);
+      if (button.disabled) button.parentElement.querySelector("button:not(:disabled)")?.focus();
+    });
+  }
+
+  form.addEventListener("invalid", ({ target }) => {
+    const row = target.closest(".register-column");
+    if (!row || target !== get("columns-list").querySelector(":invalid")) return;
+    showReportView("report-column-settings");
+    reportPages.columns.page = reportPages.columns.items().indexOf(row);
+    updateReportPages("columns");
+  }, true);
 
   function renderChoices(group) {
     const list = get(group + "-list");
@@ -349,21 +414,19 @@
     const next = new Set();
     let visibleCount = 0;
     if (group === "fields") {
-      const known = new Set(fieldGroups.flatMap(([, , keys]) => keys));
-      const sets = [...fieldGroups, ["Custom fields", "sparkles", choices.fields.map(([key]) => key).filter((key) => !known.has(key))]];
+      list.classList.toggle("is-filtered", Boolean(query));
       const labels = new Map(choices.fields);
-      for (const [title, icon, keys] of sets) {
+      const known = new Set(fieldGroups.flatMap(([, keys]) => keys));
+      const customFields = choices.fields.map(([key]) => key).filter((key) => !known.has(key));
+      const sets = [...fieldGroups, ["Custom fields", customFields]];
+      for (const [title, keys] of sets) {
         const items = keys.filter((key) => labels.has(key) && labels.get(key).toLocaleLowerCase().includes(query));
         if (!items.length) continue;
         const section = element("section");
         section.className = "field-group";
-        section.dataset.group = icon;
+        section.style.setProperty("--items", Math.ceil(items.length / 3));
         const heading = element("h4");
-        const glyph = element("i");
-        glyph.dataset.lucide = icon;
-        const picked = items.filter((key) => checked.has(key)).length;
-        const tally = element("small", `${picked}/${items.length}`);
-        heading.append(glyph, element("span", title), tally);
+        heading.textContent = title;
         const grid = element("div");
         grid.className = "field-group-grid";
         items.forEach((key) => {
@@ -397,7 +460,7 @@
       }
     }
     if (group === "sections") {
-      form.querySelector('[data-all="sections"]').disabled = !choices.sections.length;
+      form.querySelector('[data-all="sections"]').disabled = !groups.classes.size;
       form.querySelector('[data-clear="sections"]').disabled = !checked.size;
     }
     const scroll = list.scrollTop;
@@ -409,7 +472,7 @@
       [...list.querySelectorAll("input")].find((input) => input.value === focused.value)?.focus({ preventScroll: true });
     }
     const count = get(group === "classes" ? "class-count" : group === "sections" ? "section-count" : "field-count");
-    const text = `${checked.size} selected`;
+    const text = group === "sections" && !checked.size ? "All" : `${checked.size} selected`;
     if (count.textContent !== text) {
       count.textContent = text;
       replay(count, "is-bumped");
@@ -431,48 +494,58 @@
     const tests = filterTests();
     const classCounts = new Map();
     const sectionCounts = new Map();
-    const availableSections = new Map();
-    for (const className of groups.classes) {
-      for (const section of registerSections) {
-        availableSections.set(sectionKey({ className, section }), [className, section]);
-      }
-    }
     const matching = [];
     const matchAny = control("logic") === "or";
     for (const record of yearRecords) {
-      const key = sectionKey(record);
       const matches = !tests.length || (matchAny
         ? tests.some(({ match }) => match(record))
         : tests.every(({ match }) => match(record)));
       if (!matches) continue;
       classCounts.set(record.className, (classCounts.get(record.className) || 0) + 1);
-      sectionCounts.set(key, (sectionCounts.get(key) || 0) + 1);
-      if (groups.classes.has(record.className)) matching.push(record);
+      if (groups.classes.has(record.className)) {
+        matching.push(record);
+        const letter = normalizeSection(record.section);
+        sectionCounts.set(letter, (sectionCounts.get(letter) || 0) + 1);
+      }
     }
-    const sections = [...availableSections].sort(([, a], [, b]) => compareClass(a[0], b[0]) || collator.compare(a[1], b[1]));
     for (const key of groups.sections) {
-      if (!availableSections.has(key)) groups.sections.delete(key);
+      if (!registerSections.includes(key)) groups.sections.delete(key);
     }
-    rows = groups.sections.size ? matching.filter((record) => groups.sections.has(sectionKey(record))) : matching;
+    rows = groups.sections.size ? matching.filter((record) => groups.sections.has(normalizeSection(record.section))) : matching;
     if (get("register-sidebar-year")) get("register-sidebar-year").textContent = year ? displayYear(year) : ready ? "Select a year" : "Loading…";
     choices = {
       classes: classNames.map((name) => [name, name, classCounts.get(name) || 0]),
-      sections: sections.map(([key, [name, section]]) => [
-        key, groups.classes.size === 1 ? `Section ${section}` : `Class ${name} · ${section}`, sectionCounts.get(key) || 0
-      ]),
+      sections: registerSections.map((letter) => [letter, `Section ${letter}`, sectionCounts.get(letter) || 0]),
       fields: [...Object.keys(defaults), ...custom.keys()].map((key) => [key, fieldLabel(key)])
     };
     for (const key of Object.keys(choices)) renderChoices(key);
-    get("class-total").textContent = classNames.length;
-    get("field-total").textContent = choices.fields.length;
+    if (get("class-total")) get("class-total").textContent = classNames.length;
+    if (get("field-total")) get("field-total").textContent = choices.fields.length;
     const matchText = ready ? `${rows.length.toLocaleString()} matching ${rows.length === 1 ? "student" : "students"}` : "Loading student records…";
+    renderSelectionSummary();
     if (get("match-count").textContent !== matchText) {
       get("match-count").textContent = matchText;
       replay(get("match-count"), "is-bumped");
     }
     renderFilterChips();
     renderCustomList();
-    if (activeWizardStep === 3) renderLayoutPreview();
+  }
+
+  /* Plain-language summary under Classes & sections */
+  function renderSelectionSummary() {
+    const box = get("cs-summary");
+    if (!box) return;
+    const classes = [...groups.classes];
+    const picked = registerSections.filter((letter) => groups.sections.has(letter));
+    box.dataset.state = classes.length ? "ready" : "empty";
+    if (!classes.length) {
+      box.querySelector("span").textContent = "Select at least one class to continue.";
+      return;
+    }
+    const classText = classes.length <= 3 ? classes.map((name) => `Class ${name}`).join(", ") : `${classes.length} classes`;
+    const sectionText = picked.length && picked.length < registerSections.length ? `${picked.length === 1 ? "Section" : "Sections"} ${picked.join(", ")}` : "all sections";
+    const total = ready ? `${rows.length.toLocaleString()} ${rows.length === 1 ? "student" : "students"}` : "Students";
+    box.querySelector("span").textContent = `${total} from ${classText} · ${sectionText}`;
   }
 
   /* ---------- Search and filter chips (Screen 4) ---------- */
@@ -536,6 +609,7 @@
       return item;
     }));
     list.hidden = !custom.size;
+    updateReportPages("custom");
   }
 
   function addCustomField() {
@@ -575,44 +649,6 @@
     refresh();
     renderColumns();
     message(`“${label}” removed.`, "info");
-  });
-
-  /* ---------- Live layout preview (Screen 6) ---------- */
-  function renderLayoutPreview() {
-    const orientation = control("layout").toLowerCase();
-    get("layout-page").dataset.orientation = orientation;
-    get("layout-logo").hidden = !get("show-logo").checked;
-    get("layout-school").textContent = control("school").trim() || "School name";
-    get("layout-title").textContent = control("report-title").trim() || "Admission Register";
-    const year = control("academic-year");
-    get("layout-date").textContent = [year ? "Academic year " + displayYear(year) : "", control("report-date")].filter(Boolean).join(" · ");
-    const visible = [...groups.fields].filter((key) => !column(key).hidden);
-    const shown = visible.slice(0, orientation === "portrait" ? 5 : 8);
-    const table = get("layout-columns");
-    table.style.setProperty("--cols", Math.max(shown.length, 1));
-    const cells = shown.map((key) => {
-      const cell = element("span", column(key).heading.trim() || fieldLabel(key));
-      cell.className = "layout-head-cell";
-      cell.style.textAlign = column(key).align;
-      return cell;
-    });
-    for (let row = 0; row < 5; row++) {
-      for (let index = 0; index < shown.length; index++) {
-        const bar = element("i");
-        bar.style.setProperty("--w", `${45 + ((row * 17 + index * 23) % 50)}%`);
-        cells.push(bar);
-      }
-    }
-    table.replaceChildren(...cells);
-    get("layout-sign").textContent = control("signatory").trim() ? "Authorised signatory · " + control("signatory").trim() : "";
-    const sortLabel = get("sort").selectedOptions[0]?.textContent || "Student name";
-    const groupLabel = control("group") ? `grouped by ${get("group").selectedOptions[0].textContent.toLowerCase()}` : "no grouping";
-    const more = visible.length > shown.length ? ` (${visible.length - shown.length} more off the preview)` : "";
-    get("layout-summary").textContent = `${visible.length} columns${more} · sorted by ${sortLabel.toLowerCase()}, ${control("order") === "desc" ? "descending" : "ascending"} · ${groupLabel} · ${control("layout")} A4`;
-  }
-
-  form.addEventListener("input", ({ target }) => {
-    if (target.closest("#register-report-layout")) renderLayoutPreview();
   });
 
   function column(key) {
@@ -669,18 +705,21 @@
       }
       list.append(row);
     });
+    if (focusKey) reportPages.columns.page = keys.indexOf(focusKey);
+    get("report-columns-empty").hidden = keys.length > 0;
+    updateReportPages("columns");
   }
 
   function wizardStepIssue() {
     if (activeWizardStep === 1) {
       if (!ready) return "Student records are still loading. Please wait a moment and try again.";
       if (!control("academic-year")) return "Choose an academic year to continue.";
-      if (!groups.classes.size) return "Select at least one class to continue.";
       if (["admit", "leave"].some((id) => control(id + "-from") && control(id + "-to") && control(id + "-from") > control(id + "-to"))) {
         return "Each date range must end on or after its start date.";
       }
     }
-    if (activeWizardStep === 2 && ![...groups.fields].some((key) => !column(key).hidden)) {
+    if (activeWizardStep === 2 && !groups.classes.size) return "Select at least one class to continue.";
+    if (activeWizardStep === 3 && ![...groups.fields].some((key) => !column(key).hidden)) {
       return "Select at least one visible report field to continue.";
     }
     return "";
@@ -689,6 +728,10 @@
   function advanceWizardStep() {
     const issue = wizardStepIssue();
     if (issue) {
+      if (activeWizardStep === 2 && get("register-confirm").showModal) {
+        void confirmAction(issue, "OK", { classRequired: true });
+        return false;
+      }
       const error = get("register-step-error");
       error.textContent = issue;
       error.hidden = false;
@@ -825,7 +868,8 @@
       const names = { classes: "classes", sections: "sections", fields: "report fields" };
       if (button.dataset.clear) {
         if (!groups[group].size) return;
-        if (!await confirmAction(`Clear all ${groups[group].size} selected ${names[group]}?`, "Clear selection")) return;
+        const clearClassSelection = group === "classes" || group === "sections";
+        if (!await confirmAction(`Clear all ${groups[group].size} selected ${names[group]}?`, "Clear selection", { clearClassSelection })) return;
         groups[group].clear();
       } else {
         for (const [key] of choices[group]) if (!(group === "fields" && isBlocked(key))) groups[group].add(key);
@@ -857,10 +901,7 @@
     for (const [key, field] of data.custom) custom.set(key, createCustom(field.label, field.value));
     for (const [key, entry] of data.columns) config.set(key, entry);
     for (const key of Object.keys(groups)) groups[key] = new Set(data.groups[key]);
-    groups.sections = new Set(data.groups.sections.map((key) => {
-      const [className, section] = JSON.parse(key);
-      return sectionKey({ className, section });
-    }));
+    groups.sections = new Set(data.groups.sections.map((key) => normalizeSection(String(key).startsWith("[") ? JSON.parse(key)[1] : key)));
     groups.fields = new Set([...groups.fields].filter(fieldLabel));
     get("academic-year").value = data.settings["academic-year"];
     refresh();
@@ -945,7 +986,7 @@
         if (action !== "save" && index === -1) return message("Select a saved template first.", "error");
         if (action === "load") {
           const data = templates[index].data;
-          if (data.groups.sections.some((key) => !registerSections.includes(normalizeSection(JSON.parse(key)[1])))) {
+          if (data.groups.sections.some((key) => !registerSections.includes(normalizeSection(String(key).startsWith("[") ? JSON.parse(key)[1] : key)))) {
             return message("This template includes sections outside A, B and C. Select the supported sections and update the template.", "error");
           }
           load(data);
