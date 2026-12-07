@@ -44,12 +44,35 @@
       <a class="nav-item" href="../../Teachers/html%20%26%20css%20files/teachers.html"><i data-lucide="graduation-cap"></i><span>Teachers</span></a>
       <a class="nav-item" href="../../Reports/html%20%26%20css%20files/reports.html"><i data-lucide="chart-no-axes-column-increasing"></i><span>Reports</span></a>
       <a class="nav-item" href="../../Fees/html%20%26%20css%20files/fee-collection.html"><i data-lucide="wallet"></i><span>Fee Collection</span></a>
-      <button class="nav-item sidebar-modules-toggle" type="button" aria-expanded="false" aria-controls="sidebar-modules">
+      <button class="nav-item sidebar-modules-toggle" type="button" aria-expanded="true" aria-controls="sidebar-modules">
         <i data-lucide="layout-grid" aria-hidden="true"></i><span>Modules</span><i class="chevron" data-lucide="chevron-down" aria-hidden="true"></i>
       </button>
-      <div class="sidebar-modules" id="sidebar-modules" hidden></div>
+      <div class="sidebar-modules" id="sidebar-modules"></div>
     </nav>
 
+    <div class="profile-menu-container">
+      <button class="profile profile-trigger" id="profile-trigger" type="button" aria-label="Account profile" aria-expanded="false" aria-controls="profile-dropdown">
+        <span class="avatar">T</span>
+        <span class="profile-trigger-copy"><strong>TBHSADMIN</strong><small id="dashboard-view-label">Admin</small></span>
+        <i data-lucide="chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="profile-dropdown" id="profile-dropdown" role="region" aria-label="Profile and dashboard view">
+        <section class="profile-identity">
+          <span>IDENTITY PROFILE</span>
+          <strong>TBHSADMIN</strong>
+          <p>student@gmail.com</p>
+          <b id="dashboard-view-badge">ADMIN</b>
+        </section>
+        <fieldset class="dashboard-role-switcher">
+          <legend>Dashboard view</legend>
+          <label><input type="radio" name="dashboard-role" value="admin" checked><span>Admin</span></label>
+          <label><input type="radio" name="dashboard-role" value="principal"><span>Principal</span></label>
+          <label><input type="radio" name="dashboard-role" value="teacher"><span>Teacher</span></label>
+          <label><input type="radio" name="dashboard-role" value="accountant"><span>Accountant</span></label>
+        </fieldset>
+        <button class="profile-signout" type="button">Sign out <i data-lucide="log-out" aria-hidden="true"></i></button>
+      </div>
+    </div>
     <div class="sidebar-waves" aria-hidden="true"><span></span><span></span></div>
   </aside>
 
@@ -115,30 +138,6 @@
           <i data-lucide="bell" aria-hidden="true"></i>
           <b hidden></b>
         </button>
-
-        <div class="profile-menu-container">
-          <button class="profile profile-trigger" id="profile-trigger" type="button" aria-expanded="false" aria-controls="profile-dropdown">
-            <span class="avatar">T</span>
-            <span class="profile-trigger-copy"><strong>TBHSADMIN</strong><small id="dashboard-view-label">Admin</small></span>
-            <i data-lucide="chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="profile-dropdown" id="profile-dropdown" role="region" aria-label="Profile and dashboard view">
-            <section class="profile-identity">
-              <span>IDENTITY PROFILE</span>
-              <strong>TBHSADMIN</strong>
-              <p>student@gmail.com</p>
-              <b id="dashboard-view-badge">ADMIN</b>
-            </section>
-            <fieldset class="dashboard-role-switcher">
-              <legend>Dashboard view</legend>
-              <label><input type="radio" name="dashboard-role" value="admin" checked><span>Admin</span></label>
-              <label><input type="radio" name="dashboard-role" value="principal"><span>Principal</span></label>
-              <label><input type="radio" name="dashboard-role" value="teacher"><span>Teacher</span></label>
-              <label><input type="radio" name="dashboard-role" value="accountant"><span>Accountant</span></label>
-            </fieldset>
-            <button class="profile-signout" type="button">Sign out <i data-lucide="log-out" aria-hidden="true"></i></button>
-          </div>
-        </div>
       </div>
     </header>
 
@@ -1893,10 +1892,9 @@
     sidebarToggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
     sidebarToggle.innerHTML = `<i data-lucide="${collapsed ? "panel-left-open" : "panel-left-close"}" aria-hidden="true"></i>`;
     if (window.lucide) lucide.createIcons({ root: sidebarToggle });
-    if (collapsed) {
-      const modulesToggle = sidebar.querySelector(".sidebar-modules-toggle");
-      setModuleMenuOpen(modulesToggle, false);
-    }
+    // Modules is open by default; it only closes while the sidebar is collapsed.
+    const modulesToggle = sidebar.querySelector(".sidebar-modules-toggle");
+    if (modulesToggle) setModuleMenuOpen(modulesToggle, !collapsed);
     try { localStorage.setItem("vaps-sidebar-collapsed", String(collapsed)); } catch {}
   };
   let sidebarIsCollapsed = false;
