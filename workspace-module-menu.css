@@ -511,7 +511,7 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 
 /* Hover */
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, a.module-menu-item):is(:hover, :focus-visible) {
-  color: var(--sidebar-muted-text);
+  color: #f3eafd;
   background: var(--sidebar-hover-surface);
   box-shadow: none;
   transform: none;
@@ -528,8 +528,8 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-item[aria-current="page"] {
   color: #fff;
-  background: var(--sidebar-current-surface);
-  box-shadow: none;
+  background: var(--sidebar-current-sheen) var(--sidebar-current-surface);
+  box-shadow: inset 0 0 0 1px #e7c9ff4d, inset 0 2px 0 #ffffff12;
 }
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-item[aria-current="page"] strong {
   color: inherit;
@@ -543,4 +543,6 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-copy strong,
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-copy strong {
   font-size: 14.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

@@ -34,7 +34,7 @@
 
   <aside class="sidebar">
     <a class="brand" href="#">
-      <img class="brand-logo" src="../../assets/logo.jpg" alt="Tunbridge High School" />
+      <img class="brand-logo" src="../../assets/legacy.png" alt="VAPS Technosoft, 50 Years of Legacy" />
     </a>
 
     <nav class="side-nav">
@@ -1561,7 +1561,6 @@
     sidebarToggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
     sidebarToggle.innerHTML = `<i data-lucide="${collapsed ? "panel-left-open" : "panel-left-close"}" aria-hidden="true"></i>`;
     if (window.lucide) lucide.createIcons({ root: sidebarToggle });
-    // Modules is open by default; it only closes while the sidebar is collapsed.
     const modulesToggle = sidebar.querySelector(".sidebar-modules-toggle");
     if (modulesToggle) setModuleMenuOpen(modulesToggle, !collapsed);
     try { localStorage.setItem("vaps-sidebar-collapsed", String(collapsed)); } catch {}

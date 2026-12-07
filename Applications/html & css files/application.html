@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../workspace-shell.css?v=inter-2" />
   <link rel="stylesheet" href="../../gilroy.css?v=inter-2" />
   <link rel="stylesheet" href="application-weights.css?v=1" />
+  <link rel="stylesheet" href="application-form-clean.css?v=79" />
   <script defer src="../../workspace-header.js?v=bright-nav-1"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
   <script defer src="../../workspace-whatsapp.js"></script>
@@ -25,7 +26,7 @@
   <div class="app-shell report-builder-shell">
     <aside class="sidebar">
       <a class="brand" href="../../System%20Overview/html%20%26%20css%20files/index.html">
-        <img class="brand-logo" src="../../assets/logo.jpg" alt="Tunbridge High School" />
+        <img class="brand-logo" src="../../assets/legacy.png" alt="VAPS Technosoft, 50 Years of Legacy" />
       </a>
       <nav class="side-nav" aria-label="Main navigation">
         <a class="nav-item" href="../../System%20Overview/html%20%26%20css%20files/index.html"><i data-lucide="house"></i><span>System Overview</span></a>
@@ -50,14 +51,6 @@
         </div>
       </header>
 
-
-      <section class="page-banner module-banner report-builder-banner">
-        <div class="banner-copy">
-          <h1>Report Builder</h1>
-          <p class="banner-subtitle">Choose the students and fields to include in your Admission Register.</p>
-        </div>
-      </section>
-
       <section class="content-area">
         <form class="register-card register-body" id="register-form">
           <div class="register-builder-header">
@@ -77,21 +70,63 @@
               </select>
             </label>
           </div>
+          <header class="register-timeline-heading" data-wizard-step="1">
+            <span class="register-timeline-heading-icon" aria-hidden="true"><i data-lucide="list-filter"></i></span>
+            <div>
+              <h3 id="sf-pane-filters">Search and filters</h3>
+              <p>Choose the academic year, then narrow down the students. You will pick classes next.</p>
+            </div>
+          </header>
+          <header class="register-timeline-heading" data-wizard-step="3" hidden>
+            <span class="register-timeline-heading-icon" aria-hidden="true"><i data-lucide="columns-3"></i></span>
+            <div>
+              <h3>Report fields</h3>
+              <p>Choose what to include, then arrange the report columns.</p>
+            </div>
+            <div class="filter-search-box report-field-search banner-field-search">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input id="field-query" type="search" aria-label="Find report fields" placeholder="Search field names" autocomplete="off">
+            </div>
+          </header>
+          <header class="register-timeline-heading" data-wizard-step="2" hidden>
+            <span class="register-timeline-heading-icon" aria-hidden="true"><i data-lucide="school"></i></span>
+            <div>
+              <h3>Classes and sections</h3>
+              <p>Pick the classes to include. Sections are optional.</p>
+            </div>
+          </header>
+          <header class="register-timeline-heading" data-wizard-step="4" hidden>
+            <span class="register-timeline-heading-icon" aria-hidden="true"><i data-lucide="layout-template"></i></span>
+            <div>
+              <h3>Layout</h3>
+              <p>Choose how records are ordered and how the report appears on the page.</p>
+            </div>
+          </header>
+          <header class="register-timeline-heading" data-wizard-step="5" hidden>
+            <span class="register-timeline-heading-icon" aria-hidden="true"><i data-lucide="bookmark"></i></span>
+            <div>
+              <h3>Templates</h3>
+              <p>Save this setup as a template, share it and schedule it by email.</p>
+            </div>
+          </header>
+          <ol class="register-stepper register-setup-timeline" id="register-stepper" aria-label="Report setup steps">
+            <li aria-current="step"><span class="register-step-number" aria-hidden="true">1</span><span>Search &amp; filters</span></li>
+            <li><span class="register-step-number" aria-hidden="true">2</span><span>Classes &amp; sections</span></li>
+            <li><span class="register-step-number" aria-hidden="true">3</span><span>Report fields</span></li>
+            <li><span class="register-step-number" aria-hidden="true">4</span><span>Layout</span></li>
+            <li><span class="register-step-number" aria-hidden="true">5</span><span>Templates</span></li>
+          </ol>
           <fieldset id="register-student-filters" data-wizard-step="1 2">
             <legend class="sf-legend">Search and filters</legend>
             <div class="sf-form sf-grid sf-split">
               <section class="sf-pane" aria-labelledby="sf-pane-filters">
-                <header class="sf-pane-head sf-pane-head-search">
-                  <h4 id="sf-pane-filters">Search and filters</h4>
-                  <p>Choose the academic year, then narrow down the students. You will pick classes next.</p>
-                </header>
                 <div class="hf-rows">
                   <div class="hf-row">
-                    <label class="hf-label" for="academic-year">Academic year <em>*</em></label>
+                    <label class="hf-label" for="academic-year"><span class="hf-icon" aria-hidden="true"><i data-lucide="calendar-range"></i></span>Academic year <em>*</em></label>
                     <div class="hf-fields"><div class="hf-cell register-year"><select id="academic-year" required disabled><option value="">Loading academic years…</option></select></div></div>
                   </div>
                   <div class="hf-row">
-                    <label class="hf-label" for="student-query">Search</label>
+                    <label class="hf-label" for="student-query"><span class="hf-icon" aria-hidden="true"><i data-lucide="search"></i></span>Search</label>
                     <div class="hf-fields"><div class="hf-cell">
                       <span class="filter-search-box">
                         <i data-lucide="search" aria-hidden="true"></i>
@@ -110,28 +145,37 @@
                   </div>
 
                   <div class="hf-row" role="group" aria-labelledby="hf-student-label">
-                    <span class="hf-label" id="hf-student-label">Student</span>
-                    <div class="hf-fields hf-two">
+                    <span class="hf-label" id="hf-student-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="user-round-check"></i></span>Student</span>
+                    <div class="hf-fields">
                       <div class="hf-cell"><select id="status" aria-label="Admission status"><option value="">All statuses</option><option>Active</option><option>Withdrawn</option><option>Transferred</option><option>Deactivated</option><option>Left (unspecified)</option></select><small class="hf-cap">Admission status</small></div>
-                      <div class="hf-cell"><select id="gender" aria-label="Gender"><option value="">All genders</option></select><small class="hf-cap">Gender</small></div>
                     </div>
                   </div>
                   <div class="hf-row">
-                    <label class="hf-label" for="category">Category</label>
-                    <div class="hf-fields"><div class="hf-cell"><select id="category"><option value="">All categories</option></select></div></div>
+                    <label class="hf-label" for="gender"><span class="hf-icon" aria-hidden="true"><i data-lucide="users-round"></i></span>Gender</label>
+                    <div class="hf-fields"><div class="hf-cell"><select id="gender" aria-label="Gender"><option value="">All genders</option></select></div></div>
                   </div>
-                  <div class="hf-row" role="group" aria-labelledby="admit-label">
-                    <span class="hf-label" id="admit-label">Admission date</span>
-                    <div class="hf-fields hf-two">
-                      <div class="hf-cell"><input id="admit-from" type="date" aria-label="Admission date from"><small class="hf-cap">From</small></div>
-                      <div class="hf-cell"><input id="admit-to" type="date" aria-label="Admission date to"><small class="hf-cap">To</small></div>
+                  <div class="hf-row">
+                    <span class="hf-label" id="category-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="tags"></i></span>Category</span>
+                    <div class="hf-fields">
+                      <div class="hf-cell">
+                        <div class="category-radio-group" id="category-options" role="radiogroup" aria-labelledby="category-label">
+                          <label class="category-radio-option"><input type="radio" name="category" value="" checked><span>All categories</span></label>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <div class="hf-row" role="group" aria-labelledby="leave-label">
-                    <span class="hf-label" id="leave-label">Leaving date</span>
-                    <div class="hf-fields hf-two">
-                      <div class="hf-cell"><input id="leave-from" type="date" aria-label="Leaving date from"><small class="hf-cap">From</small></div>
-                      <div class="hf-cell"><input id="leave-to" type="date" aria-label="Leaving date to"><small class="hf-cap">To</small></div>
+                  <div class="hf-row date-filter-row" role="group" aria-labelledby="admit-label">
+                    <span class="hf-label" id="admit-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="calendar-plus"></i></span>Admission date</span>
+                    <div class="hf-fields date-range-timeline">
+                      <div class="hf-cell"><label class="hf-cap" for="admit-from">From</label><input id="admit-from" type="date" aria-label="Admission date from"></div>
+                      <div class="hf-cell"><label class="hf-cap" for="admit-to">To</label><input id="admit-to" type="date" aria-label="Admission date to"></div>
+                    </div>
+                  </div>
+                  <div class="hf-row date-filter-row" role="group" aria-labelledby="leave-label">
+                    <span class="hf-label" id="leave-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="calendar-minus"></i></span>Leaving date</span>
+                    <div class="hf-fields date-range-timeline">
+                      <div class="hf-cell"><label class="hf-cap" for="leave-from">From</label><input id="leave-from" type="date" aria-label="Leaving date from"></div>
+                      <div class="hf-cell"><label class="hf-cap" for="leave-to">To</label><input id="leave-to" type="date" aria-label="Leaving date to"></div>
                     </div>
                   </div>
                 </div>
@@ -147,7 +191,7 @@
                 <div class="cs-form">
                   <section class="cs-col" aria-labelledby="cs-classes-label">
                     <div class="cs-head">
-                      <span class="sf-label" id="cs-classes-label">Which classes? <em>*</em></span>
+                      <span class="sf-label" id="cs-classes-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="school"></i></span>Which classes? <em>*</em></span>
                       <small class="cs-count" id="class-count"></small>
                       <span class="cs-links">
                         <button type="button" class="cs-link" data-all="classes" title="Select all classes">All</button>
@@ -159,7 +203,7 @@
                   </section>
                   <section class="cs-col" aria-labelledby="cs-sections-label">
                     <div class="cs-head">
-                      <span class="sf-label" id="cs-sections-label">Which sections? <span class="cs-optional">(optional)</span></span>
+                      <span class="sf-label" id="cs-sections-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="layout-grid"></i></span>Which sections? <span class="cs-optional">(optional)</span></span>
                       <small class="cs-count" id="section-count"></small>
                       <span class="cs-links">
                         <button type="button" class="cs-link" data-all="sections" title="Select all sections">All</button>
@@ -188,10 +232,6 @@
               <div>
                 <h4 aria-hidden="true">Report fields</h4>
                 <p>Choose what to include, then arrange the report columns.</p>
-              </div>
-              <div class="filter-search-box report-field-search">
-                <i data-lucide="search" aria-hidden="true"></i>
-                <input id="field-query" type="search" aria-label="Find report fields" placeholder="Search field names" autocomplete="off">
               </div>
             </header>
             <div class="report-fields-views" role="group" aria-label="Report field options">
@@ -242,7 +282,7 @@
             </header>
             <div class="layout-settings">
               <section class="layout-setting-row" aria-labelledby="layout-sort-title">
-                <h4 class="layout-setting-label" id="layout-sort-title">Sorting and grouping</h4>
+                <h4 class="layout-setting-label" id="layout-sort-title"><span class="hf-icon" aria-hidden="true"><i data-lucide="arrow-down-wide-narrow"></i></span>Sorting and grouping</h4>
                 <div class="layout-setting-controls layout-setting-sort">
                   <label><select id="sort" aria-labelledby="layout-sort-label"></select><span id="layout-sort-label">Sort by</span></label>
                   <label><select id="order" aria-labelledby="layout-order-label"><option value="asc">Ascending (A → Z)</option><option value="desc">Descending (Z → A)</option></select><span id="layout-order-label">Order</span></label>
@@ -250,26 +290,26 @@
                 </div>
               </section>
               <section class="layout-setting-row" aria-labelledby="layout-page-title">
-                <h4 class="layout-setting-label" id="layout-page-title">Page setup</h4>
+                <h4 class="layout-setting-label" id="layout-page-title"><span class="hf-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>Page setup</h4>
                 <div class="layout-setting-controls">
                   <label><select id="layout" aria-labelledby="layout-format-label"><option>Landscape</option><option>Portrait</option></select><span id="layout-format-label">Page layout</span></label>
                   <label><input id="report-date" type="date" aria-labelledby="layout-date-label"><span id="layout-date-label">Report date</span></label>
                 </div>
               </section>
-              <div class="layout-setting-row">
-                <label class="layout-setting-label" for="school">School name</label>
+              <div class="layout-setting-row layout-half">
+                <label class="layout-setting-label" for="school"><span class="hf-icon" aria-hidden="true"><i data-lucide="school"></i></span>School name</label>
                 <input id="school" value="Tunbridge High School">
               </div>
-              <div class="layout-setting-row">
-                <label class="layout-setting-label" for="report-title">Report title</label>
+              <div class="layout-setting-row layout-half">
+                <label class="layout-setting-label" for="report-title"><span class="hf-icon" aria-hidden="true"><i data-lucide="heading"></i></span>Report title</label>
                 <input id="report-title" value="Admission Register">
               </div>
-              <div class="layout-setting-row">
-                <label class="layout-setting-label" for="signatory">Authorised signatory</label>
+              <div class="layout-setting-row layout-half">
+                <label class="layout-setting-label" for="signatory"><span class="hf-icon" aria-hidden="true"><i data-lucide="pen-line"></i></span>Authorised signatory</label>
                 <input id="signatory" placeholder="e.g. Principal">
               </div>
-              <div class="layout-setting-row">
-                <span class="layout-setting-label">School logo</span>
+              <div class="layout-setting-row layout-half">
+                <span class="layout-setting-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="image"></i></span>School logo</span>
                 <label class="register-logo-choice" data-wm-off><input id="show-logo" type="checkbox" checked> Include school logo</label>
               </div>
             </div>
@@ -281,14 +321,14 @@
             </header>
             <div class="tp-form">
               <div class="tp-row">
-                <label class="tp-label" for="templates">Saved template</label>
+                <label class="tp-label" for="templates"><span class="hf-icon" aria-hidden="true"><i data-lucide="folder-open"></i></span>Saved template</label>
                 <div class="tp-fields">
                   <select id="templates"><option value="">Select a template</option></select>
                   <button type="button" class="btn tp-btn" id="load-template"><i data-lucide="folder-open" aria-hidden="true"></i> Load</button>
                 </div>
               </div>
               <div class="tp-row">
-                <label class="tp-label" for="template-name">Template name</label>
+                <label class="tp-label" for="template-name"><span class="hf-icon" aria-hidden="true"><i data-lucide="file-pen-line"></i></span>Template name</label>
                 <div class="tp-fields tp-stack">
                   <input id="template-name" maxlength="80" placeholder="e.g. Class I contact list">
                   <div class="tp-actions register-template-buttons">
@@ -300,7 +340,7 @@
                 </div>
               </div>
               <div class="tp-row" id="share-panel">
-                <span class="tp-label">Share with</span>
+                <span class="tp-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="share-2"></i></span>Share with</span>
                 <div class="tp-fields tp-stack">
                   <div class="tp-checks share-options" id="share-options">
                     <label><input type="checkbox" value="principal"> Principal</label>
@@ -314,7 +354,7 @@
                 </div>
               </div>
               <div class="tp-row" id="schedule-panel">
-                <span class="tp-label">Email schedule</span>
+                <span class="tp-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="mail"></i></span>Email schedule</span>
                 <div class="tp-fields tp-stack">
                   <label class="tp-toggle"><input type="checkbox" id="schedule-on"> Send this report automatically</label>
                   <div class="tp-three">
@@ -331,26 +371,16 @@
               </details>
             </div>
           </fieldset>
-          <aside class="register-steps-rail" aria-label="Report setup steps">
-            <p class="rail-title">Report setup</p>
-            <ol class="register-stepper" id="register-stepper">
-              <li aria-current="step"><span class="register-step-number">1</span><span class="step-copy"><b>Search &amp; filters</b><small>Academic year and optional filters</small></span></li>
-              <li><span class="register-step-number">2</span><span class="step-copy"><b>Classes &amp; sections</b><small>Pick who to include</small></span></li>
-              <li><span class="register-step-number">3</span><span class="step-copy"><b>Report fields</b><small>Choose the columns</small></span></li>
-              <li><span class="register-step-number">4</span><span class="step-copy"><b>Layout</b><small>Sorting, page and signature</small></span></li>
-              <li><span class="register-step-number">5</span><span class="step-copy"><b>Templates</b><small>Save or reuse a setup</small></span></li>
-            </ol>
-            <div class="register-step-controls">
-              <button type="button" class="btn" id="register-back" disabled><i data-lucide="arrow-left" aria-hidden="true"></i> Back</button>
-              <p id="register-step-copy" aria-live="polite">Step 1 of 5: Search and filters</p>
-              <button type="button" class="btn btn-primary" id="register-next">Next <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-              <div class="register-actions register-final-actions" hidden>
-                <button type="submit" class="btn btn-primary" id="preview-button" disabled><i data-lucide="file-text" aria-hidden="true"></i> Preview Report</button>
-                <button type="button" class="btn" id="reset-config"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset</button>
-                <a class="btn" href="../../System%20Overview/html%20%26%20css%20files/index.html"><i data-lucide="x" aria-hidden="true"></i> Cancel</a>
-              </div>
+          <div class="register-step-controls">
+            <button type="button" class="btn" id="register-back" disabled><i data-lucide="arrow-left" aria-hidden="true"></i> Back</button>
+            <p id="register-step-copy" aria-live="polite">Step 1 of 5: Search and filters</p>
+            <button type="button" class="btn btn-primary" id="register-next">Next <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+            <div class="register-actions register-final-actions" hidden>
+              <button type="submit" class="btn btn-primary" id="preview-button" disabled><i data-lucide="file-text" aria-hidden="true"></i> Preview Report</button>
+              <button type="button" class="btn" id="reset-config"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset</button>
+              <a class="btn" href="../../System%20Overview/html%20%26%20css%20files/index.html"><i data-lucide="x" aria-hidden="true"></i> Cancel</a>
             </div>
-          </aside>
+          </div>
           <p id="register-step-error" role="alert" tabindex="-1" hidden></p>
 
           <p id="form-message" role="status"></p>
@@ -405,7 +435,7 @@
   <script src="../../Modules/Admission/Masters/admission-options.js"></script>
   <script src="../../Modules/Admission/admission-records.js"></script>
   <script src="../../Modules/Admission/Masters/academic-year-export.js"></script>
-  <script src="application.js?v=fields-fill-height"></script>
+  <script src="application.js?v=field-group-icons-1"></script>
   <script src="application-3d.js?v=register-loader-1"></script>
   <script src="../../workspace-metric-motion.js"></script>
   <script>
