@@ -1,5 +1,9 @@
 :root {
-  --workspace-sidebar-width: 316px;
+  --workspace-sidebar-width: 306px;
+  --workspace-sidebar-surface:
+    radial-gradient(ellipse 110% 32% at 50% 0%, #b875fa36, transparent 95%),
+    linear-gradient(170deg, transparent 35%, #200640b3 100%),
+    #3D0280;
   --school-banner-title: #f8da8f;
   --workspace-purple-gradient: linear-gradient(145deg, #6D409A, #3D1268 52%, #23083D);
   --workspace-gold-wave:
@@ -706,7 +710,7 @@
   flex: 0 0 auto;
   margin-block-start: auto;
   padding-block-start: 12px;
-  border-block-start: 1px solid #e8d6ffb3;
+  border-block-start: 1px solid var(--sidebar-section-divider);
 }
 
 .sidebar > .profile-menu-container > .profile-trigger {
@@ -3501,23 +3505,107 @@ body:has(.app-shell) .site-assistant-launcher,
 
 /* Sidebar navigation surfaces and selection. */
 .app-shell > .sidebar {
-  --sidebar-muted-text: #c5bdd1;
-  --sidebar-hover-surface: #ffffff12;
-  --sidebar-open-surface: #ffffff0d;
-  --sidebar-current-surface: #7040ad;
+  --sidebar-muted-text: #d4c7e3;
+  --sidebar-section-divider: #e8d6ffb3;
+  --sidebar-hover-surface: #ffffff17;
+  --sidebar-current-surface: #623399;
+  --sidebar-current-sheen: linear-gradient(120deg, #d9a8ff26, #a777e00a 70%);
   --sidebar-current-edge: #f2c877;
   --sidebar-selection-transition: 200ms ease-out;
 }
 
 .app-shell > .sidebar .brand {
-  border-color: #f1d8ff9c;
-  background: #fff;
-  box-shadow: 0 3px 10px #200b3e3d;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 
-.app-shell.sidebar-collapsed > .sidebar .brand {
-  background: var(--sidebar-open-surface);
-  box-shadow: none;
+.app-shell > .sidebar .brand > .brand-logo,
+.app-shell.sidebar-collapsed > .sidebar .brand > .brand-logo {
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(1.12);
+}
+
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::before,
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle, #fff6d0 12%, #ffdd85 42%, #e7a43b 76%);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::before {
+  inset: 14% auto auto 12%;
+}
+
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
+  inset: auto 10% 14% auto;
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::before,
+  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
+    animation: sidebar-logo-sparkle 3.2s ease-in-out infinite;
+  }
+
+  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar > .brand:has(.brand-logo[src$="/legacy.png"])::after {
+    animation-delay: -1.6s;
+  }
+
+  @keyframes sidebar-logo-sparkle {
+    0%, 100% {
+      opacity: .65;
+      transform: scale(.82) rotate(-8deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2) rotate(8deg);
+    }
+  }
+}
+
+.app-shell > .sidebar > .brand + .side-nav,
+.app-shell[data-mobile-navigation] > .sidebar > .brand + .side-nav {
+  margin-block-start: 0;
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--sidebar-section-divider);
+}
+
+@media (min-width: 1051px) {
+  .app-shell:not(.sidebar-collapsed) > .sidebar .brand {
+    height: 164px;
+    flex-basis: 164px;
+    margin-block: -5px;
+    padding: 0;
+  }
+}
+
+@media (761px <= width <= 1050px) {
+  .app-shell:not(.sidebar-collapsed):has(.sidebar-modules-toggle[aria-expanded="true"]) > .sidebar .brand {
+    height: 164px;
+    flex-basis: 164px;
+    margin-block: -5px;
+  }
+}
+
+.app-shell[data-mobile-menu-open] > .sidebar .brand {
+  height: 138px;
+  flex-basis: 138px;
+  margin-block-end: -5px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
 }
 
 .app-shell > .sidebar .nav-item {
@@ -3538,26 +3626,37 @@ body:has(.app-shell) .site-assistant-launcher,
   color: inherit;
 }
 
-.app-shell > .sidebar .sidebar-modules-toggle[aria-expanded="true"] > span {
-  color: #eee5f8;
+.app-shell > .sidebar .nav-item > svg:first-child {
+  box-sizing: border-box;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #e2c8ff0c;
 }
 
 .app-shell > .sidebar .nav-item:is(:hover, :focus-visible) {
-  border-color: transparent;
-  color: var(--sidebar-muted-text);
+  border-color: #ffffff1c;
+  color: #f3eafd;
   background: var(--sidebar-hover-surface);
   box-shadow: none;
   transform: none;
 }
 
 .app-shell > .sidebar .nav-item:is(.active, [aria-current="page"]) {
-  border-color: #ffffff26;
+  border-color: #e7c9ff4d;
   color: #fff;
-  background: var(--sidebar-current-surface);
+  background: var(--sidebar-current-sheen) var(--sidebar-current-surface);
+  box-shadow: inset 0 1px 0 #ffffff18;
 }
 
 .app-shell > .sidebar .nav-item:is(.active, [aria-current="page"]) svg {
   color: inherit;
+}
+
+.app-shell > .sidebar .nav-item:is(.active, [aria-current="page"]) > svg:first-child {
+  background: #e9ceff26;
 }
 
 .app-shell > .sidebar :is(.nav-item, .sidebar-module-button, .academic-year, .brand):focus-visible {
@@ -3583,6 +3682,39 @@ body:has(.app-shell) .site-assistant-launcher,
 @media (prefers-reduced-motion: reduce) {
   .app-shell > .sidebar {
     --sidebar-selection-transition: 0ms;
+  }
+}
+
+@property --sidebar-ripple-radius {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-shell > .sidebar :is(.nav-item, .sidebar-module-button, .module-menu-item, .module-menu-toggle, .profile-trigger) {
+    position: relative;
+  }
+
+  .app-shell > .sidebar :is(.nav-item, .sidebar-module-button, .module-menu-item, .module-menu-toggle, .profile-trigger):not(.is-soon, [aria-disabled="true"], :disabled):hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle farthest-corner at var(--sidebar-ripple-x, 50%) var(--sidebar-ripple-y, 50%),
+      transparent 0%,
+      transparent max(0%, calc(var(--sidebar-ripple-radius) - 3%)),
+      #ebd6ff36 var(--sidebar-ripple-radius),
+      transparent calc(var(--sidebar-ripple-radius) + 3%)
+    );
+    animation: sidebar-hover-ripple 360ms ease-out both;
+  }
+
+  @keyframes sidebar-hover-ripple {
+    0% { --sidebar-ripple-radius: 0%; opacity: .8; }
+    100% { --sidebar-ripple-radius: 70%; opacity: 0; }
   }
 }
 
@@ -3681,12 +3813,13 @@ html.modules-page .main-area :is(
 .sidebar .sidebar-module-button.is-soon .nav-soon { padding-inline: 6px; letter-spacing: .03em; }
 
 .app-shell > .sidebar {
-  background: #3D0280;
+  background: var(--workspace-sidebar-surface);
   box-shadow:
-    inset -1px 0 0 #e2b15559,
+    inset -1px 0 0 #d5adff45,
     6px 0 24px #1d063633;
 }
 
+<<<<<<< HEAD
 /* CRT-inspired Ask AI navigation control. */
 .app-shell.system-overview > .main-area > .topbar #overview-insights-trigger {
   position: relative;
@@ -3768,5 +3901,33 @@ html.modules-page .main-area :is(
 
   .app-shell.system-overview > .main-area > .topbar #overview-insights-trigger .ask-ai-label::after {
     display: none;
+=======
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 1px;
+  height: 25%;
+  max-height: 180px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 92% 88% at 20% 130%, #a56df26b 0%, #9a60eb30 71%, transparent 73%),
+    radial-gradient(ellipse 92% 88% at 80% 150%, #e4b7ff42 0%, #ce96fa12 72%, transparent 74%);
+  background-size: 145% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 100% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar::before {
+    animation: sidebar-wave-drift 11s ease-in-out infinite alternate;
+  }
+
+  @keyframes sidebar-wave-drift {
+    to {
+      background-position: 100% 0, 0 0;
+    }
+>>>>>>> c7a986f401ea28fd5fd8cb69b8287e14271bf966
   }
 }

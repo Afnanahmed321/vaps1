@@ -43,13 +43,25 @@
   const groups = { classes: new Set(), sections: new Set(), fields: new Set() };
   const config = new Map();
   const custom = new Map();
-  const control = (id) => get(id).value;
+  const control = (id) => id === "category"
+    ? form.querySelector('input[name="category"]:checked')?.value ?? ""
+    : get(id).value;
+  const setControlValue = (id, value) => {
+    if (id !== "category") {
+      get(id).value = value;
+      return;
+    }
+    const radios = [...form.querySelectorAll('input[name="category"]')];
+    const selected = radios.some((radio) => radio.value === value) ? value : "";
+    radios.forEach((radio) => { radio.checked = radio.value === selected; });
+  };
   const message = (value, type = "info") => {
     get("form-message").textContent = value;
     if (value) toast(value, type);
   };
   const wizardPanels = [...form.querySelectorAll("[data-wizard-step]")];
-  const wizardItems = [...get("register-stepper").querySelectorAll("li")];
+  const wizardStepper = get("register-stepper");
+  const wizardItems = [...(wizardStepper?.querySelectorAll("li") ?? [])];
   const wizardNames = ["Search and filters", "Classes and sections", "Report fields", "Layout", "Templates"];
   let activeWizardStep = 1;
   const leavingDate = (record) => record.leavingDate || record.withdrawalDate || record.transferDate;
@@ -79,6 +91,14 @@
     ["Parents and guardian", ["father", "fatherMobile", "mother", "motherMobile", "motherEmail", "guardian", "guardianMobile"]],
     ["Contact and address", ["mobile", "email", "emergencyContact", "residential", "permanent", "city", "state", "country", "postalCode"]]
   ];
+  const fieldGroupIcons = {
+    "Student identity": "id-card",
+    "Academic": "graduation-cap",
+    "Personal": "user-round",
+    "Parents and guardian": "users-round",
+    "Contact and address": "map-pin-house",
+    "Custom fields": "sliders-horizontal"
+  };
   const normalizeSection = (section) => String(section ?? "").trim().toUpperCase();
   const sectionKey = (record) => JSON.stringify([record.className, normalizeSection(record.section)]);
   const fieldLabel = (key) => defaults[key] || custom.get(key)?.label;
@@ -240,7 +260,7 @@
     });
     form.dataset.step = String(activeWizardStep);
     if (direction) window.dispatchEvent(new CustomEvent("register:step", { detail: { step: activeWizardStep, direction } }));
-    get("register-stepper").style.setProperty("--progress", (activeWizardStep - 1) / (wizardNames.length - 1));
+    wizardStepper?.style.setProperty("--progress", (activeWizardStep - 1) / (wizardNames.length - 1));
     form.querySelector(".register-step-controls").style.setProperty("--step-progress", activeWizardStep / wizardNames.length);
     wizardItems.forEach((item, index) => {
       if (index + 1 === activeWizardStep) item.setAttribute("aria-current", "step");
@@ -252,7 +272,8 @@
     get("register-back").disabled = activeWizardStep === 1;
     get("register-next").hidden = activeWizardStep === wizardNames.length;
     form.querySelector(".register-final-actions").hidden = activeWizardStep !== wizardNames.length;
-    get("register-step-copy").textContent = `Step ${activeWizardStep} of ${wizardNames.length}: ${wizardNames[activeWizardStep - 1]}`;
+    const currentStepName = wizardNames[activeWizardStep - 1];
+    get("register-step-copy").textContent = `Step ${activeWizardStep} of ${wizardNames.length}: ${currentStepName}`;
     get("register-step-error").hidden = true;
 
   }
@@ -264,6 +285,28 @@
   }
 
   function populate(id, values, label = (value) => value) {
+    if (id === "category") {
+      const group = get("category-options");
+      const old = control(id);
+      const options = [["", "All categories"], ...[...values].map((value) => [value, label(value)])];
+      const current = [...group.querySelectorAll('input[name="category"]')];
+      const unchanged = current.length === options.length && current.every((radio, index) =>
+        radio.value === options[index][0] && radio.nextElementSibling?.textContent === options[index][1]);
+      if (unchanged) return;
+      const selected = options.some(([value]) => value === old) ? old : "";
+      group.replaceChildren(...options.map(([value, text]) => {
+        const option = element("label");
+        option.className = "category-radio-option";
+        const radio = element("input");
+        radio.type = "radio";
+        radio.name = id;
+        radio.value = value;
+        radio.checked = value === selected;
+        option.append(radio, element("span", text));
+        return option;
+      }));
+      return;
+    }
     const select = get(id);
     const old = select.value;
     select.replaceChildren(select.options[0]);
@@ -314,6 +357,8 @@
       input.checked = false;
       item.classList.add("is-locked");
       item.title = `Not available for the ${roleNames[role]} role`;
+    } else if (group === "fields") {
+      item.title = label;
     }
     const tick = element("span");
     tick.className = "choice-tick";
@@ -426,7 +471,10 @@
         section.className = "field-group";
         section.style.setProperty("--items", Math.ceil(items.length / 3));
         const heading = element("h4");
-        heading.textContent = title;
+        const headingIcon = element("i");
+        headingIcon.dataset.lucide = fieldGroupIcons[title] || "list-checks";
+        headingIcon.setAttribute("aria-hidden", "true");
+        heading.append(headingIcon, element("span", title));
         const grid = element("div");
         grid.className = "field-group-grid";
         items.forEach((key) => {
@@ -554,9 +602,10 @@
 
   function renderFilterChips() {
     const active = filterControls.filter(([id]) => control(id).trim());
+    const visible = active.filter(([id]) => id !== "category");
     const joiner = control("logic") === "or" ? "OR" : "AND";
     const items = [];
-    active.forEach(([id, label], index) => {
+    visible.forEach(([id, label], index) => {
       if (index) {
         const join = element("li", joiner);
         join.className = "filter-chip-join";
@@ -580,12 +629,12 @@
   get("filter-chips").addEventListener("click", ({ target }) => {
     const id = target.closest("[data-clear-filter]")?.dataset.clearFilter;
     if (!id) return;
-    get(id).value = "";
+    setControlValue(id, "");
     refresh();
   });
 
   get("clear-filters").onclick = () => {
-    for (const [id] of filterControls) get(id).value = "";
+    for (const [id] of filterControls) setControlValue(id, "");
     get("logic").value = "and";
     refresh();
     message("All filters cleared. Academic year and class selection are kept.", "info");
@@ -847,7 +896,7 @@
       const property = target.dataset.column;
       column(target.closest("[data-field]").dataset.field)[property] = property === "hidden" ? target.checked : target.value;
     }
-    if (settings.slice(0, 10).includes(target.id) || group) refresh();
+    if (settings.slice(0, 10).includes(target.id) || target.name === "category" || group) refresh();
   });
 
   let searchTimer;
@@ -907,7 +956,7 @@
     refresh();
     for (const id of settings) {
       if (id === "show-logo") get(id).checked = data.settings[id];
-      else get(id).value = data.settings[id];
+      else setControlValue(id, data.settings[id]);
     }
     for (const key of [...groups.fields]) if (isBlocked(key)) groups.fields.delete(key);
     refresh();

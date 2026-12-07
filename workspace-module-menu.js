@@ -379,7 +379,7 @@
     };
     const api = { close: () => setOpen(false) };
     menus.add(api);
-    setOpen(onModulePage);
+    setOpen(false);
     if (onModulePage) {
       wrapper.classList.add("is-current");
       revealModulesList(wrapper);
@@ -428,6 +428,14 @@
     event.preventDefault();
     event.stopImmediatePropagation();
   }, true);
+
+  document.addEventListener("pointerover", (event) => {
+    const option = event.target.closest?.(".sidebar :is(.nav-item, .sidebar-module-button, .module-menu-item, .module-menu-toggle, .profile-trigger)");
+    if (!option || event.pointerType === "touch" || option.contains(event.relatedTarget)) return;
+    const bounds = option.getBoundingClientRect();
+    option.style.setProperty("--sidebar-ripple-x", `${event.clientX - bounds.left}px`);
+    option.style.setProperty("--sidebar-ripple-y", `${event.clientY - bounds.top}px`);
+  });
 
   const selector = ".sidebar-modules [data-workspace-page]";
   const sidebarDestinations = '.sidebar .side-nav a[href]:not(.active, .is-soon, .module-menu-link, [aria-current="page"], [href*="#"], [download], [target])';
