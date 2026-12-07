@@ -103,6 +103,14 @@
         modulesToggle.setAttribute("aria-expanded", "false");
         modules.hidden = true;
       }
+    } else {
+      // Modules is open by default whenever the sidebar is expanded.
+      const modulesToggle = sidebar?.querySelector(".sidebar-modules-toggle");
+      const modules = sidebar?.querySelector("#sidebar-modules");
+      if (modulesToggle && modules) {
+        modulesToggle.setAttribute("aria-expanded", "true");
+        modules.hidden = false;
+      }
     }
     sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
     sidebarToggle.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
@@ -149,14 +157,14 @@
     sidebarModulesToggle = document.createElement("button");
     sidebarModulesToggle.className = "nav-item sidebar-modules-toggle";
     sidebarModulesToggle.type = "button";
-    sidebarModulesToggle.setAttribute("aria-expanded", String(Boolean(activeModule)));
+    sidebarModulesToggle.setAttribute("aria-expanded", String(!appShell?.classList.contains("sidebar-collapsed")));
     sidebarModulesToggle.setAttribute("aria-controls", "sidebar-modules");
     sidebarModulesToggle.innerHTML = '<i data-lucide="layout-grid" aria-hidden="true"></i><span>Modules</span><i class="chevron" data-lucide="chevron-down" aria-hidden="true"></i>';
 
     sidebarModules = document.createElement("div");
     sidebarModules.className = "sidebar-modules";
     sidebarModules.id = "sidebar-modules";
-    sidebarModules.hidden = !activeModule;
+    sidebarModules.hidden = Boolean(appShell?.classList.contains("sidebar-collapsed"));
     moduleGroups.forEach((group) => {
       const link = document.createElement("a");
       link.className = "sidebar-module-button";

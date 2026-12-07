@@ -44,10 +44,10 @@
       <a class="nav-item" href="../../Teachers/html%20%26%20css%20files/teachers.html"><i data-lucide="graduation-cap"></i><span>Teachers</span></a>
       <a class="nav-item" href="../../Reports/html%20%26%20css%20files/reports.html"><i data-lucide="chart-no-axes-column-increasing"></i><span>Reports</span></a>
       <a class="nav-item" href="../../Fees/html%20%26%20css%20files/fee-collection.html"><i data-lucide="wallet"></i><span>Fee Collection</span></a>
-      <button class="nav-item sidebar-modules-toggle" type="button" aria-expanded="false" aria-controls="sidebar-modules">
+      <button class="nav-item sidebar-modules-toggle" type="button" aria-expanded="true" aria-controls="sidebar-modules">
         <i data-lucide="layout-grid" aria-hidden="true"></i><span>Modules</span><i class="chevron" data-lucide="chevron-down" aria-hidden="true"></i>
       </button>
-      <div class="sidebar-modules" id="sidebar-modules" hidden></div>
+      <div class="sidebar-modules" id="sidebar-modules"></div>
     </nav>
 
     <div class="sidebar-waves" aria-hidden="true"><span></span><span></span></div>
@@ -1562,10 +1562,9 @@
     sidebarToggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
     sidebarToggle.innerHTML = `<i data-lucide="${collapsed ? "panel-left-open" : "panel-left-close"}" aria-hidden="true"></i>`;
     if (window.lucide) lucide.createIcons({ root: sidebarToggle });
-    if (collapsed) {
-      const modulesToggle = sidebar.querySelector(".sidebar-modules-toggle");
-      setModuleMenuOpen(modulesToggle, false);
-    }
+    // Modules is open by default; it only closes while the sidebar is collapsed.
+    const modulesToggle = sidebar.querySelector(".sidebar-modules-toggle");
+    if (modulesToggle) setModuleMenuOpen(modulesToggle, !collapsed);
     try { localStorage.setItem("vaps-sidebar-collapsed", String(collapsed)); } catch {}
   };
   let sidebarIsCollapsed = false;

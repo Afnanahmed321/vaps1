@@ -298,32 +298,7 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 /* Let the Modules list grow while a dropdown is open; the sidebar nav scrolls instead. */
 .sidebar-modules:has(.module-menu[data-open="true"]) { max-height: none; }
 
-/* Module overview link at the top of each dropdown */
 .module-menu-row > .module-menu-link { cursor: pointer; }
-.module-menu-overview {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 0 6px;
-  padding: 6px 8px;
-  border: 1px dashed #e2b15566;
-  border-radius: 9px;
-  color: #f3dcab;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background .2s ease, border-color .2s ease;
-}
-.module-menu-overview svg { width: 13px; height: 13px; flex: none; }
-.module-menu-overview span { flex: 1 1 auto; min-width: 0; }
-.module-menu-overview svg:last-child { transition: transform .2s ease; }
-.module-menu-overview:is(:hover, :focus-visible) {
-  border-style: solid;
-  border-color: #e2b155;
-  background: #e2b15526;
-  outline: none;
-}
-.module-menu-overview:is(:hover, :focus-visible) svg:last-child { transform: translateX(3px); }
 
 /* Sidebar sections that are not open yet (Students, Teachers, Reports, Fee Collection) */
 .sidebar .nav-item.is-soon {
@@ -361,3 +336,187 @@ a.module-menu-item:focus-visible .module-menu-arrow { opacity: 1; transform: tra
 .module-menu-list li { min-width: 0; }
 .module-menu-item { min-width: 0; max-width: 100%; }
 .module-menu-item .module-menu-soon { flex: none; }
+
+/* ==========================================================================
+   Tree-style Modules list (thin guide line, plain text rows).
+   Layout only: colours stay the existing sidebar purple / gold / white.
+   Applies while the sidebar is expanded; the icon-only sidebar keeps icons.
+   ========================================================================== */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules {
+  flex-shrink: 0;
+  max-height: none;
+  margin: 2px 0 6px 24px;
+  padding: 2px 0 2px 10px;
+  overflow: visible;
+  border: 0;
+  border-left: 1px solid #ffffff2e;
+  border-bottom: 1px solid #ffffff2e;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Rows: text only, compact */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button {
+  margin-bottom: 1px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button:not([aria-current="page"]) {
+  color: #e9dcf5;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button .module-nav-copy strong {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.module-nav-icon, .module-menu-icon, .module-menu-arrow, .module-menu-copy small) {
+  display: none;
+}
+
+/* Nested module (e.g. Pre Configuration): plain chevron + second-level tree */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-toggle {
+  border: 0;
+  background: none;
+  opacity: .75;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-open="true"] .module-menu-toggle {
+  border: 0;
+  background: none;
+  opacity: 1;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-open="true"] .module-menu-link:not([aria-current="page"]) {
+  border-color: transparent;
+  background: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-card {
+  max-height: none;
+  margin: 2px 0 4px 14px;
+  padding: 2px 0 2px 10px;
+  overflow: visible;
+  border: 0;
+  border-left: 1px solid #ffffff2e;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list {
+  gap: 1px;
+  padding: 0;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list::before,
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-list li::before {
+  display: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-item {
+  color: #e9dcf5;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-copy strong,
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-copy strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-item {
+  min-height: 32px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar a.module-menu-item:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background: #ffffff13;
+  box-shadow: none;
+  color: #fff;
+  transform: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-item[aria-current="page"] {
+  border-color: transparent;
+  background: #e2b15526;
+  box-shadow: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-group h5 {
+  margin: 8px 10px 2px;
+  color: #d6c6e8;
+  font-size: 11px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-group h5 :is(svg, small) { display: none; }
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-search {
+  position: static;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-summary { display: none; }
+
+/* --------------------------------------------------------------------------
+   Tree rows: flat full-width band from the guide line to the edge,
+   with a gold bar on the right for the active row (hover = softer band).
+   -------------------------------------------------------------------------- */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules,
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-card {
+  padding-left: 0;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 12px 6px 18px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-menu-list { gap: 0; }
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-row { gap: 0; }
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-toggle { flex-basis: 30px; width: 30px; height: 34px; border-radius: 0; }
+
+/* Resting text: muted lavender */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
+  color: #cdbde0;
+  background: none;
+}
+
+/* Hover */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, a.module-menu-item):is(:hover, :focus-visible) {
+  color: #fff;
+  background: #ffffff12;
+  box-shadow: none;
+  transform: none;
+  outline: none;
+}
+
+/* Active / open */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item)[aria-current="page"],
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-open="true"] .module-menu-row {
+  color: #fff;
+  background: #ffffff1f;
+  box-shadow: inset -3px 0 0 #e2b155;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-open="true"] .module-menu-row > .sidebar-module-button {
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item)[aria-current="page"] :is(strong, .module-nav-copy strong, .module-menu-copy strong) {
+  color: #fff;
+  font-weight: 600;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .module-nav-copy strong { color: inherit; }
+
+/* Slightly larger tree text */
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules .sidebar-module-button .module-nav-copy strong {
+  font-size: 15px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu-copy strong,
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .module-menu[data-module="pre-configuration"] .module-menu-copy strong {
+  font-size: 14.5px;
+}
+.app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar .sidebar-modules :is(.sidebar-module-button, .module-menu-item) {
+  min-height: 36px;
+}

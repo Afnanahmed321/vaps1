@@ -1,5 +1,5 @@
 :root {
-  --workspace-sidebar-width: 272px;
+  --workspace-sidebar-width: 330px;
   --school-banner-title: #f8da8f;
   --workspace-purple-gradient: linear-gradient(145deg, #6D409A, #3D1268 52%, #23083D);
   --workspace-gold-wave:
@@ -418,13 +418,13 @@
 
 @media (max-width: 1300px) {
   .sidebar {
-    width: 235px;
-    flex-basis: 235px;
+    width: 290px;
+    flex-basis: 290px;
   }
 
   .main-area {
-    width: calc(100% - 235px);
-    margin-left: 235px;
+    width: calc(100% - 290px);
+    margin-left: 290px;
   }
 
   .topbar {
@@ -1764,7 +1764,7 @@ select:not([multiple]):not(.page-size select):not(.oral-table-pagination select)
 /* Purple, gold and ivory workspace theme */
 .app-shell {
   --school-navy: #10263e;
-  --school-sidebar-background: var(--workspace-purple-gradient);
+  --school-sidebar-background: #0a1529;
   --school-ink: #152235;
   --school-gold: #d5a650;
   --school-gold-dark: #8c5d18;
@@ -1861,11 +1861,15 @@ svg:is(.lucide, [stroke="currentColor"]):not(.sidebar *) {
   color: #F4771B !important;
 }
 
+.app-shell > .sidebar {
+  --sidebar-wave-height: 54px;
+}
+
 .app-shell > .sidebar .sidebar-waves {
   display: block;
   inset: auto 0 0;
   width: 100%;
-  height: 54px;
+  height: var(--sidebar-wave-height);
   overflow: visible;
 }
 
@@ -2601,6 +2605,12 @@ body:has(.app-shell) .site-assistant-launcher,
   overscroll-behavior-y: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--school-gold, #d5a650) transparent;
+}
+
+@media (width > 700px) {
+  .app-shell > .sidebar:has(> .sidebar-waves) > .side-nav:has(.sidebar-modules) {
+    margin-bottom: var(--sidebar-wave-height);
+  }
 }
 
 .app-shell > .sidebar:has(.sidebar-modules) > .academic-year {
@@ -3626,3 +3636,10 @@ html.modules-page .main-area :is(
 .sidebar .sidebar-module-button .module-nav-copy > strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sidebar .sidebar-module-button.is-soon { gap: 7px; }
 .sidebar .sidebar-module-button.is-soon .nav-soon { padding-inline: 6px; letter-spacing: .03em; }
+
+/* Sidebar edge and outer shadow. */
+.app-shell > .sidebar {
+  box-shadow:
+    inset -1px 0 0 #e2b15559,
+    6px 0 24px #1d063633;
+}

@@ -7,7 +7,7 @@
   if (!document.querySelector("link[data-module-menu]")) {
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = new URL("workspace-module-menu.css?v=bright-nav-1", siteRoot).href;
+    style.href = new URL("workspace-module-menu.css?v=tree-3", siteRoot).href;
     style.dataset.moduleMenu = "";
     document.head.append(style);
   }
@@ -361,14 +361,6 @@
       card.prepend(search);
       card.append(empty);
     }
-    const overview = document.createElement("a");
-    overview.className = "module-menu-overview";
-    overview.href = link.href;
-    overview.innerHTML = '<i data-lucide="layout-grid" aria-hidden="true"></i><span></span><i data-lucide="arrow-right" aria-hidden="true"></i>';
-    overview.querySelector("span").textContent = `Open ${title} overview`;
-    const searchBox = card.querySelector(".module-menu-search");
-    if (searchBox) searchBox.after(overview);
-    else card.prepend(overview);
 
     const summary = document.createElement("p");
     summary.className = "module-menu-summary";
