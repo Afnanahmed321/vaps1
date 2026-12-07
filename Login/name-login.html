@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | VAPS Digital Campus</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      margin: 0;
+      padding: 24px;
+      background: radial-gradient(ellipse at 0 0, #eee1ff, transparent 60%), #fbf8ff;
+      color: #29173f;
+      font: 16px/1.45 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 390px);
+      padding: clamp(24px, 6vw, 38px);
+      border: 1px solid #e5d7f2;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 12px 36px #39166e15;
+    }
+    img { display: block; width: 58px; height: 58px; object-fit: contain; }
+    h1 { margin: 16px 0 22px; font-size: 26px; line-height: 1.2; }
+    form { display: grid; gap: 10px; }
+    label { font-weight: 650; }
+    input, button {
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid #d8c7e8;
+      border-radius: 10px;
+      font: inherit;
+    }
+    input { min-width: 0; color: inherit; }
+    button {
+      margin-top: 8px;
+      border-color: #642692;
+      background: #642692;
+      color: #fff;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: #502075; }
+    :is(input, button):focus-visible { outline: 2px solid #7441a9; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../assets/logo.jpg" alt="">
+    <h1>Sign in to VAPS</h1>
+    <form>
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+      <button type="submit">Continue</button>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const nameInput = document.getElementById("name");
+    nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.setCustomValidity("Enter your name.");
+        nameInput.reportValidity();
+        return;
+      }
+      const dashboard = new URL("../System%20Overview/html%20%26%20css%20files/index.html", location.href);
+      dashboard.hash = new URLSearchParams({ "login-name": name }).toString();
+      location.replace(dashboard.href);
+    });
+  </script>
+</body>
+</html>
