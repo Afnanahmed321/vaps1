@@ -54,10 +54,19 @@
       margin: 0;
       padding: 0;
       border: 0;
-      background: #10091c;
+      background: #071127;
+    }
+
+    .site-intro-edge-fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     .site-intro video {
+      position: relative;
       display: block;
       width: 100%;
       height: 100%;
@@ -109,6 +118,7 @@
 <body>
 
 <dialog class="site-intro" id="site-intro" aria-label="VAPS School ERP anniversary intro">
+  <canvas class="site-intro-edge-fill" width="320" height="180" aria-hidden="true"></canvas>
   <video muted playsinline preload="none" aria-label="VAPS School ERP anniversary video"></video>
   <button type="button" class="site-intro-play" hidden>Play intro</button>
   <button type="button" class="site-intro-skip" autofocus>Skip intro</button>
@@ -118,11 +128,36 @@
     if (!dashboardLogin.playIntro) return;
     const intro = document.getElementById("site-intro");
     const video = intro.querySelector("video");
+    const edgeFill = intro.querySelector("canvas");
+    const edgeContext = edgeFill.getContext("2d");
     const playButton = intro.querySelector(".site-intro-play");
 
     let playbackTimeout;
+    let edgeFrame;
+    function paintVideoEdges() {
+      if (!edgeContext || !intro.open) return;
+
+      // Extend the outermost pixels of the current frame into the letterbox area.
+      const { width, height } = edgeFill;
+      const { videoWidth, videoHeight } = video;
+      const videoRatio = videoWidth / videoHeight;
+      const viewportRatio = intro.clientWidth / intro.clientHeight;
+      edgeContext.clearRect(0, 0, width, height);
+      if (viewportRatio > videoRatio) {
+        const side = Math.ceil(width * (1 - videoRatio / viewportRatio) / 2);
+        edgeContext.drawImage(video, 0, 0, 1, videoHeight, 0, 0, side, height);
+        edgeContext.drawImage(video, videoWidth - 1, 0, 1, videoHeight, width - side, 0, side, height);
+      } else if (viewportRatio < videoRatio) {
+        const band = Math.ceil(height * (1 - viewportRatio / videoRatio) / 2);
+        edgeContext.drawImage(video, 0, 0, videoWidth, 1, 0, 0, width, band);
+        edgeContext.drawImage(video, 0, videoHeight - 1, videoWidth, 1, 0, height - band, width, band);
+      }
+      edgeFrame = video.requestVideoFrameCallback(paintVideoEdges);
+    }
+
     function closeIntro() {
       clearTimeout(playbackTimeout);
+      if (edgeFrame !== undefined) video.cancelVideoFrameCallback(edgeFrame);
       video.pause();
       if (intro.open) intro.close();
     }
@@ -160,7 +195,10 @@
 
     intro.showModal();
     video.muted = true;
-    video.src = "../../assets/video/VAPS%20School%20ERP%20%C2%B7%20Anniversary%20splash%20-%203.mp4";
+    if (edgeContext && video.requestVideoFrameCallback) {
+      edgeFrame = video.requestVideoFrameCallback(paintVideoEdges);
+    }
+    video.src = "../../assets/video/VAPS%20School%20ERP%20%C2%B7%20Anniversary%20splash%20-%205.mp4";
     playIntro();
   })();
 </script>
