@@ -21,22 +21,60 @@
     try { return app.read(key) ?? fallback; } catch { return fallback; }
   };
 
+  const progress = '<span class="applications-preview-progress"><span></span><span></span><span></span><span></span><span></span></span>';
   const home = el("section", undefined, "applications-home");
   home.innerHTML = `
-    <header><h1 tabindex="-1">Applications</h1><p>Choose how you want to build your student report.</p></header>
     <div class="applications-choices">
-      <a class="applications-choice" href="#register-form" aria-labelledby="manual-entry-title manual-entry-action" aria-describedby="manual-entry-copy">
-        <span class="applications-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span>
-        <h2 id="manual-entry-title">Manual Entry</h2><p id="manual-entry-copy">Configure filters, fields, and layout in the step-by-step report builder.</p>
-        <span class="applications-action" id="manual-entry-action">Start Manual Entry <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-      </a>
-      <a class="applications-choice" href="#guided-report" aria-labelledby="ai-entry-title ai-entry-action" aria-describedby="ai-entry-copy">
-        <span class="applications-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
-        <h2 id="ai-entry-title">Using AI</h2><p id="ai-entry-copy">Answer a few questions and build your report with AI.</p>
-        <span class="applications-action" id="ai-entry-action">Start with AI <i data-lucide="arrow-right" aria-hidden="true"></i></span>
-      </a>
+      <article class="applications-choice" aria-labelledby="manual-entry-title">
+        <div class="applications-choice-heading">
+          <span class="applications-number" aria-hidden="true">1</span>
+          <div><h2 id="manual-entry-title">Manual Entry</h2><p>Configure your report step by step.</p></div>
+        </div>
+        <div class="applications-preview applications-preview-manual">
+          <video src="../../assets/video/manual%20video.mp4" muted playsinline preload="metadata" aria-label="Manual Entry walkthrough"></video>
+          <button type="button" class="applications-video-toggle" aria-label="Play video">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <a class="applications-action" href="#register-form">Start Manual Entry <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <span class="applications-or" aria-hidden="true">OR</span>
+      <article class="applications-choice" aria-labelledby="ai-entry-title">
+        <div class="applications-choice-heading">
+          <span class="applications-number" aria-hidden="true">2</span>
+          <div><h2 id="ai-entry-title">Using AI</h2><p>Build your report by answering a few questions.</p></div>
+        </div>
+        <div class="applications-preview applications-preview-ai" aria-hidden="true">
+          <div class="applications-preview-top"><h3>AI Report Builder</h3><span>Step 2 of 5</span></div>
+          ${progress}
+          <div class="applications-preview-chat">
+            <span class="applications-icon"><i data-lucide="sparkles"></i></span>
+            <span>Which classes and sections<br> should I include?</span>
+          </div>
+          <div class="applications-preview-reply">Class I, Section A</div>
+          <div class="applications-preview-compose">Type your answer... <span><i data-lucide="send"></i></span></div>
+        </div>
+        <a class="applications-action" href="#guided-report">Start with AI <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </article>
     </div>`;
   form.before(home);
+  const manualVideo = home.querySelector(".applications-preview-manual video");
+  const videoToggle = home.querySelector(".applications-video-toggle");
+  function playManualVideo() {
+    manualVideo.muted = true;
+    manualVideo.play().catch(() => {});
+  }
+  videoToggle.addEventListener("click", () => {
+    if (manualVideo.paused || manualVideo.ended) playManualVideo();
+    else manualVideo.pause();
+  });
+  for (const event of ["play", "pause", "ended"]) {
+    manualVideo.addEventListener(event, () => {
+      const playing = !manualVideo.paused && !manualVideo.ended;
+      videoToggle.toggleAttribute("data-playing", playing);
+      videoToggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+    });
+  }
 
   const dialog = el("dialog", undefined, "register-dialog reports-dialog");
   dialog.innerHTML = '<h3></h3><div class="reports-dialog-body"></div><div class="register-dialog-actions"><button type="button" class="btn">Close</button></div>';
@@ -74,13 +112,15 @@
     const hash = location.hash;
     view = hash === "#register-form" ? "manual" : hash === "#guided-report" ? "guided" : "home";
     home.hidden = view !== "home";
+    if (view === "home" && previous !== "home") playManualVideo();
+    else if (view !== "home") manualVideo.pause();
     form.hidden = view !== "manual";
     if (view === "manual") {
       if (manual) app.load(manual);
       app.goToStep(1);
       get("academic-year").focus();
     } else if (view === "home") {
-      if (previous) home.querySelector("h1").focus();
+      if (previous) home.querySelector(".applications-action")?.focus();
     } else if (app.ready() && !manual) {
       manual = app.snapshot();
     }
