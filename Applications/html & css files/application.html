@@ -411,7 +411,6 @@
           </div>
           <div class="register-preview-tools">
             <input id="preview-find" type="search" placeholder="Find in report" aria-label="Find in report" autocomplete="off">
-            <label>Records per page <select id="preview-size"><option>10</option><option selected>25</option><option>50</option><option value="0">All</option></select></label>
             <label><input id="preview-mask" type="checkbox"> Mask contact details</label>
             <button class="btn" type="button" id="copy-setup"><i data-lucide="copy" aria-hidden="true"></i> Copy Report Setup</button>
             <span class="register-preview-pager">
@@ -433,6 +432,14 @@
               <p id="preview-filters"></p>
             </div>
             <div id="preview-table" tabindex="0" role="region" aria-label="Report records"></div>
+            <div class="register-preview-bottom-controls">
+              <label class="register-preview-size">Records per page <select id="preview-size"><option>10</option><option selected>25</option><option>50</option><option value="0">All</option></select></label>
+              <nav class="register-preview-pager" aria-label="Report pages">
+                <button class="btn" type="button" id="preview-prev">Previous</button>
+                <span id="preview-page" role="status"></span>
+                <button class="btn" type="button" id="preview-next">Next</button>
+              </nav>
+            </div>
             <p id="preview-signatory"></p>
           </div>
           <p id="export-message" role="status"></p>

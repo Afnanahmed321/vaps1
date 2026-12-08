@@ -77,9 +77,16 @@
           <span class="profile-trigger-copy"><strong>TBHSADMIN</strong><small>Admin</small></span>
           <i data-lucide="chevron-down" aria-hidden="true"></i>
         </button>
-        <div class="profile-dropdown" id="profile-dropdown" role="menu" aria-label="Identity profile">
-          <section class="profile-identity"><span>IDENTITY PROFILE</span><strong>TBHSADMIN</strong><p>student@gmail.com</p><b>ADMIN</b></section>
-          <button class="profile-signout" type="button" role="menuitem">Sign out <i data-lucide="log-out" aria-hidden="true"></i></button>
+        <div class="profile-dropdown" id="profile-dropdown" role="region" aria-label="Profile and dashboard view">
+          <section class="profile-identity"><span>IDENTITY PROFILE</span><strong>TBHSADMIN</strong><p>student@gmail.com</p><b id="dashboard-view-badge">ADMIN</b></section>
+          <fieldset class="dashboard-role-switcher">
+            <legend>Dashboard view</legend>
+            <label><input type="radio" name="dashboard-role" value="admin"><span>Admin</span></label>
+            <label><input type="radio" name="dashboard-role" value="principal"><span>Principal</span></label>
+            <label><input type="radio" name="dashboard-role" value="teacher"><span>Teacher</span></label>
+            <label><input type="radio" name="dashboard-role" value="accountant"><span>Accountant</span></label>
+          </fieldset>
+          <button class="profile-signout" type="button">Sign out <i data-lucide="log-out" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>`;
@@ -255,5 +262,31 @@
   });
   document.addEventListener("pointerdown", (event) => {
     if (!profileMenu.contains(event.target)) setProfileOpen(false);
+  });
+
+  const roleSwitcher = profileMenu.querySelector(".dashboard-role-switcher");
+  const roleOptions = [...roleSwitcher.querySelectorAll('input[name="dashboard-role"]')];
+  const viewLabel = profileTrigger.querySelector(".profile-trigger-copy small");
+  const viewBadge = profileMenu.querySelector("#dashboard-view-badge");
+  const roleStorageKey = "vaps-dashboard-role";
+  const applyRole = (value) => {
+    const selected = roleOptions.find((role) => role.value === value) || roleOptions[0];
+    selected.checked = true;
+    const label = selected.labels[0].textContent.trim();
+    viewLabel.textContent = label;
+    viewBadge.textContent = label.toUpperCase();
+  };
+  let savedRole;
+  try { savedRole = localStorage.getItem(roleStorageKey); } catch {}
+  applyRole(savedRole || "admin");
+  roleSwitcher.addEventListener("change", (event) => {
+    if (!roleOptions.includes(event.target)) return;
+    applyRole(event.target.value);
+    try { localStorage.setItem(roleStorageKey, event.target.value); } catch {}
+  });
+  profileMenu.querySelector(".profile-signout").addEventListener("click", () => {
+    try { sessionStorage.removeItem("vaps-dashboard-name"); } catch {}
+    const loginUrl = new URL("login-page/D3.html", currentScript.src);
+    location.assign(loginUrl.href);
   });
 })();

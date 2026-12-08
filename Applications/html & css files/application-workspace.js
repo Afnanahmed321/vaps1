@@ -35,7 +35,7 @@
           <div><h2 id="manual-entry-title">Manual Entry</h2><p>Configure your report step by step.</p></div>
         </div>
         <div class="applications-preview applications-preview-manual">
-          <video src="../../assets/video/manual%20video.mp4" muted playsinline preload="metadata" aria-label="Manual Entry walkthrough"></video>
+          <video src="../../assets/video/manual.mp4" muted playsinline autoplay loop preload="auto" aria-label="Manual Entry walkthrough"></video>
           <button type="button" class="applications-video-toggle" aria-label="Play video">
             <span aria-hidden="true"></span>
           </button>
@@ -49,21 +49,18 @@
           <div><h2 id="ai-entry-title">Using AI</h2><p>Build your report by answering a few questions.</p></div>
         </div>
         <div class="applications-preview applications-preview-ai" aria-hidden="true">
-          <div class="applications-preview-top"><h3>AI Report Builder</h3><span>Step 2 of 5</span></div>
-          ${progress}
-          <div class="applications-preview-chat">
-            <span class="applications-icon"><i data-lucide="sparkles"></i></span>
-            <span>Which classes and sections<br> should I include?</span>
-          </div>
-          <div class="applications-preview-reply">Class I, Section A</div>
-          <div class="applications-preview-compose">Type your answer... <span><i data-lucide="send"></i></span></div>
+          <video src="../../assets/video/AI.mp4" muted playsinline autoplay loop preload="auto" aria-label="AI report builder walkthrough"></video>
         </div>
         <a class="applications-action" href="#guided-report">Start with AI <i data-lucide="arrow-right" aria-hidden="true"></i></a>
       </article>
     </div>`;
   form.before(home);
   const manualVideo = home.querySelector(".applications-preview-manual video");
+  const aiVideo = home.querySelector(".applications-preview-ai video");
   const videoToggle = home.querySelector(".applications-video-toggle");
+  aiVideo.defaultPlaybackRate = 1.3;
+  aiVideo.playbackRate = 1.3;
+  aiVideo.addEventListener("loadedmetadata", () => { aiVideo.playbackRate = 1.3; });
   function playManualVideo() {
     manualVideo.muted = true;
     manualVideo.play().catch(() => {});

@@ -2151,7 +2151,7 @@ button { cursor:pointer; }
 .register-report-heading { min-width: 0; overflow-wrap: anywhere; text-align: center; }
 #preview-title { margin: 0; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -.025em; }
 #preview-title:focus { outline: none; }
-#preview-meta, #preview-filters { display: inline-flex; align-items: center; min-height: 30px; margin: 0; padding: 5px 11px; border: 1px solid #eee4f6; border-radius: 999px; background: #f8f3fc; color: #55347d; font-size: 12.5px; }
+#preview-meta, #preview-filters { display: inline-flex; align-items: center; min-height: 32px; margin: 0; padding: 5px 12px; border: 1px solid #eee4f6; border-radius: 999px; background: #f8f3fc; color: #55347d; font-size: 14px; }
 #preview-filters { background: #fff3e3; color: #8a5123; }
 .report-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; }
 #register-preview #preview-table { border-radius: 12px; }

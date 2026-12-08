@@ -470,7 +470,32 @@
     completed.add(4);
     phase = 6;
     templateMode = "";
-    say(`Your report is ready to preview.\n${summaries().slice(0, 4).join("\n")}${outcome ? `\n${outcome}` : ""}`);
+    const [filters, classes, fields, layout] = summaries();
+    const card = app.element("article");
+    card.className = "guided-message guided-assistant guided-completion";
+    const speaker = app.element("span", "Report assistant");
+    speaker.className = "guided-speaker";
+    const heading = app.element("h3", "Your report is ready to preview");
+    const grid = app.element("div");
+    grid.className = "guided-completion-grid";
+    for (const [label, value, wide] of [
+      ["Filters", filters, false],
+      ["Classes and matching students", classes, true],
+      ["Report fields", fields, true],
+      ["Page and sorting", layout, true]
+    ]) {
+      const item = app.element("div");
+      item.className = `guided-completion-item${wide ? " is-wide" : ""}`;
+      item.append(app.element("span", label), app.element("p", value));
+      grid.append(item);
+    }
+    card.append(speaker, heading, grid);
+    if (outcome && outcome !== "Preview now") {
+      const status = app.element("p", outcome);
+      status.className = "guided-completion-status";
+      card.append(status);
+    }
+    log.append(card);
     if (!app.count()) say("No students match these settings. Edit the filters or classes to broaden the report.");
   }
 

@@ -898,6 +898,43 @@
 .profile-signout:focus-visible { outline: 2px solid #9d6b20; outline-offset: -2px; }
 .profile-signout svg { width: 15px; height: 15px; color: #8c5d18; }
 
+.dashboard-role-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+  margin: 9px 0 5px;
+  padding: 5px;
+  border: 1px solid #e1e2e0;
+  border-radius: 12px;
+  background: #f7f7f6;
+}
+.dashboard-role-switcher legend { padding: 0 5px; color: #536172; font-size: 13px; font-weight: 600; }
+.dashboard-role-switcher label { position: relative; min-width: 0; }
+.dashboard-role-switcher input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
+.dashboard-role-switcher label span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #445368;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dashboard-role-switcher label span::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--role-dot, currentColor); }
+.dashboard-role-switcher input[value="admin"] + span { --role-dot: #b74310; }
+.dashboard-role-switcher input[value="principal"] + span { --role-dot: #244762; }
+.dashboard-role-switcher input[value="teacher"] + span { --role-dot: #28754e; }
+.dashboard-role-switcher input[value="accountant"] + span { --role-dot: #69517f; }
+.dashboard-role-switcher input:checked + span::before { background: currentColor; }
+.dashboard-role-switcher input:not(:checked) + span:hover { border-color: #d8c298; background: #fff; }
+.dashboard-role-switcher input:checked + span { border-color: #c3a16b; color: #fff9ed; background: #193e5d; }
+.dashboard-role-switcher input:focus-visible + span { outline: 2px solid #b88d47; outline-offset: 2px; }
+
 @media (max-width: 700px) {
   .intelligent-apps-menu { width: min(250px, calc(100vw - 28px)); }
 }
