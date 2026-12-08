@@ -35,11 +35,14 @@
     ["guardianMobile", "Guardian phone"], ["mobile", "Contact number"], ["email", "Email"],
     ["emergencyContact", "Emergency contact"], ["residential", "Residential address"],
     ["permanent", "Permanent address"], ["city", "City"], ["state", "State"], ["country", "Country"],
-    ["postalCode", "Postal code"]
+    ["postalCode", "Postal code"],
+    ["preferredContact", "Preferred contact"], ["relationship", "Relationship to student"],
+    ["previousClass", "Previous class / section"], ["reportAge", "Age as of report date"]
   ]);
   const settings = ["academic-year", "status", "student-query", "gender", "category", "admit-from", "admit-to",
-    "leave-from", "leave-to", "logic", "sort", "order", "group", "layout", "school", "report-title",
-    "report-date", "signatory", "show-logo"];
+    "leave-from", "leave-to", "logic", "transport-route", "missing-details", "sort", "order", "group", "layout", "school", "report-title",
+    "report-date", "signatory", "show-logo", "paper", "repeat-headings", "page-numbers", "subtotals", "fit-columns"];
+  const toggleSettings = ["show-logo", "repeat-headings", "page-numbers", "subtotals", "fit-columns"];
   const groups = { classes: new Set(), sections: new Set(), fields: new Set() };
   const config = new Map();
   const custom = new Map();
@@ -65,8 +68,15 @@
   const wizardNames = ["Search and filters", "Classes and sections", "Report fields", "Layout", "Templates"];
   let activeWizardStep = 1;
   const leavingDate = (record) => record.leavingDate || record.withdrawalDate || record.transferDate;
+  const ageOn = (record) => {
+    const born = new Date(record.birthDate || "");
+    const on = new Date(get("report-date").value || Date.now());
+    if (Number.isNaN(born.getTime())) return "";
+    const before = on.getMonth() < born.getMonth() || (on.getMonth() === born.getMonth() && on.getDate() < born.getDate());
+    return on.getFullYear() - born.getFullYear() - (before ? 1 : 0);
+  };
   const valueFor = (record, key) => ({
-    name: studentName, status, leavingDate
+    name: studentName, status, leavingDate, reportAge: ageOn
   }[key]?.(record) ?? record[key] ?? "");
   const yearKey = (year) => String(year ?? "").replace(/[\s–—]/g, (char) => char.trim() ? "-" : "");
   const displayYear = (year) => year.replace("-", " – ");
@@ -86,9 +96,9 @@
   const stageLabels = { pre: "Pre-primary", primary: "Primary", middle: "Middle", high: "High", senior: "Senior", other: "Class" };
   const fieldGroups = [
     ["Student identity", ["name", "admissionNo", "registrationNo", "firstName", "middleName", "lastName", "photo"]],
-    ["Academic", ["className", "section", "rollNo", "status", "admissionDate", "leavingDate", "studentCategory", "house", "transport", "previousSchool"]],
-    ["Personal", ["gender", "birthDate", "bloodGroup"]],
-    ["Parents and guardian", ["father", "fatherMobile", "mother", "motherMobile", "motherEmail", "guardian", "guardianMobile"]],
+    ["Academic", ["className", "section", "previousClass", "rollNo", "status", "admissionDate", "leavingDate", "studentCategory", "house", "transport", "previousSchool"]],
+    ["Personal", ["gender", "birthDate", "reportAge", "bloodGroup"]],
+    ["Parents and guardian", ["father", "fatherMobile", "mother", "motherMobile", "motherEmail", "guardian", "guardianMobile", "relationship", "preferredContact"]],
     ["Contact and address", ["mobile", "email", "emergencyContact", "residential", "permanent", "city", "state", "country", "postalCode"]]
   ];
   const fieldGroupIcons = {
@@ -113,8 +123,8 @@
   /* ---------- Roles and permissions (Screen 10) ---------- */
   const roleKey = "vaps-dashboard-role";
   const roleNames = { admin: "Admin", principal: "Principal", teacher: "Teacher", accountant: "Accountant" };
-  const contactFields = ["fatherMobile", "motherMobile", "motherEmail", "guardianMobile", "mobile", "email", "emergencyContact", "residential", "permanent", "postalCode"];
-  const personalFields = ["birthDate", "bloodGroup", "photo", "studentCategory"];
+  const contactFields = ["fatherMobile", "motherMobile", "motherEmail", "guardianMobile", "mobile", "email", "emergencyContact", "residential", "permanent", "postalCode", "preferredContact"];
+  const personalFields = ["birthDate", "reportAge", "bloodGroup", "photo", "studentCategory"];
   const allExports = ["xlsx", "csv", "pdf", "print"];
   const policies = {
     admin: { blocked: [], exports: allExports, share: true, schedule: true, deleteTemplates: true, activeOnly: false },
@@ -231,10 +241,18 @@
           city: sameAddress ? city : pick(["Mysuru", "Mangaluru", "Hubballi", "Chennai", "Hyderabad"]),
           state: "Karnataka",
           country: "India",
-          postalCode: `5600${pad(1 + Math.floor(random() * 98))}`
+          postalCode: `5600${pad(1 + Math.floor(random() * 98))}`,
+          relationship: "Father",
+          preferredContact: serial % 3 ? "Father’s phone" : "Mother’s phone",
+          previousClass: joinedYear < startYear && classIndex > 0 ? `${demoClassNames[classIndex - 1]} – ${section}` : ""
         });
       });
     }));
+    result.forEach((record) => {
+      if (record.serial % 29 === 0) record.guardianMobile = "";
+      if (record.serial % 41 === 0) record.rollNo = "";
+    });
+    if (result.length > 60) result[57].admissionNo = result[56].admissionNo;
     return result;
   }
 
@@ -338,8 +356,19 @@
         match: (record) => within(valueFor(record, key), from, through)
       });
     }
+    const route = control("transport-route");
+    if (route) tests.push({ label: `Transport ${route}`, match: (record) => record.transport === route });
+    const gap = control("missing-details");
+    if (gap) tests.push({ label: `Missing ${missingChecks[gap][0]}`, match: missingChecks[gap][1] });
     return tests;
   }
+
+  const missingChecks = {
+    guardian: ["guardian contact", (record) => !record.guardian || !record.guardianMobile],
+    roll: ["roll number", (record) => !record.rollNo],
+    birth: ["date of birth", (record) => !record.birthDate],
+    photo: ["photograph", (record) => !record.photo]
+  };
 
   function choiceItem(group, key, label, count, index, isNew) {
     const item = element("label");
@@ -374,21 +403,9 @@
       item.title = `Class ${key} · ${count} ${count === 1 ? "student" : "students"}`;
       item.append(input, badge, copy, tick);
     } else if (group === "sections") {
-      const section = key;
-      item.classList.add("register-section-option");
-      item.dataset.letter = String(section).charCodeAt(0) % 4;
-      const noClass = !groups.classes.size;
-      if (noClass) {
-        input.disabled = true;
-        item.classList.add("is-waiting");
-      }
-      const badge = element("span", section);
-      badge.className = "choice-badge";
-      const copy = element("span");
-      copy.className = "choice-copy";
-      copy.append(element("strong", `Section ${section}`), element("small", noClass ? "—" : `${count} ${count === 1 ? "student" : "students"}`));
-      item.title = noClass ? "Pick a class first" : `Section ${section} in the selected classes · ${count} ${count === 1 ? "student" : "students"}`;
-      item.append(input, badge, copy, tick);
+      item.classList.add("register-section-chip");
+      item.title = `Class ${label} · ${count} ${count === 1 ? "student" : "students"}`;
+      item.append(input, element("b", key.split("|")[1]), element("small", String(count)));
     } else {
       const copy = element("span", label);
       if (!item.title) item.title = label;
@@ -484,6 +501,20 @@
         section.append(heading, grid);
         fragment.append(section);
       }
+    } else if (group === "sections") {
+      for (const name of [...groups.classes].sort(compareClass)) {
+        const row = element("div");
+        row.className = "register-class-sections-row";
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", `Sections of Class ${name}`);
+        row.append(element("strong", `Class ${name}`));
+        for (const [key, label, count] of choices.sections.filter(([key]) => key.split("|")[0] === name)) {
+          next.add(key);
+          row.append(choiceItem(group, key, label, count, visibleCount++, animateNew && !previous.has(key)));
+        }
+        fragment.append(row);
+      }
+      list.classList.toggle("is-dense", groups.classes.size > 5);
     } else {
       for (const [key, label, count] of choices[group]) {
         next.add(key);
@@ -498,14 +529,6 @@
       const empty = element("p", message);
       empty.className = "register-choice-empty";
       fragment.append(empty);
-
-      if (group === "sections" && !groups.classes.size) {
-        const catalog = element("ul");
-        catalog.className = "register-section-catalog";
-        catalog.setAttribute("aria-label", "Available sections");
-        catalog.append(...registerSections.map((name) => element("li", `Section ${name}`)));
-        fragment.append(catalog);
-      }
     }
     if (group === "sections") {
       form.querySelector('[data-all="sections"]').disabled = !groups.classes.size;
@@ -539,6 +562,7 @@
     for (const [id, key] of [["gender", "gender"], ["category", "studentCategory"]]) {
       populate(id, [...new Set(yearRecords.map((record) => record[key]).filter(Boolean))].sort(collator.compare));
     }
+    populate("transport-route", [...new Set(yearRecords.map((record) => record.transport).filter(Boolean))].sort(collator.compare));
     const tests = filterTests();
     const classCounts = new Map();
     const sectionCounts = new Map();
@@ -552,18 +576,26 @@
       classCounts.set(record.className, (classCounts.get(record.className) || 0) + 1);
       if (groups.classes.has(record.className)) {
         matching.push(record);
-        const letter = normalizeSection(record.section);
-        sectionCounts.set(letter, (sectionCounts.get(letter) || 0) + 1);
+        const key = `${record.className}|${normalizeSection(record.section)}`;
+        sectionCounts.set(key, (sectionCounts.get(key) || 0) + 1);
       }
     }
+    const sectionsFor = (name) => [...new Set([
+      ...registerSections,
+      ...yearRecords.filter((record) => record.className === name).map((record) => normalizeSection(record.section)).filter(Boolean)
+    ])];
     for (const key of groups.sections) {
-      if (!registerSections.includes(key)) groups.sections.delete(key);
+      const [name, letter] = key.split("|");
+      if (!groups.classes.has(name) || !sectionsFor(name).includes(letter)) groups.sections.delete(key);
     }
-    rows = groups.sections.size ? matching.filter((record) => groups.sections.has(normalizeSection(record.section))) : matching;
+    const limited = new Set([...groups.sections].map((key) => key.split("|")[0]));
+    rows = matching.filter((record) => !limited.has(record.className) ||
+      groups.sections.has(`${record.className}|${normalizeSection(record.section)}`));
     if (get("register-sidebar-year")) get("register-sidebar-year").textContent = year ? displayYear(year) : ready ? "Select a year" : "Loading…";
     choices = {
       classes: classNames.map((name) => [name, name, classCounts.get(name) || 0]),
-      sections: registerSections.map((letter) => [letter, `Section ${letter}`, sectionCounts.get(letter) || 0]),
+      sections: [...groups.classes].sort(compareClass).flatMap((name) => sectionsFor(name).map((letter) =>
+        [`${name}|${letter}`, `${name}–${letter}`, sectionCounts.get(`${name}|${letter}`) || 0])),
       fields: [...Object.keys(defaults), ...custom.keys()].map((key) => [key, fieldLabel(key)])
     };
     for (const key of Object.keys(choices)) renderChoices(key);
@@ -577,28 +609,34 @@
     }
     renderFilterChips();
     renderCustomList();
+    document.dispatchEvent(new CustomEvent("register:refresh"));
   }
 
   /* Plain-language summary under Classes & sections */
+  function sectionLabels() {
+    return choices.sections.filter(([key]) => groups.sections.has(key)).map(([, label]) => label);
+  }
+
   function renderSelectionSummary() {
     const box = get("cs-summary");
     if (!box) return;
     const classes = [...groups.classes];
-    const picked = registerSections.filter((letter) => groups.sections.has(letter));
+    const picked = sectionLabels();
     box.dataset.state = classes.length ? "ready" : "empty";
     if (!classes.length) {
       box.querySelector("span").textContent = "Select at least one class to continue.";
       return;
     }
     const classText = classes.length <= 3 ? classes.map((name) => `Class ${name}`).join(", ") : `${classes.length} classes`;
-    const sectionText = picked.length && picked.length < registerSections.length ? `${picked.length === 1 ? "Section" : "Sections"} ${picked.join(", ")}` : "all sections";
+    const sectionText = !picked.length ? "all sections" : picked.length <= 6 ? picked.join(", ") : `${picked.length} chosen sections`;
     const total = ready ? `${rows.length.toLocaleString()} ${rows.length === 1 ? "student" : "students"}` : "Students";
     box.querySelector("span").textContent = `${total} from ${classText} · ${sectionText}`;
   }
 
   /* ---------- Search and filter chips (Screen 4) ---------- */
   const filterControls = [["student-query", "Search"], ["status", "Status"], ["gender", "Gender"], ["category", "Category"],
-    ["admit-from", "Admitted from"], ["admit-to", "Admitted to"], ["leave-from", "Left from"], ["leave-to", "Left to"]];
+    ["admit-from", "Admitted from"], ["admit-to", "Admitted to"], ["leave-from", "Left from"], ["leave-to", "Left to"],
+    ["transport-route", "Transport"], ["missing-details", "Missing"]];
 
   function renderFilterChips() {
     const active = filterControls.filter(([id]) => control(id).trim());
@@ -616,7 +654,7 @@
       button.type = "button";
       button.dataset.clearFilter = id;
       button.setAttribute("aria-label", `Remove filter ${label}: ${control(id)}`);
-      button.append(element("span", `${label}: `), element("strong", id === "student-query" ? `“${control(id).trim()}”` : control(id)), element("b", "×"));
+      button.append(element("span", `${label}: `), element("strong", id === "student-query" ? `“${control(id).trim()}”` : id === "missing-details" ? missingChecks[control(id)][0] : control(id)), element("b", "×"));
       chip.append(button);
       items.push(chip);
     });
@@ -759,16 +797,16 @@
     updateReportPages("columns");
   }
 
-  function wizardStepIssue() {
-    if (activeWizardStep === 1) {
+  function wizardStepIssue(step = activeWizardStep) {
+    if (step === 1) {
       if (!ready) return "Student records are still loading. Please wait a moment and try again.";
       if (!control("academic-year")) return "Choose an academic year to continue.";
       if (["admit", "leave"].some((id) => control(id + "-from") && control(id + "-to") && control(id + "-from") > control(id + "-to"))) {
         return "Each date range must end on or after its start date.";
       }
     }
-    if (activeWizardStep === 2 && !groups.classes.size) return "Select at least one class to continue.";
-    if (activeWizardStep === 3 && ![...groups.fields].some((key) => !column(key).hidden)) {
+    if (step === 2 && !groups.classes.size) return "Select at least one class to continue.";
+    if (step === 3 && ![...groups.fields].some((key) => !column(key).hidden)) {
       return "Select at least one visible report field to continue.";
     }
     return "";
@@ -896,7 +934,7 @@
       const property = target.dataset.column;
       column(target.closest("[data-field]").dataset.field)[property] = property === "hidden" ? target.checked : target.value;
     }
-    if (settings.slice(0, 10).includes(target.id) || target.name === "category" || group) refresh();
+    if (settings.slice(0, 12).includes(target.id) || target.name === "category" || group) refresh();
   });
 
   let searchTimer;
@@ -937,7 +975,7 @@
 
   function snapshot() {
     return {
-      settings: Object.fromEntries(settings.map((id) => [id, id === "show-logo" ? get(id).checked : control(id)])),
+      settings: Object.fromEntries(settings.map((id) => [id, toggleSettings.includes(id) ? get(id).checked : control(id)])),
       groups: Object.fromEntries(Object.entries(groups).map(([key, set]) => [key, [...set]])),
       columns: [...config],
       custom: [...custom].map(([key, { label, value }]) => [key, { label, value }])
@@ -950,13 +988,17 @@
     for (const [key, field] of data.custom) custom.set(key, createCustom(field.label, field.value));
     for (const [key, entry] of data.columns) config.set(key, entry);
     for (const key of Object.keys(groups)) groups[key] = new Set(data.groups[key]);
-    groups.sections = new Set(data.groups.sections.map((key) => normalizeSection(String(key).startsWith("[") ? JSON.parse(key)[1] : key)));
+    groups.sections = new Set(data.groups.sections.flatMap((key) => {
+      if (String(key).includes("|") && !String(key).startsWith("[")) return [key];
+      if (String(key).startsWith("[")) { const [name, letter] = JSON.parse(key); return [`${name}|${normalizeSection(letter)}`]; }
+      return data.groups.classes.map((name) => `${name}|${normalizeSection(key)}`);
+    }));
     groups.fields = new Set([...groups.fields].filter(fieldLabel));
     get("academic-year").value = data.settings["academic-year"];
     refresh();
     for (const id of settings) {
-      if (id === "show-logo") get(id).checked = data.settings[id];
-      else setControlValue(id, data.settings[id]);
+      if (toggleSettings.includes(id)) get(id).checked = data.settings[id] ?? get(id).defaultChecked;
+      else if (data.settings[id] !== undefined) setControlValue(id, data.settings[id]);
     }
     for (const key of [...groups.fields]) if (isBlocked(key)) groups.fields.delete(key);
     refresh();
@@ -977,11 +1019,11 @@
     policy().share || !template.owner || template.owner === role || template.shared?.includes(role));
 
   function refreshTemplates() {
-    const templates = visibleTemplates(read("templates"));
+    const templates = visibleTemplates(read("templates")).sort((a, b) => Boolean(b.favourite) - Boolean(a.favourite));
     populate("templates", templates.map(({ id }) => id), (id) => {
       const template = templates.find((item) => item.id === id);
       const tags = [template.shared?.length ? "shared" : "", template.schedule?.on ? template.schedule.frequency.toLowerCase() : ""].filter(Boolean);
-      return template.name + (tags.length ? ` (${tags.join(", ")})` : "");
+      return (template.favourite ? "★ " : "") + template.name + (tags.length ? ` (${tags.join(", ")})` : "");
     });
   }
 
@@ -1035,10 +1077,9 @@
         if (action !== "save" && index === -1) return message("Select a saved template first.", "error");
         if (action === "load") {
           const data = templates[index].data;
-          if (data.groups.sections.some((key) => !registerSections.includes(normalizeSection(String(key).startsWith("[") ? JSON.parse(key)[1] : key)))) {
-            return message("This template includes sections outside A, B and C. Select the supported sections and update the template.", "error");
-          }
           load(data);
+          templates[index].lastUsed = new Date().toISOString();
+          write("templates", templates);
           history("Template loaded", templates[index].name);
           return message(`Template “${templates[index].name}” loaded.`, "success");
         }
@@ -1081,7 +1122,9 @@
           owner: action === "save" ? role : previous.owner || role,
           shared: policy().share ? shareSettings() : previous?.shared || [],
           schedule: policy().schedule ? schedule : previous?.schedule || { on: false },
-          updatedAt: new Date().toISOString()
+          updatedAt: new Date().toISOString(),
+          favourite: action === "save" ? false : previous.favourite,
+          lastUsed: action === "save" ? "" : previous.lastUsed
         };
         if (action === "save") templates.push(entry);
         else templates.splice(index, 1, entry);
@@ -1090,7 +1133,8 @@
         get("templates").value = entry.id;
         const extras = [entry.shared.length ? `shared with ${entry.shared.length}` : "", entry.schedule.on ? `${entry.schedule.frequency.toLowerCase()} email` : ""].filter(Boolean).join(", ");
         history(action === "save" ? "Template saved" : previous.name === name ? "Template updated" : "Template renamed", name + (extras ? ` · ${extras}` : ""));
-        return message(`Template “${name}” ${action === "save" ? "saved" : "updated"}.`, "success");
+        message(`Template “${name}” ${action === "save" ? "saved" : "updated"}.`, "success");
+        return entry;
       } catch {
         message("The template action could not be completed.", "error");
       }
@@ -1186,8 +1230,17 @@
     }
     let body = table.createTBody();
     let previousGroup;
+    const subtotal = (name) => {
+      const total = report.rows.filter((item) => item.group === name).length;
+      const cell = element("td", `Subtotal: ${total} ${total === 1 ? "student" : "students"}`);
+      cell.colSpan = data.fields.length;
+      const row = body.insertRow();
+      row.className = "register-subtotal";
+      row.append(cell);
+    };
     for (const { group, values } of data.rows) {
       if (data.group && group !== previousGroup) {
+        if (data.subtotals && previousGroup !== undefined) subtotal(previousGroup);
         if (previousGroup !== undefined) body = table.createTBody();
         const label = element("th", group || "Unspecified");
         label.colSpan = data.fields.length;
@@ -1216,6 +1269,9 @@
         } else cell.textContent = value;
       });
     }
+    if (data.subtotals && data.group && previousGroup !== undefined && data.last) subtotal(previousGroup);
+    table.classList.toggle("is-fitted", data.fit);
+    table.classList.toggle("no-repeat", !data.repeat);
     if (data.count) return get("preview-table").replaceChildren(table);
     const empty = element("div");
     empty.className = "register-empty";
@@ -1232,6 +1288,63 @@
     get("preview-table").replaceChildren(empty);
     window.lucide?.createIcons();
   }
+
+  /* ---------- Preview tools: find, records per page, masked contact details ---------- */
+  let previewPage = 0;
+  const maskedFields = new Set(contactFields.filter((key) => key !== "preferredContact"));
+
+  function mask(key, value) {
+    const text = String(value ?? "");
+    if (!text || !maskedFields.has(key)) return value;
+    if (text.includes("@")) return `${text[0]}•••@${text.split("@")[1]}`;
+    return /^\+?[\d\s-]{6,}$/.test(text) ? `${text.slice(0, 2)}••••••${text.slice(-2)}` : "••••••";
+  }
+
+  const shownValues = (values) => get("preview-mask").checked
+    ? values.map((value, index) => mask(report.fields[index].key, value))
+    : values;
+
+  function renderPreview(everything = false) {
+    if (!report) return;
+    const query = everything ? "" : get("preview-find").value.trim().toLocaleLowerCase();
+    let shown = report.rows.map(({ group, values }) => ({ group, values: shownValues(values) }));
+    if (query) shown = shown.filter(({ values }) => values.some((value) => String(value).toLocaleLowerCase().includes(query)));
+    const size = everything ? 0 : Number(get("preview-size").value);
+    const pages = size ? Math.max(1, Math.ceil(shown.length / size)) : 1;
+    previewPage = Math.min(Math.max(0, previewPage), pages - 1);
+    const slice = size ? shown.slice(previewPage * size, (previewPage + 1) * size) : shown;
+    releasePhotos();
+    const last = !query && previewPage === pages - 1;
+    renderTable({ ...report, rows: slice, count: report.count, last, subtotals: report.subtotals && !query });
+    if (query && !slice.length) {
+      const empty = element("p", "No records contain that text.");
+      empty.className = "register-choice-empty";
+      get("preview-table").replaceChildren(empty);
+    }
+    get("preview-page").textContent = query ? `${shown.length} found · page ${previewPage + 1} of ${pages}` : `Page ${previewPage + 1} of ${pages}`;
+    get("preview-prev").disabled = previewPage === 0;
+    get("preview-next").disabled = previewPage >= pages - 1;
+  }
+
+  get("preview-find").addEventListener("input", () => { previewPage = 0; renderPreview(); });
+  get("preview-size").addEventListener("change", () => { previewPage = 0; renderPreview(); });
+  get("preview-mask").addEventListener("change", () => renderPreview());
+  get("preview-prev").addEventListener("click", () => { previewPage -= 1; renderPreview(); });
+  get("preview-next").addEventListener("click", () => { previewPage += 1; renderPreview(); });
+  window.addEventListener("beforeprint", () => renderPreview(true));
+  window.addEventListener("afterprint", () => renderPreview());
+
+  get("copy-setup").addEventListener("click", async () => {
+    const text = [report.title, `${report.school} · ${displayYear(report.year)}`, report.filterSummary,
+      `Columns: ${report.fields.map(({ heading }) => heading).join(", ")}`,
+      `Layout: ${control("paper")} ${control("layout")}${report.group ? ` · grouped by ${fieldLabel(report.group)}` : ""}`].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("Report setup copied.", "success");
+    } catch {
+      toast("Your browser blocked copying.", "error");
+    }
+  });
 
   const releasePhotos = () => photoUrls.splice(0).forEach((url) => URL.revokeObjectURL(url));
   form.addEventListener("submit", async (event) => {
@@ -1259,10 +1372,10 @@
       const sorted = [...rows].sort((a, b) => (group ? sortable(a, b, group) || String(valueFor(a, group)).localeCompare(String(valueFor(b, group))) : 0) || sortable(a, b, sort) * direction);
       const year = control("academic-year");
       const filters = filterTests();
-      const sectionLabels = choices.sections.filter(([key]) => groups.sections.has(key)).map(([, label]) => label);
+      const pickedSections = sectionLabels();
       const filterSummary = [
         `Classes: ${[...groups.classes].sort(compareClass).join(", ")}`,
-        `Sections: ${sectionLabels.join(", ") || "All"}`,
+        `Sections: ${pickedSections.join(", ") || "All"}`,
         filters.length ? filters.map(({ label }) => label).join(control("logic") === "or" ? " OR " : " AND ") : ""
       ].filter(Boolean).join(" · ");
       report = {
@@ -1274,16 +1387,21 @@
           values: fields.map(({ key }) => custom.has(key) ? custom.get(key).evaluate(record) : valueFor(record, key))
         }))
       };
-      releasePhotos();
-      renderTable(report);
+      Object.assign(report, {
+        subtotals: get("subtotals").checked, fit: get("fit-columns").checked, repeat: get("repeat-headings").checked
+      });
+      previewPage = 0;
+      get("preview-find").value = "";
+      renderPreview();
       get("report-logo").hidden = !get("show-logo").checked;
       get("preview-title").textContent = report.title;
       get("preview-school").textContent = report.school;
       get("preview-year").textContent = displayYear(year);
-      get("preview-meta").textContent = `${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}${report.date ? " · " + report.date : ""}`;
+      get("preview-meta").textContent = `${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}${report.date ? " · " + report.date : ""} · Generated ${new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}`;
       get("preview-filters").textContent = filterSummary;
       get("preview-signatory").textContent = report.signatory ? "Authorised signatory · " + report.signatory : "";
-      get("register-print-layout").textContent = `@page { size: A4 ${control("layout") === "Portrait" ? "portrait" : "landscape"}; margin: 12mm; }`;
+      const pageNumbers = get("page-numbers").checked ? ' @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 9pt; }' : "";
+      get("register-print-layout").textContent = `@page { size: ${control("paper")} ${control("layout") === "Portrait" ? "portrait" : "landscape"}; margin: 12mm;${pageNumbers} }`;
       preview.querySelectorAll("[data-export]").forEach((button) => { button.disabled = !report.count; });
       get("export-message").textContent = history("Preview created") ? "" : "Preview created. Local history is unavailable.";
       applyRole();
@@ -1291,6 +1409,7 @@
       preview.hidden = false;
       replay(preview, "is-revealed");
       get("preview-title").focus();
+      document.dispatchEvent(new CustomEvent("register:preview", { detail: { title: report.title, year, count: report.count, data: snapshot() } }));
       toast(report.count ? `Preview ready: ${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}.` : "Preview ready, but no records match.", report.count ? "success" : "info");
     } catch {
       releasePhotos();
@@ -1299,6 +1418,7 @@
       loading(false);
       form.removeAttribute("aria-busy");
       form.inert = false;
+      document.dispatchEvent(new CustomEvent("register:preview-settled", { detail: !preview.hidden }));
     }
   });
 
@@ -1310,6 +1430,7 @@
     releasePhotos();
     report = undefined;
     get("preview-button").focus();
+    document.dispatchEvent(new Event("register:preview-return"));
   };
 
   function exportRows() {
@@ -1319,13 +1440,20 @@
       [`${report.count} records`, report.date], [report.filterSummary], [],
       [...report.fields.map(({ heading }) => heading)]];
     let previousGroup;
+    const subtotal = () => {
+      if (report.subtotals && report.group && previousGroup !== undefined) {
+        result.push([`Subtotal: ${report.rows.filter((item) => item.group === previousGroup).length}`]);
+      }
+    };
     for (const { group, values } of report.rows) {
       if (report.group && group !== previousGroup) {
+        subtotal();
         result.push([group || "Unspecified"]);
         previousGroup = group;
       }
-      result.push(values.map((value) => value instanceof Blob ? "Photograph available in preview and print" : value));
+      result.push(shownValues(values).map((value) => value instanceof Blob ? "Photograph available in preview and print" : value));
     }
+    subtotal();
     if (report.signatory) result.push([], ["Authorised signatory", report.signatory]);
     return result;
   }
@@ -1352,7 +1480,7 @@
     if (!type || !report?.count) return;
     if (!policy().exports.includes(type)) return message(`The ${roleNames[role]} role cannot export this format.`, "error");
     const formatName = { xlsx: "Excel file", csv: "CSV file", pdf: "PDF", print: "print view" }[type];
-    const buttons = [...preview.querySelectorAll("button")];
+    const buttons = [...preview.querySelectorAll("[data-export], #edit-config")];
     const output = get("export-message");
     buttons.forEach((button) => { button.disabled = true; });
     preview.setAttribute("aria-busy", "true");
@@ -1387,6 +1515,7 @@
       loading(false);
       preview.removeAttribute("aria-busy");
       buttons.forEach((button) => { button.disabled = false; });
+      document.dispatchEvent(new Event("register:export-settled"));
     }
   });
 
@@ -1417,6 +1546,48 @@
     message("Configuration reset to defaults.", "success");
   };
 
+  window.RegisterApp = {
+    snapshot, load, goToStep, read, write, toast, element, yearKey, displayYear, studentName, status, mask, fieldLabel, isBlocked,
+    defaults: () => ({
+      settings: {
+        ...Object.fromEntries(settings.map((id) => [id, ""])),
+        "academic-year": initialYear(), logic: "and", sort: "name", order: "asc", layout: "Landscape", paper: "A4",
+        school: "Tunbridge High School", "report-title": "Admission Register",
+        "show-logo": true, "repeat-headings": true, "page-numbers": true, subtotals: false, "fit-columns": true
+      },
+      groups: { classes: [], sections: [], fields: [] }, columns: [], custom: []
+    }),
+    ready: () => ready,
+    stepIssue: wizardStepIssue,
+    choices: (group) => choices[group].filter(([key]) => group !== "fields" || !isBlocked(key)),
+    yearClasses: () => {
+      const year = control("academic-year");
+      const sectionsByClass = new Map();
+      for (const record of records) {
+        if (!record.className || yearKey(record.year) !== year || (policy().activeOnly && status(record) !== "Active")) continue;
+        if (!sectionsByClass.has(record.className)) sectionsByClass.set(record.className, new Set());
+        const section = normalizeSection(record.section);
+        if (section) sectionsByClass.get(record.className).add(section);
+      }
+      return [...sectionsByClass.keys()].sort(compareClass).map((name) => [name, [...sectionsByClass.get(name)].sort(collator.compare)]);
+    },
+    standardFields: () => defaultFields.filter((key) => !isBlocked(key)),
+    filterLabels: () => filterTests().map(({ label }) => label),
+    resetTemplateOptions: () => showTemplateExtras(),
+    saveTemplate: () => get("save-template").onclick(),
+    records: () => records,
+    classes: () => choices.classes.map(([name]) => name),
+    year: () => control("academic-year"),
+    step: () => activeWizardStep,
+    isDemo: () => demoData,
+    role: () => ({ name: roleNames[role], ...policy() }),
+    count: () => rows.length,
+    sample: () => rows.slice(0, 3).map((record) => [...groups.fields].filter((key) => !column(key).hidden)
+      .map((key) => ({ heading: column(key).heading, value: custom.has(key) ? custom.get(key).evaluate(record) : valueFor(record, key) }))),
+    refresh,
+    refreshTemplates
+  };
+
   if (window.lucide) window.lucide.createIcons();
   const sidebarYearLink = get("register-year-link");
   if (sidebarYearLink) sidebarYearLink.onclick = () => {
@@ -1428,11 +1599,11 @@
   showTemplateExtras();
   const savedRecords = Promise.race([
     Promise.resolve().then(() => window.AdmissionRecords.readRecords()),
-    new Promise((resolve) => setTimeout(() => resolve([]), 3000))
-  ]).catch(() => []);
+    new Promise((resolve) => setTimeout(() => resolve(null), 3000))
+  ]).catch(() => null);
   savedRecords.then((saved) => {
     const optionYears = options.years().map(yearKey).filter(Boolean);
-    demoData = saved.length === 0;
+    demoData = !saved?.length;
     records = demoData ? createDemoRecords(optionYears[0] || "2026-2027") : saved;
     const years = [...new Set([...optionYears, ...records.map(({ year }) => yearKey(year))])].filter(Boolean).sort().reverse();
     const yearSelect = get("academic-year");
@@ -1444,9 +1615,12 @@
     ready = true;
     get("preview-button").disabled = !years.length;
     applyRole();
+    if (!saved) document.dispatchEvent(new Event("register:options-failed"));
+    document.dispatchEvent(new CustomEvent("register:ready"));
   }).catch(() => {
     get("academic-year").options[0].textContent = "Academic years unavailable";
     if (get("register-sidebar-year")) get("register-sidebar-year").textContent = "Unavailable";
     get("match-count").textContent = "Student records could not be loaded. Reload the page to try again.";
+    document.dispatchEvent(new Event("register:options-failed"));
   });
 })();

@@ -436,7 +436,12 @@
           <div class="overview-insights-ask">
             <form class="overview-insights-form" id="overview-insights-form">
               <div class="overview-insights-input">
-                <span class="overview-insights-orb" aria-hidden="true"></span>
+                <span class="overview-insights-orb" aria-hidden="true">
+                  <svg class="overview-insights-orb-animation" viewBox="0 0 48 48" focusable="false">
+                    <path class="overview-insights-orb-trail" pathLength="1" d="M7 34C4 25 7 14 15 9c8-5 19-2 24 6s1 19-7 23-19-1-22-9 2-16 9-17 15 4 15 11-5 10-11 9-9-6-7-11 7-6 11-3 4 6 2 9-6 3-8 0"/>
+                    <path class="overview-insights-orb-flow" pathLength="1" d="M7 34C4 25 7 14 15 9c8-5 19-2 24 6s1 19-7 23-19-1-22-9 2-16 9-17 15 4 15 11-5 10-11 9-9-6-7-11 7-6 11-3 4 6 2 9-6 3-8 0"/>
+                  </svg>
+                </span>
                 <div class="overview-insights-field">
                   <input type="text" id="overview-insights-question" aria-label="Ask about attendance, fees, or results" placeholder=" " required maxlength="160">
                   <span class="overview-insights-placeholder" aria-hidden="true">Ask <span class="overview-insights-topics"><span>Attendance</span><span>Fees</span><span>Results</span></span></span>

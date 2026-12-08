@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admission Register | Tunbridge High School</title>
+  <title>Applications | Tunbridge High School</title>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../../gilroy.css?v=inter-2" />
   <link rel="stylesheet" href="application-weights.css?v=1" />
   <link rel="stylesheet" href="application-form-clean.css?v=82" />
+  <link rel="stylesheet" href="application-workspace.css?v=applications-2" />
   <script defer src="../../workspace-header.js?v=overview-header"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
   <script defer src="../../workspace-whatsapp.js"></script>
@@ -148,11 +149,12 @@
                     <span class="hf-label" id="hf-student-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="user-round-check"></i></span>Student</span>
                     <div class="hf-fields">
                       <div class="hf-cell"><select id="status" aria-label="Admission status"><option value="">All statuses</option><option>Active</option><option>Withdrawn</option><option>Transferred</option><option>Deactivated</option><option>Left (unspecified)</option></select><small class="hf-cap">Admission status</small></div>
+                      <div class="hf-cell"><select id="missing-details" aria-label="Missing student details"><option value="">Any details</option><option value="guardian">Missing guardian contact</option><option value="roll">Missing roll number</option><option value="birth">Missing date of birth</option><option value="photo">Missing photograph</option></select><small class="hf-cap">Data gaps</small></div>
                     </div>
                   </div>
                   <div class="hf-row">
                     <label class="hf-label" for="gender"><span class="hf-icon" aria-hidden="true"><i data-lucide="users-round"></i></span>Gender</label>
-                    <div class="hf-fields"><div class="hf-cell"><select id="gender" aria-label="Gender"><option value="">All genders</option></select></div></div>
+                    <div class="hf-fields"><div class="hf-cell"><select id="gender" aria-label="Gender"><option value="">All genders</option></select></div><div class="hf-cell"><select id="transport-route" aria-label="Transport route"><option value="">All transport</option></select></div></div>
                   </div>
                   <div class="hf-row">
                     <span class="hf-label" id="category-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="tags"></i></span>Category</span>
@@ -210,7 +212,6 @@
                         <button type="button" class="cs-link" data-clear="sections">Clear</button>
                       </span>
                     </div>
-                    <div class="cs-table-heading" aria-hidden="true"><span>Section</span><span>Students</span></div>
                     <div id="sections-list" class="choice-list cs-list" data-wm-off></div>
                   </section>
                 </div>
@@ -244,6 +245,7 @@
                 <button type="button" class="btn" data-all="fields"><i data-lucide="check-check" aria-hidden="true"></i> Select all</button>
                 <button type="button" class="btn" data-clear="fields"><i data-lucide="x" aria-hidden="true"></i> Clear all</button>
                 <strong id="field-count" role="status"></strong>
+                <button type="button" class="btn" id="preview-columns"><i data-lucide="eye" aria-hidden="true"></i> Preview Columns</button>
               </div>
               <p class="register-role-note" id="fields-note" hidden></p>
               <div id="fields-list" class="choice-list register-fields" data-wm-off></div>
@@ -293,6 +295,7 @@
                 <h4 class="layout-setting-label" id="layout-page-title"><span class="hf-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>Page setup</h4>
                 <div class="layout-setting-controls">
                   <label><select id="layout" aria-labelledby="layout-format-label"><option>Landscape</option><option>Portrait</option></select><span id="layout-format-label">Page layout</span></label>
+                  <label><select id="paper" aria-labelledby="layout-paper-label"><option>A4</option><option value="legal">Legal</option></select><span id="layout-paper-label">Paper size</span></label>
                   <label><input id="report-date" type="date" aria-labelledby="layout-date-label"><span id="layout-date-label">Report date</span></label>
                 </div>
               </section>
@@ -312,6 +315,12 @@
                 <span class="layout-setting-label"><span class="hf-icon" aria-hidden="true"><i data-lucide="image"></i></span>School logo</span>
                 <label class="register-logo-choice" data-wm-off><input id="show-logo" type="checkbox" checked> Include school logo</label>
               </div>
+              <div class="layout-print-options" role="group" aria-label="Print options">
+                <label><input id="repeat-headings" type="checkbox" checked> Repeat column headings on each page</label>
+                <label><input id="page-numbers" type="checkbox" checked> Show page numbers</label>
+                <label><input id="subtotals" type="checkbox"> Show group subtotals</label>
+                <label><input id="fit-columns" type="checkbox" checked> Fit columns to page</label>
+              </div>
             </div>
           </fieldset>
           <fieldset id="register-templates" data-wizard-step="5" hidden>
@@ -325,6 +334,8 @@
                 <div class="tp-fields">
                   <select id="templates"><option value="">Select a template</option></select>
                   <button type="button" class="btn tp-btn" id="load-template"><i data-lucide="folder-open" aria-hidden="true"></i> Load</button>
+                  <button type="button" class="btn tp-btn" id="favourite-template" aria-pressed="false"><i data-lucide="star" aria-hidden="true"></i> <span>Favourite</span></button>
+                  <small class="tp-cap" id="template-used"></small>
                 </div>
               </div>
               <div class="tp-row">
@@ -363,6 +374,10 @@
                     <label><span class="tp-cap">Format</span><select id="schedule-format"><option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="csv">CSV</option></select></label>
                   </div>
                   <label class="tp-recipients"><span class="tp-cap">Email recipients (comma separated)</span><input id="schedule-emails" type="text" placeholder="name@school.edu, office@school.edu"></label>
+                  <div class="tp-delivery">
+                    <small class="tp-cap" id="schedule-next" role="status"></small>
+                    <button type="button" class="btn tp-btn" id="test-delivery"><i data-lucide="send" aria-hidden="true"></i> Test Delivery</button>
+                  </div>
                 </div>
               </div>
               <details class="tp-history history-panel">
@@ -393,6 +408,17 @@
             <button class="btn" type="button" data-export="csv"><i data-lucide="file-text" aria-hidden="true"></i> CSV</button>
             <button class="btn" type="button" data-export="pdf"><i data-lucide="file-down" aria-hidden="true"></i> Save as PDF</button>
             <button class="btn" type="button" data-export="print"><i data-lucide="printer" aria-hidden="true"></i> Print</button>
+          </div>
+          <div class="register-preview-tools">
+            <input id="preview-find" type="search" placeholder="Find in report" aria-label="Find in report" autocomplete="off">
+            <label>Records per page <select id="preview-size"><option>10</option><option selected>25</option><option>50</option><option value="0">All</option></select></label>
+            <label><input id="preview-mask" type="checkbox"> Mask contact details</label>
+            <button class="btn" type="button" id="copy-setup"><i data-lucide="copy" aria-hidden="true"></i> Copy Report Setup</button>
+            <span class="register-preview-pager">
+              <button class="btn" type="button" id="preview-prev">Previous</button>
+              <span id="preview-page" role="status"></span>
+              <button class="btn" type="button" id="preview-next">Next</button>
+            </span>
           </div>
           <div id="report-content">
             <header class="register-report-header">
@@ -435,7 +461,9 @@
   <script src="../../Modules/Admission/Masters/admission-options.js"></script>
   <script src="../../Modules/Admission/admission-records.js"></script>
   <script src="../../Modules/Admission/Masters/academic-year-export.js"></script>
-  <script src="application.js?v=field-group-icons-1"></script>
+  <script src="application.js?v=applications-1"></script>
+  <script src="application-workspace.js?v=applications-1"></script>
+  <script src="application-guided.js?v=2"></script>
   <script src="application-3d.js?v=register-loader-1"></script>
   <script src="../../workspace-metric-motion.js"></script>
   <script>

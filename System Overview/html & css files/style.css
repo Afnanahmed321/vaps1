@@ -8541,6 +8541,7 @@ a.sidebar-module-button { text-decoration: none; }
 }
 
 .overview-insights-orb {
+  position: relative;
   display: grid;
   place-items: center;
   width: 40px;
@@ -8562,6 +8563,45 @@ a.sidebar-module-button { text-decoration: none; }
 
 .overview-insights-orb:has(canvas)::before { opacity: 0; }
 .overview-insights-orb canvas { display: block; grid-area: 1 / 1; }
+
+.overview-insights-orb-animation {
+  position: absolute;
+  z-index: 1;
+  inset: 2px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.overview-insights-orb-animation path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.overview-insights-orb-trail {
+  stroke: #eadcff;
+  stroke-width: 1.35;
+  opacity: .9;
+}
+
+.overview-insights-orb-flow {
+  stroke: #ffb457;
+  stroke-width: 2;
+  stroke-dasharray: .13 .87;
+  filter: drop-shadow(0 0 2px #ffb457a6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overview-insights-orb-flow {
+    animation: overview-insights-orb-flow 2.8s linear infinite;
+  }
+}
+
+@keyframes overview-insights-orb-flow {
+  to { stroke-dashoffset: -1; }
+}
 
 .overview-insights-field {
   position: relative;
