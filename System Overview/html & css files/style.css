@@ -8958,10 +8958,6 @@ a.sidebar-module-button { text-decoration: none; }
   color: #7136a7;
 }
 
-.system-overview .dashboard #performance-title > .performance-chart-icon path:nth-of-type(2) {
-  stroke: var(--overview-accent, #f4771b);
-}
-
 .system-overview .dashboard :is(.attendance-filters, .performance-controls, .timetable-filters) {
   align-items: end;
   border-color: #eadff3;

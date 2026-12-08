@@ -73,7 +73,6 @@
       object-fit: contain;
     }
 
-    .site-intro-skip,
     .site-intro-play {
       position: absolute;
       top: max(16px, env(safe-area-inset-top));
@@ -121,7 +120,6 @@
   <canvas class="site-intro-edge-fill" width="320" height="180" aria-hidden="true"></canvas>
   <video muted playsinline preload="none" aria-label="VAPS School ERP anniversary video"></video>
   <button type="button" class="site-intro-play" hidden>Play intro</button>
-  <button type="button" class="site-intro-skip" autofocus>Skip intro</button>
 </dialog>
 <script>
   (() => {
@@ -182,7 +180,6 @@
       });
     }
 
-    intro.querySelector(".site-intro-skip").addEventListener("click", closeIntro);
     playButton.addEventListener("click", playIntro);
     intro.addEventListener("cancel", (event) => {
       event.preventDefault();
