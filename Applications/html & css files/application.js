@@ -1557,6 +1557,7 @@
       },
       groups: { classes: [], sections: [], fields: [] }, columns: [], custom: []
     }),
+    confirmAction,
     ready: () => ready,
     stepIssue: wizardStepIssue,
     choices: (group) => choices[group].filter(([key]) => group !== "fields" || !isBlocked(key)),

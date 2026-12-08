@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#202b3d"/><stop offset=".5" stop-color="#8597ad"/><stop offset=".54" stop-color="#aebcca"/><stop offset="1" stop-color="#1e2836"/></linearGradient>
+            <linearGradient id="concrete" x2=".8" y2="1"><stop stop-color="#faf9fd"/><stop offset="1" stop-color="#8e8d9d"/></linearGradient>
+            <pattern id="windows" width="23" height="40" patternUnits="userSpaceOnUse"><rect width="23" height="40" fill="url(#glass)"/><path d="M0 0V40M0 22H23" stroke="#28333e" stroke-width="2"/></pattern>
+            <linearGradient id="distance"><stop stop-color="#faf6ff" stop-opacity=".96"/><stop offset=".55" stop-color="#ede4fb" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path d="M3 247L116 169L201 158L201 243Z" fill="url(#windows)"/>
+          <path d="M7 241L114 162L205 151V166L116 177L7 246ZM40 220L44 219V245H40ZM64 202L70 199V244H64ZM88 183L96 179V243H88ZM112 163H120V243H112ZM152 160H160V242H152ZM184 156H195V241H184Z" fill="url(#concrete)"/>
+          <path d="M162 115L305 12L340 31V237L162 245Z" fill="url(#concrete)"/>
+          <path d="M176 123L304 34L329 48V83L304 69L176 157ZM176 171L304 94L329 110V159L304 145L176 200ZM176 214L304 169L329 179V233L176 242Z" fill="url(#windows)"/>
+          <path d="M305 13L340 31V237L325 234V42L305 29Z" fill="#b3b3c4" opacity=".8"/>
+          <path d="M274 107L308 80L340 94V155L307 145L274 167Z" fill="#ff7d00"/>
+          <path d="M308 80L340 94V155L307 145Z" fill="#e95a00"/>
+          <path d="M162 242L340 235V244L84 250Z" fill="#617144"/>
+          <path d="M0 156H340V250H0Z" fill="url(#distance)"/>
+        </svg>

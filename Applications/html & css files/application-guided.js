@@ -22,22 +22,43 @@
   workspace.setAttribute("aria-labelledby", "guided-heading");
   workspace.innerHTML = `
     <header class="guided-header">
-      <a href="#applications"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to Applications</a>
-      <h1 id="guided-heading"><span class="guided-title-mark" aria-hidden="true">✦</span> AI Report Builder</h1>
+      <a href="#applications" aria-label="Back to Applications"><i data-lucide="arrow-left" aria-hidden="true"></i><span>Back to Applications</span></a>
+      <div class="guided-brand">
+        <h1 id="guided-heading">AI Report <em>Builder</em></h1>
+        <p>Create customized reports in natural language, step by step.</p>
+      </div>
+      <button type="button" class="guided-reset" aria-label="Reset chat"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset chat</span></button>
     </header>
     <div class="guided-grid">
       <details class="guided-progress" open>
-        <summary></summary><h2>Report setup</h2><ol></ol>
+        <summary></summary>
+        <div class="guided-progress-heading" aria-hidden="true"><span><i data-lucide="layers" aria-hidden="true"></i> Report setup</span><strong></strong></div>
+        <ol aria-label="Report setup"></ol>
       </details>
       <section class="guided-conversation" aria-label="Report builder conversation">
+        <div class="guided-welcome">
+          <div class="guided-mascot"><img src="../../assets/report-assistant.png" alt="" width="290" height="290"></div>
+          <div class="guided-welcome-content">
+            <div class="guided-greeting">
+              <span><i data-lucide="sparkles" aria-hidden="true"></i> Report Assistant</span>
+              <h2>Hi! Let’s build your report <span aria-hidden="true">👋</span></h2>
+              <p>I’ll guide you step by step. Tell me what you need, or choose from the options below.</p>
+            </div>
+            <div class="guided-welcome-choices" role="group" aria-label="Quick report options"></div>
+          </div>
+        </div>
         <div class="guided-scroll">
           <div class="guided-messages" role="log" aria-label="Conversation"></div>
         </div>
+        <div class="guided-actions">
+          <p class="guided-suggest-title"><i data-lucide="zap" aria-hidden="true"></i> Try asking</p>
+          <div class="guided-replies" role="group" aria-label="Suggested replies"></div>
+        </div>
         <form class="guided-composer">
-          <textarea rows="1" maxlength="1000" aria-label="Your answer" placeholder="Type your answer…"></textarea>
-          <button type="submit" class="guided-primary">Send <i data-lucide="arrow-up" aria-hidden="true"></i></button>
+          <textarea rows="1" maxlength="1000" aria-label="Your answer" placeholder="Type your request… e.g., “Generate admission register for 2026 – 2027”"></textarea>
+          <button type="button" class="guided-voice" aria-label="Dictate your request" hidden><i data-lucide="mic" aria-hidden="true"></i></button>
+          <button type="submit" class="guided-primary"><i data-lucide="send" aria-hidden="true"></i> Send</button>
         </form>
-        <div class="guided-replies" role="group" aria-label="Suggested replies"></div>
       </section>
     </div>`;
   form.before(workspace);
@@ -48,6 +69,7 @@
   const log = workspace.querySelector(".guided-messages");
   const scroll = workspace.querySelector(".guided-scroll");
   const replies = workspace.querySelector(".guided-replies");
+  const welcomeChoices = workspace.querySelector(".guided-welcome-choices");
   const progress = workspace.querySelector(".guided-progress");
   const compact = matchMedia("(max-width: 950px)");
   const matchProgress = () => { progress.open = !compact.matches; };
@@ -66,7 +88,6 @@
   let busy = false;
   let previewing = false;
   let schoolOptionsFailed = false;
-
   const normal = (text) => String(text).toLowerCase().replace(/[’']/g, "").trim().replace(/\s+/g, " ");
   const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const mentions = (text, label) => new RegExp(`(?:^|[^\\w])${escape(normal(label))}(?=$|[^\\w])`, "i").test(normal(text));
@@ -80,9 +101,10 @@
     return node;
   };
 
-  function say(text, who = "assistant") {
+  function say(text, who = "assistant", tone = "") {
     const message = app.element("p");
     message.className = `guided-message guided-${who}`;
+    if (tone) message.dataset.tone = tone;
     const speaker = app.element("span", who === "user" ? "You" : "Report assistant");
     speaker.className = "guided-speaker";
     message.append(speaker, document.createTextNode(text));
@@ -114,14 +136,16 @@
 
   function renderProgress() {
     const current = questionSteps[Math.min(phase, 5)];
-    progress.querySelector("summary").textContent = `Step ${current + 1} of 5 · ${steps[current]}`;
+    const status = phase === 6 ? "Ready to preview" : `Step ${current + 1} of ${steps.length}`;
+    progress.querySelector("summary").textContent = phase === 6 ? status : `${status} · ${steps[current]}`;
+    progress.querySelector(".guided-progress-heading strong").textContent = status;
     const summariesByStep = data ? summaries() : [];
     progress.querySelector("ol").replaceChildren(...steps.map((step, index) => {
       const row = app.element("li");
       const done = completed.has(index);
       if (index === current && phase < 6) row.setAttribute("aria-current", "step");
       row.dataset.state = index === current && phase < 6 ? "current" : done ? "complete" : "upcoming";
-      const marker = app.element("span", done && index !== current ? "✓" : String(index + 1));
+      const marker = app.element("span", done && row.dataset.state === "complete" ? "✓" : String(index + 1));
       marker.className = "guided-marker";
       marker.setAttribute("aria-hidden", "true");
       const copy = app.element("span");
@@ -133,16 +157,36 @@
         copy.append(summary);
       }
       const action = done ? btn("", () => revise(index)) : app.element("div");
-      if (done) action.setAttribute("aria-label", `Edit ${step}`);
       action.append(marker, copy);
+      if (done) {
+        action.setAttribute("aria-label", `Edit ${step}`);
+        if (summariesByStep[index]) action.title = summariesByStep[index];
+        const edit = app.element("span");
+        edit.className = "guided-step-edit";
+        edit.setAttribute("aria-hidden", "true");
+        const editIcon = app.element("i");
+        editIcon.dataset.lucide = "pencil";
+        editIcon.setAttribute("aria-hidden", "true");
+        edit.append(editIcon);
+        action.append(edit);
+      }
       row.append(action);
       return row;
     }));
   }
 
   function showReplies(chips = []) {
-    replies.replaceChildren(...chips.map((chip) => typeof chip === "string" ? btn(chip, () => answer(chip)) : chip));
+    const welcome = phase === 0 && !log.querySelector(".guided-user");
+    const nodes = chips.map((chip) => typeof chip === "string" ? btn(chip, () => answer(chip)) : chip);
+    if (welcome) {
+      welcomeChoices.replaceChildren(...nodes);
+      replies.replaceChildren();
+    } else {
+      welcomeChoices.replaceChildren();
+      replies.replaceChildren(...nodes);
+    }
     renderProgress();
+    window.lucide?.createIcons({ attrs: { "aria-hidden": "true" } });
     scroll.scrollTop = scroll.scrollHeight;
   }
 
@@ -374,8 +418,7 @@
   function chips() {
     if (schoolOptionsFailed) return [btn("Reload options", () => location.reload())];
     if (!app.ready()) return [];
-    if (phase === 0) return yearChoices().slice(0, 4).map((year) => year === app.defaults().settings["academic-year"]
-      ? `${app.displayYear(year)} (current year)` : app.displayYear(year));
+    if (phase === 0) return welcomeChips();
     if (phase === 1) return ["All students", ...selectOptions("status").slice(0, 2).map(({ textContent }) => `Only ${textContent.toLowerCase()} students`), ...(revising === 0 ? [keep] : [])];
     if (phase === 2) return ["All classes", ...classChoices().slice(0, 3).map(([name, sections]) => `Class ${name}${sections.length ? `, Section ${sections[0]}` : ""}`)];
     if (phase === 3) return fieldChips.length ? fieldChips : ["Use standard fields", ...app.choices("fields").slice(0, 3).map(([, label]) => label)];
@@ -390,6 +433,32 @@
     if (templateMode === "confirm") return ["Confirm", "Cancel"];
     if (templateMode === "name") return ["Preview now"];
     return ["Preview now", "Save as template"];
+  }
+
+  function iconChip(label, icon, action) {
+    const chip = btn(label, action);
+    const marker = app.element("i");
+    marker.dataset.lucide = icon;
+    marker.setAttribute("aria-hidden", "true");
+    chip.prepend(marker);
+    return chip;
+  }
+
+  function welcomeChips() {
+    const current = app.defaults().settings["academic-year"];
+    const inConversation = Boolean(log.querySelector(".guided-user"));
+    const yearChips = yearChoices().slice(0, 4).map((year) => {
+      const label = `${app.displayYear(year)}${year === current ? " (current year)" : ""}`;
+      return iconChip(label, "calendar-days", () => answer(label));
+    });
+    if (inConversation) return yearChips;
+    const studentChips = [["All students", "users-round"], ...selectOptions("status").slice(0, 2)
+      .map(({ textContent }, index) => [`Only ${textContent.toLowerCase()} students`, index ? "circle-minus" : "user-round"])]
+      .map(([label, icon]) => iconChip(label, icon, () => answer(`Current year, ${label}`)));
+    return inConversation ? yearChips : [
+      iconChip(`${app.displayYear(current)} (current year)`, "calendar-days", () => answer(`${app.displayYear(current)} (current year)`)),
+      ...studentChips
+    ];
   }
 
   function ask() {
@@ -435,6 +504,8 @@
     const correction = /^(?:change|switch|update|edit|set)\b/i.test(text);
     const cleaned = text.replace(/^(?:change|switch|update|edit|set)\s+(?:it\s+to\s+|to\s+)?/i, "");
     if ((templateMode && !correction) || (phase >= 5 && /^(?:schedule|share|save)\b/i.test(cleaned))) return new Map([[5, cleaned]]);
+    const requestYear = cleaned.match(/^(?:generate|create|build)\s+(?:an?\s+)?(?:admission register|student report)\s+for\s+((?:current year|\d{4}\s*[-–—/]\s*\d{2,4}))\s*[.!]?$/i);
+    if (requestYear) return new Map([[0, requestYear[1]]]);
     const parts = cleaned.split(/\s*[,;\n]\s*|\s+and\s+(?=(?:all students|only (?:active|withdrawn|transferred|deactivated)|(?:report )?fields\s*:|(?:group|sort) by)\b)/i);
     const result = new Map();
     let destination = phase === 6 ? -1 : phase;
@@ -577,7 +648,7 @@
         if (start !== 5 && !routed.has(5)) say("Your report setup is updated. You can preview it again.");
       } else if (phase !== 5 || !templateMode) ask();
     } catch (error) {
-      say(error.message);
+      say(error.message, "assistant", "guidance");
     } finally {
       busy = false;
       showReplies(chips());
@@ -599,6 +670,29 @@
     send.disabled = true;
     showReplies([]);
     form.requestSubmit();
+  }
+
+  const voice = composer.querySelector(".guided-voice");
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    voice.hidden = false;
+    voice.addEventListener("click", () => {
+      const recognition = new SpeechRecognition();
+      recognition.lang = document.documentElement.lang || "en";
+      voice.disabled = true;
+      voice.setAttribute("aria-label", "Listening");
+      recognition.onresult = ({ results }) => {
+        input.value = [input.value, results[0][0].transcript].filter(Boolean).join(" ");
+        input.focus();
+      };
+      recognition.onerror = () => app.toast("Voice input is unavailable. You can type your request.", "info");
+      const stopListening = () => {
+        voice.disabled = false;
+        voice.setAttribute("aria-label", "Dictate your request");
+      };
+      recognition.onend = stopListening;
+      try { recognition.start(); } catch { stopListening(); app.toast("Voice input could not start.", "info"); }
+    });
   }
 
   composer.addEventListener("submit", (event) => {
@@ -623,6 +717,28 @@
       composer.requestSubmit();
     }
   });
+  workspace.querySelector(".guided-reset").addEventListener("click", async () => {
+    if (busy || previewing) return;
+    if ((log.querySelector(".guided-user") || input.value.trim()) &&
+        !await app.confirmAction("Clear this conversation and start the report over?", "Reset chat")) return;
+
+    data = undefined;
+    phase = 0;
+    revising = null;
+    completed.clear();
+    pending.clear();
+    templateMode = "";
+    template = {};
+    outcome = "";
+    replaceMissing = false;
+    fieldFollowup = null;
+    fieldChips = [];
+    input.value = "";
+    log.replaceChildren();
+    matchProgress();
+    open();
+  });
+
   function open() {
     workspace.hidden = false;
     if (!log.childElementCount) say(questions[0]);

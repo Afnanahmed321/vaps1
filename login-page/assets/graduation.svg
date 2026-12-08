@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="violet" x2=".25" y2="1"><stop stop-color="#9d25ce"/><stop offset=".53" stop-color="#690697"/><stop offset="1" stop-color="#360056"/></linearGradient>
+            <linearGradient id="orangeBook" x2=".3" y2="1"><stop stop-color="#ffad28"/><stop offset="1" stop-color="#f35300"/></linearGradient>
+            <linearGradient id="paper" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9c7ee"/></linearGradient>
+            <filter id="bookShadow" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <ellipse cx="125" cy="173" rx="93" ry="22" fill="#7b11ca" opacity=".34" filter="url(#bookShadow)"/>
+          <path d="M40 140Q25 143 27 161Q28 177 45 182L114 201L218 175Q226 171 218 166L141 144Z" fill="url(#violet)"/>
+          <path d="M101 174L216 153V170L111 193Q103 192 101 174Z" fill="url(#paper)"/>
+          <path d="M37 140L131 117L220 145Q228 149 218 153L104 181Z" fill="#8e14be"/>
+          <path d="M57 112Q43 113 46 130Q47 143 59 149L122 167L224 141Q232 137 223 133L159 110Z" fill="url(#orangeBook)"/>
+          <path d="M115 146L221 125V138L125 159Q116 159 115 146Z" fill="url(#paper)"/>
+          <path d="M54 111L147 89L225 118Q231 121 222 125L116 150Z" fill="#ffa01b"/>
+          <path d="M82 61V104Q117 133 172 107V60Z" fill="url(#violet)"/>
+          <path d="M50 57L118 28Q124 26 130 28L220 55V63L133 96Q128 98 122 95L50 64Z" fill="#3e005b"/>
+          <path d="M50 57L119 27Q124 25 130 27L220 55L132 89Q128 91 122 89Z" fill="url(#violet)"/>
+          <path d="M131 57L185 69Q192 71 193 78L196 112" fill="none" stroke="#ffae15" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="131" cy="56" rx="9" ry="5" fill="#ffc328"/>
+          <path d="M191 106H198L203 131Q196 136 189 131Z" fill="#ff8800"/>
+        </svg>
