@@ -190,7 +190,12 @@
         icon.dataset.lucide = item.icon;
       }
       icon.setAttribute("aria-hidden", "true");
-      link.append(icon, document.createTextNode(item.title));
+      // Tiles show only the page name; the full path stays on hover and for screen readers.
+      const label = document.createElement("span");
+      label.textContent = item.title.split(" / ").pop();
+      link.title = item.title;
+      link.setAttribute("aria-label", item.title);
+      link.append(icon, label);
       return link;
     }));
     if (window.lucide) window.lucide.createIcons({ root: shortcuts });

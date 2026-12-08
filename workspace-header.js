@@ -59,6 +59,7 @@
         </button>
         <div class="intelligent-apps-menu" id="intelligent-apps-menu" role="menu" aria-label="Intelligent Apps">
           <div class="intelligent-apps-menu-panel">
+            <button type="button" role="menuitem" data-workspace-dialog="ai-edge" aria-haspopup="dialog"><i data-lucide="bot" aria-hidden="true"></i><span>AI Edge</span></button>
             <button type="button" role="menuitem"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></button>
             <button type="button" role="menuitem"><i data-lucide="messages-square" aria-hidden="true"></i><span>ChatGPT</span></button>
             <button type="button" role="menuitem"><i data-lucide="languages" aria-hidden="true"></i><span>Language Translator</span></button>
@@ -69,12 +70,6 @@
           </div>
         </div>
       </div>
-      <button class="top-pill" id="ai-edge-trigger" type="button" data-workspace-dialog="ai-edge" aria-haspopup="dialog">
-        <i data-lucide="bot" aria-hidden="true"></i><span>AI Edge</span>
-      </button>
-      <button class="top-pill ask-ai-trigger" type="button" data-workspace-dialog="ask-ai" aria-label="Ask AI">
-        <i data-lucide="sparkles" aria-hidden="true"></i><span>Ask AI</span>
-      </button>
       <button class="notification" type="button" aria-label="View notifications"><i data-lucide="bell" aria-hidden="true"></i><b hidden></b></button>
       <div class="profile-menu-container">
         <button class="profile profile-trigger" type="button" aria-label="Account profile" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-dropdown">
@@ -88,6 +83,10 @@
         </div>
       </div>
     </div>`;
+
+  // Same sidebar icon for Applications as System Overview.
+  document.querySelector('.app-shell > .sidebar a.nav-item[href$="application.html"] > [data-lucide="file-text"]')
+    ?.setAttribute("data-lucide", "layout-grid");
 
   if (window.lucide) window.lucide.createIcons();
 

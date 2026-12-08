@@ -85,10 +85,10 @@
   </style>
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=overview-name-login" />
-  <script defer src="./quick-actions.js?v=shortcut-artwork"></script>
+  <link rel="stylesheet" href="style.css?v=overview-ask-ai-header-v2" />
+  <script defer src="./quick-actions.js?v=short-labels"></script>
   <script defer src="./insights-orb.js?v=motion"></script>
-  <link rel="stylesheet" href="../../workspace-shell.css?v=overview-nav-icons-3" />
+  <link rel="stylesheet" href="../../workspace-shell.css?v=overview-chrome" />
   <link rel="stylesheet" href="../../gilroy.css?v=inter-2" />
   <script defer src="../../workspace-roles.js?v=welcome-metrics"></script>
   <script defer src="../../workspace-mobile-nav.js"></script>
@@ -103,7 +103,7 @@
   <script defer src="../../workspace-pdf-converter.js"></script>
   <script defer src="../../workspace-media-compressor.js"></script>
   <link rel="stylesheet" href="../../workspace-operations.css?v=min-11" />
-  <link rel="stylesheet" href="overview-cards.css?v=heading-icons" />
+  <link rel="stylesheet" href="overview-cards.css?v=ask-ai-suggestions" />
   <script src="../../workspace-operations.js?v=draft-dialog-2"></script>
 </head>
 <body>
@@ -249,6 +249,7 @@
           </button>
           <div class="intelligent-apps-menu" id="intelligent-apps-menu" role="menu" aria-labelledby="intelligent-apps-trigger">
             <div class="intelligent-apps-menu-panel">
+              <button id="ai-edge-trigger" type="button" role="menuitem" aria-haspopup="dialog" aria-controls="ai-edge-dialog"><i data-lucide="bot" aria-hidden="true"></i><span>AI Edge</span></button>
               <button type="button" role="menuitem"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></button>
               <button type="button" role="menuitem"><i data-lucide="messages-square" aria-hidden="true"></i><span>ChatGPT</span></button>
               <button type="button" role="menuitem"><i data-lucide="languages" aria-hidden="true"></i><span>Language Translator</span></button>
@@ -260,21 +261,9 @@
           </div>
         </div>
 
-        <button class="top-pill" id="ai-edge-trigger" type="button" aria-haspopup="dialog" aria-controls="ai-edge-dialog">
-          <i data-lucide="bot"></i>
-          <span>AI Edge</span>
-        </button>
-
-        <button class="top-pill" id="overview-insights-trigger" type="button" aria-controls="overview-insights-card" aria-expanded="false" data-dashboard-roles="admin principal">
-          <i data-lucide="sparkles" aria-hidden="true"></i>
-          <span class="ask-ai-label">Ask AI</span>
-        </button>
         <button class="notification" id="activity-notification-trigger" type="button" aria-label="View notifications" aria-haspopup="dialog" aria-controls="activity-notifications">
           <i data-lucide="bell" aria-hidden="true"></i>
           <b hidden></b>
-        </button>
-        <button class="top-pill" id="dashboard-logout" type="button">
-          <i data-lucide="log-out" aria-hidden="true"></i><span>Logout</span>
         </button>
       </div>
     </header>
@@ -383,13 +372,23 @@
 
           </div>
         </div>
-        <section class="overview-insights" id="overview-insights-card" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal" data-prompt-hidden hidden>
+        <section class="overview-insights" id="overview-insights-card" aria-labelledby="overview-insights-title" data-dashboard-roles="admin principal">
           <header class="overview-chart-heading">
-            <div>
+            <div class="overview-insights-heading-copy">
+              <span class="overview-insights-kicker">SCHOOL INSIGHTS</span>
               <h2 id="overview-insights-title"><i data-lucide="sparkles" aria-hidden="true"></i>Ask AI</h2>
             </div>
             <img class="overview-insights-robot" src="../../assets/overview-insights-robot.png" alt="" width="120" height="120" decoding="async">
           </header>
+          <div class="overview-insights-start">
+            <h3>What would you like to know?</h3>
+            <p>Get a quick answer about your school's attendance, fees, or results.</p>
+            <div class="overview-insights-suggestions" aria-label="Suggested questions">
+              <button type="button" data-insight-prompt="How is attendance trending?">Attendance</button>
+              <button type="button" data-insight-prompt="Show pending fees">Pending fees</button>
+              <button type="button" data-insight-prompt="How are class results?">Class results</button>
+            </div>
+          </div>
           <ul class="overview-insights-list">
             <li><span>Attendance <small>Up 2 percentage points from last week</small></span> <strong>94.5%</strong></li>
             <li><span>Pending fees <small>Follow up with parents</small></span> <strong>₹4.5 lakh</strong></li>
@@ -400,8 +399,7 @@
             <button type="button" class="overview-insights-back"><i data-lucide="arrow-left" aria-hidden="true"></i>Back to insights</button>
           </div>
           <div class="overview-insights-ask">
-            <button class="overview-insights-ask-trigger" type="button" aria-controls="overview-insights-form"><i data-lucide="sparkles" aria-hidden="true"></i>Ask</button>
-            <form class="overview-insights-form" id="overview-insights-form" hidden>
+            <form class="overview-insights-form" id="overview-insights-form">
               <div class="overview-insights-input">
                 <span class="overview-insights-orb" aria-hidden="true"></span>
                 <div class="overview-insights-field">
@@ -464,13 +462,7 @@
         <article class="overview-chart" aria-labelledby="performance-title" data-dashboard-roles="admin principal teacher">
           <header class="overview-chart-heading">
             <h2 id="performance-title" tabindex="-1">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect x="3" y="22" width="6" height="8" rx="1.5" fill="#bc86ed"/>
-                <rect x="12" y="18" width="6" height="12" rx="1.5" fill="#a557e6"/>
-                <rect x="21" y="12" width="7" height="18" rx="1.5" fill="#7d22d4"/>
-                <path d="M2 19C11 18 19 13 25 5.5" stroke="#f58a00" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="m21 5 6.5-2.5-1 7z" fill="#ff9d0a" stroke="#ff9d0a" stroke-linejoin="round"/>
-              </svg>
+              <i class="performance-chart-icon" data-lucide="chart-column" aria-hidden="true"></i>
               <span class="performance-title-divider" aria-hidden="true"></span>
               Academic Performance
             </h2>
@@ -495,7 +487,7 @@
             </details>
           </header>
           <div class="performance-controls" role="group" aria-label="Academic performance controls">
-            <label class="attendance-filter"><span>Class</span><select id="performance-class"><option value="">All classes</option></select></label>
+            <label class="attendance-filter"><span>Class</span><select id="performance-class" aria-controls="performance-chart"><option value="">All classes</option></select></label>
             <label class="attendance-filter"><span>Subject</span><select id="performance-subject"><option value="">All subjects</option><option>English</option><option>Mathematics</option><option>Science</option><option>Hindi</option><option>Social Studies</option></select></label>
             <label class="attendance-filter"><span>Sort by score</span><select id="performance-sort"><option value="class">Class order</option><option value="ascending">Ascending</option><option value="descending">Descending</option></select></label>
           </div>
@@ -504,7 +496,7 @@
             <span class="performance-series-key performance-attendance">Attendance %</span>
           </div>
           <p id="performance-status" class="sr-only" role="status"></p>
-          <div class="performance-chart" tabindex="0" role="region" aria-label="Class results and attendance">
+          <div class="performance-chart" id="performance-chart" tabindex="0" role="region" aria-label="Class results and attendance">
             <div class="performance-axis" aria-hidden="true">
               <span>100%</span><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0%</span>
             </div>
@@ -538,6 +530,26 @@
                 <dt>Class 6</dt>
                 <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">88%</span></dd>
                 <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">93%</span></dd>
+              </div>
+              <div style="--score:91%; --attendance:94%; --delay:210ms">
+                <dt>Class 7</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">91%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">94%</span></dd>
+              </div>
+              <div style="--score:93%; --attendance:96%; --delay:245ms">
+                <dt>Class 8</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">93%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">96%</span></dd>
+              </div>
+              <div style="--score:94%; --attendance:95%; --delay:280ms">
+                <dt>Class 9</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">94%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">95%</span></dd>
+              </div>
+              <div style="--score:98%; --attendance:97%; --delay:315ms">
+                <dt>Class 10</dt>
+                <dd class="performance-result"><span class="sr-only">Result </span><span class="performance-value">98%</span></dd>
+                <dd class="performance-attendance"><span class="sr-only">Attendance </span><span class="performance-value">97%</span></dd>
               </div>
             </dl>
           </div>
@@ -1525,97 +1537,16 @@
 
   const insightsForm = document.getElementById("overview-insights-form");
   const insightsQuestion = document.getElementById("overview-insights-question");
-  const insightsAsk = insightsForm.closest(".overview-insights-ask");
-  const insightsAskTrigger = insightsAsk.querySelector("button");
   const insightsCard = document.getElementById("overview-insights-card");
-  const insightsTrigger = document.getElementById("overview-insights-trigger");
+  const welcomeCard = insightsCard.previousElementSibling;
+  const dashboard = insightsCard.closest(".dashboard");
   const quickActionsCard = document.querySelector(".overview-primary-grid > .quick-actions");
-  if (!quickActionsCard) throw new Error("Quick Actions card is missing from the dashboard.");
   const quickActionsHome = document.createComment("Quick Actions home");
   quickActionsCard.before(quickActionsHome);
-  insightsCard.before(quickActionsCard);
-  let insightsReturnPosition = null;
-  let insightsTransitioning = false;
 
-  function openInsightsQuestion() {
-    insightsAskTrigger.hidden = true;
-    insightsForm.hidden = false;
-    insightsQuestion.focus({ preventScroll: true });
-  }
-
-  function animateInsightsCard(fromTrigger, onFinish) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !insightsCard.animate) {
-      onFinish();
-      return;
-    }
-
-    requestAnimationFrame(() => {
-      const triggerBounds = insightsTrigger.getBoundingClientRect();
-      const cardBounds = insightsCard.getBoundingClientRect();
-      if (!cardBounds.width || !cardBounds.height) {
-        onFinish();
-        return;
-      }
-
-      const scaleX = triggerBounds.width / cardBounds.width;
-      const scaleY = triggerBounds.height / cardBounds.height;
-      const offsetX = triggerBounds.left - cardBounds.left;
-      const offsetY = triggerBounds.top - cardBounds.top;
-      const collapsed = {
-        transformOrigin: "top left",
-        transform: `translate(${offsetX}px, ${offsetY}px) scale(${scaleX}, ${scaleY})`,
-        opacity: 0.35
-      };
-      const expanded = {
-        transformOrigin: "top left",
-        transform: "translate(0, 0) scale(1, 1)",
-        opacity: 1
-      };
-      const animation = insightsCard.animate(
-        fromTrigger ? [collapsed, expanded] : [expanded, collapsed],
-        {
-          duration: fromTrigger ? 680 : 320,
-          easing: fromTrigger ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.4, 0, 1, 1)"
-        }
-      );
-      animation.addEventListener("finish", () => {
-        animation.cancel();
-        onFinish();
-      }, { once: true });
-    });
-  }
-
-  insightsAskTrigger.addEventListener("click", openInsightsQuestion);
-  insightsTrigger.addEventListener("click", () => {
-    if (insightsTransitioning) return;
-
-    if (insightsCard.hasAttribute("data-prompt-hidden")) {
-      insightsTransitioning = true;
-      insightsReturnPosition = { left: window.scrollX, top: window.scrollY };
-      quickActionsHome.parentNode.insertBefore(quickActionsCard, quickActionsHome.nextSibling);
-      insightsCard.hidden = false;
-      insightsCard.removeAttribute("data-prompt-hidden");
-      insightsTrigger.setAttribute("aria-expanded", "true");
-      insightsCard.scrollIntoView({ block: "nearest" });
-      openInsightsQuestion();
-      animateInsightsCard(true, () => { insightsTransitioning = false; });
-      return;
-    }
-
-    insightsTransitioning = true;
-    animateInsightsCard(false, () => {
-      insightsTrigger.focus({ preventScroll: true });
-      insightsCard.setAttribute("data-prompt-hidden", "");
-      insightsCard.hidden = true;
-      insightsCard.before(quickActionsCard);
-      insightsTrigger.setAttribute("aria-expanded", "false");
-      if (insightsReturnPosition) {
-        window.scrollTo({ ...insightsReturnPosition, behavior: "instant" });
-        insightsReturnPosition = null;
-      }
-      insightsTransitioning = false;
-    });
-  });
+  new ResizeObserver(([entry]) => {
+    dashboard.style.setProperty("--overview-welcome-height", `${entry.borderBoxSize[0].blockSize}px`);
+  }).observe(welcomeCard, { box: "border-box" });
 
   const insightTopics = [/attendan|absen|present/i, /fee|payment|pending/i, /result|class|score|exam|performance/i];
   const insightSummaries = [...insightsForm.closest(".overview-insights").querySelectorAll(".overview-insights-list li")];
@@ -1627,6 +1558,14 @@
   const insightsSend = insightsForm.querySelector('button[type="submit"]');
   const insightsCalm = matchMedia("(prefers-reduced-motion: reduce)");
   let insightsBusy = false;
+
+  insightsCard.querySelectorAll("[data-insight-prompt]").forEach((suggestion) => {
+    suggestion.addEventListener("click", () => {
+      if (insightsQuestion.disabled) return;
+      insightsQuestion.value = suggestion.dataset.insightPrompt;
+      insightsQuestion.focus({ preventScroll: true });
+    });
+  });
 
   function readInsight(summary) {
     const metric = summary.querySelector("strong");
@@ -1700,6 +1639,7 @@
 
   function showInsightsChat(show) {
     insightsList.hidden = show;
+    insightsCard.querySelector(".overview-insights-start").hidden = show;
     insightsChat.hidden = !show;
     insightsCard.classList.toggle("is-chatting", show);
   }
@@ -1709,8 +1649,6 @@
     insightsThread.replaceChildren();
     insightsStatus.textContent = "";
     showInsightsChat(false);
-    insightsAskTrigger.hidden = true;
-    insightsForm.hidden = false;
     insightsQuestion.focus({ preventScroll: true });
   });
 
@@ -1781,13 +1719,13 @@
   // Scores for periods without connected school records are dashboard examples.
   const performanceScores = {
     term1: performanceEntries.map(({ score }) => score),
-    term2: [89, 91, 88, 87, 93, 90],
-    term3: [90, 92, 91, 88, 94, 91]
+    term2: [89, 91, 88, 87, 93, 90, 92, 94, 93, 96],
+    term3: [90, 92, 91, 88, 94, 91, 93, 95, 96, 97]
   };
   const performanceAttendance = {
     term1: performanceEntries.map(({ attendance }) => attendance),
-    term2: [94, 95, 94, 92, 96, 94],
-    term3: [96, 95, 95, 94, 97, 95]
+    term2: [94, 95, 94, 92, 96, 94, 93, 95, 96, 97],
+    term3: [96, 95, 95, 94, 97, 95, 95, 96, 96, 98]
   };
   for (const series of [performanceScores, performanceAttendance]) {
     series.year = series.term1.map((value, index) =>
@@ -1806,11 +1744,17 @@
   };
 
   function updatePerformance() {
+    const visibleEntries = insightsCard.hidden ? performanceEntries : performanceEntries.slice(0, 7);
+    for (const { index } of performanceEntries) {
+      const option = performanceClass.options[index + 1];
+      option.hidden = option.disabled = index >= visibleEntries.length;
+    }
+    if (performanceClass.selectedOptions[0]?.disabled) performanceClass.value = "";
     const selectedClass = performanceClass.value;
     const order = performanceSort.value;
     const period = performanceTermPicker.querySelector("input:checked");
     const multiplier = { class: 0, ascending: 1, descending: -1 }[order];
-    const entries = performanceEntries
+    const entries = visibleEntries
       .filter(({ index }) => selectedClass === "" || String(index) === selectedClass)
       .map((entry) => ({
         ...entry,
@@ -1852,7 +1796,20 @@
   document.addEventListener("click", (event) => {
     if (!performanceTermPicker.contains(event.target)) performanceTermPicker.open = false;
   });
-  updatePerformance();
+  function updateInsightsLayout() {
+    if (insightsCard.hidden) {
+      insightsCard.before(quickActionsCard);
+    } else {
+      quickActionsHome.after(quickActionsCard);
+    }
+    updatePerformance();
+  }
+
+  new MutationObserver(updateInsightsLayout).observe(insightsCard, {
+    attributes: true,
+    attributeFilter: ["hidden"]
+  });
+  updateInsightsLayout();
 
   const todayDate = document.getElementById("welcome-date").dateTime;
   document.getElementById("annual-revenue-year").textContent =
@@ -3070,7 +3027,6 @@
   });
 
   document.getElementById("hero-role-name").textContent = dashboardLogin.name || "Admin";
-  document.getElementById("dashboard-logout").addEventListener("click", dashboardLogin.logout);
   document.querySelector(".profile-signout")?.addEventListener("click", dashboardLogin.logout);
 
   // Live Global Search across pages, modules, quick actions, and queries
@@ -3240,7 +3196,6 @@
     });
   }
 
-  aiEdgeTrigger.addEventListener("click", () => aiEdgeDialog.showModal());
   aiEdgeClose.addEventListener("click", () => aiEdgeDialog.close());
   aiEdgeDialog.addEventListener("click", (event) => {
     if (event.target === aiEdgeDialog) aiEdgeDialog.close();
@@ -3267,6 +3222,11 @@
     intelligentAppsDropdown.dataset.open = String(open);
     intelligentAppsTrigger.setAttribute("aria-expanded", String(open));
   };
+  aiEdgeTrigger.addEventListener("click", () => {
+    setIntelligentAppsOpen(false);
+    intelligentAppsTrigger.focus();
+    aiEdgeDialog.showModal();
+  });
   intelligentAppsDropdown.addEventListener("focusout", (event) => {
     if (!intelligentAppsDropdown.contains(event.relatedTarget)) setIntelligentAppsOpen(false);
   });
@@ -3338,8 +3298,11 @@
   } else if (requestedDialog === "ai-edge") {
     aiEdgeDialog.showModal();
   } else if (requestedDialog === "ask-ai") {
-    document.getElementById("overview-insights-card").scrollIntoView({ block: "nearest" });
-    openInsightsQuestion();
+    document.addEventListener("DOMContentLoaded", () => {
+      if (insightsCard.hidden) return;
+      insightsCard.scrollIntoView({ block: "nearest" });
+      insightsQuestion.focus({ preventScroll: true });
+    }, { once: true });
   }
 </script>
 

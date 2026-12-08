@@ -909,7 +909,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   width: 100%;
   min-height: 0;
 }
@@ -917,10 +917,10 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
 .system-overview .overview-insights-thread {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   max-block-size: 232px;
   min-block-size: 150px;
-  padding: 4px 2px 6px;
+  padding: 8px 4px 10px;
   overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-width: thin;
@@ -938,11 +938,11 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
 
 .system-overview .overview-insights-bubble-body {
   min-width: 0;
-  padding: 9px 12px;
-  border-radius: 14px;
+  padding: 10px 14px;
+  border-radius: 16px;
   font-size: 13.5px;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .system-overview .overview-insights-bubble-body p { margin: 0; }
@@ -1263,3 +1263,238 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
 .app-shell.system-overview .overview-updates-grid .important-dates-page::before { left: 4px; top: 7px; width: 3px; height: 3px; }
 .app-shell.system-overview .overview-updates-grid .important-dates-page::after { right: 4px; top: 7px; width: 3px; height: 3px; }
 .app-shell.system-overview .overview-updates-grid .important-dates .overview-chart-heading h2 { gap: 6px; font-size: 20.4px; }
+
+/* Neutral frosted surfaces across the System Overview dashboard. */
+.app-shell.system-overview > .main-area {
+  --dashboard-glass-fill: linear-gradient(155deg, #ffffffbf, #ffffff45);
+  --dashboard-glass-edge: #22222220;
+  --dashboard-glass-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #ffffff80, 0 4px 14px #00000012;
+  background: #f7f7f7;
+}
+
+.app-shell.system-overview > .main-area > .dashboard {
+  background: transparent;
+  border-color: var(--dashboard-glass-edge);
+}
+
+.app-shell.system-overview .dashboard :is(
+  .welcome-overview-main,
+  .metric-card.overview-stat-card,
+  .overview-chart[aria-labelledby],
+  .overview-insights,
+  .overview-updates-grid > .overview-chart,
+  .query-filter-bar,
+  .query-item,
+  .quick-action-shortcuts > a
+),
+.app-shell.system-overview .dashboard .overview-chart[aria-labelledby="performance-title"] :is(.performance-controls, .performance-chart),
+.app-shell.system-overview .dashboard .overview-insights-list > li {
+  background: var(--dashboard-glass-fill);
+  border-color: var(--dashboard-glass-edge);
+  box-shadow: var(--dashboard-glass-shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell.system-overview .dashboard .welcome-overview-main {
+  border-color: #a69bae;
+}
+
+.app-shell.system-overview .dashboard :is(
+  .metric-card.overview-stat-card,
+  .overview-updates-grid > .overview-chart,
+  .query-item,
+  .quick-action-shortcuts > a
+):is(:hover, :focus-visible) {
+  background: var(--dashboard-glass-fill);
+  border-color: #22222240;
+  box-shadow: var(--dashboard-glass-shadow), 0 6px 18px #00000015;
+}
+
+.app-shell.system-overview .dashboard .overview-stat-card::before,
+.app-shell.system-overview .dashboard .quick-action-content::before {
+  background: none;
+}
+
+.app-shell.system-overview .dashboard .quick-action-shortcuts::before {
+  background: radial-gradient(circle, transparent 57%, #0000000a 58%, #ffffff50 75%);
+  border-color: var(--dashboard-glass-edge);
+  box-shadow: var(--dashboard-glass-shadow);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-shell.system-overview > .main-area {
+    --dashboard-glass-fill: #fff;
+  }
+
+  .app-shell.system-overview .dashboard :is(
+    .welcome-overview-main,
+    .metric-card.overview-stat-card,
+    .overview-chart[aria-labelledby],
+    .overview-insights,
+    .query-filter-bar,
+    .query-item,
+    .quick-action-shortcuts > a
+  ),
+  .app-shell.system-overview .dashboard .overview-chart[aria-labelledby="performance-title"] :is(.performance-controls, .performance-chart),
+  .app-shell.system-overview .dashboard .overview-insights-list > li {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Quick Actions: title and button share one row; both scale with the card. */
+.app-shell.system-overview .dashboard .overview-chart.quick-actions {
+  padding-inline: 10px;
+}
+.app-shell.system-overview .dashboard .quick-actions .overview-chart-heading {
+  container-type: inline-size;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.app-shell.system-overview .dashboard .quick-actions #quick-actions-title {
+  gap: min(8px, 2cqi);
+  min-width: 0;
+  font-size: min(20px, 5.6cqi);
+  white-space: nowrap;
+}
+.app-shell.system-overview .dashboard .quick-actions #quick-actions-title > svg {
+  flex: none;
+  width: min(32px, 9cqi);
+  height: min(32px, 9cqi);
+}
+.app-shell.system-overview .dashboard .quick-actions .quick-action-add-button {
+  flex: none;
+  gap: 3px;
+  padding-inline: min(9px, 1.6cqi);
+  font-size: min(13px, calc(4cqi + 1px));
+}
+.app-shell.system-overview .dashboard .quick-actions .quick-action-add-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Category filters: always one row; pills scale with the bar. */
+.app-shell.system-overview .dashboard .query-filter-bar {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.app-shell.system-overview .dashboard .query-filter-label {
+  font-size: 12px;
+  letter-spacing: .4px;
+}
+.app-shell.system-overview .dashboard .topic-pills {
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: clamp(4px, .6cqi, 10px);
+  min-width: 0;
+  overflow-x: auto;
+  padding-block: 4px;
+}
+.app-shell.system-overview .dashboard .topic-pills button,
+.app-shell.system-overview .dashboard .topic-pills button.selected {
+  flex: 1 0 auto;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: clamp(5px, .8cqi, 16px);
+  font-size: clamp(12px, 1.35cqi, 14px);
+  white-space: nowrap;
+}
+.app-shell.system-overview .dashboard .topic-pills [data-query-filter] > svg {
+  width: clamp(18px, 2.2cqi, 28px);
+  height: clamp(18px, 2.2cqi, 28px);
+}
+/* Not enough room beside the label: the label takes its own line. */
+@container (max-width: 1000px) {
+  .app-shell.system-overview .dashboard .query-filter-label { flex-basis: 100%; }
+  .app-shell.system-overview .dashboard .topic-pills { flex-basis: 100%; }
+}
+
+/* Academic Performance lines up with the Welcome card: same columns as the row above.
+   (`~`, because a script tag sits between the two rows.) */
+@media (min-width: 1051px) {
+  .app-shell.system-overview .dashboard > .welcome-hero:has(> .overview-insights:not([hidden])) ~ .overview-primary-grid:has(> article:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 30%, 400px);
+    column-gap: clamp(20px, 2.5vw, 36px);
+  }
+}
+
+/* Ask AI: the three summary cards are not shown (the chat still answers from their figures). */
+.app-shell.system-overview .overview-insights .overview-insights-list { display: none; }
+.app-shell.system-overview .overview-insights .overview-insights-ask { margin-top: auto; }
+@media (min-width: 1051px) {
+  .app-shell.system-overview > .main-area > .dashboard > .welcome-hero > .overview-insights:not([hidden]) {
+    align-self: stretch;
+    height: auto;
+  }
+}
+
+.app-shell.system-overview .overview-insights .overview-insights-start {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 90px;
+  padding: 24px 12px;
+  text-align: center;
+}
+.app-shell.system-overview .overview-insights-start h3 {
+  margin: 0 0 6px;
+  color: #2c1a47;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.app-shell.system-overview .overview-insights-start > p {
+  max-width: 34ch;
+  margin: 0;
+  color: #71677e;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.app-shell.system-overview .overview-insights-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.app-shell.system-overview .overview-insights-suggestions button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #e5daf0;
+  border-radius: 999px;
+  background: #ffffffc9;
+  color: #5b4770;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.app-shell.system-overview .overview-insights-suggestions button:hover {
+  transform: translateY(-1px);
+  border-color: #bda2dc;
+  background: #fff;
+  color: #552292;
+}
+.app-shell.system-overview .overview-insights-suggestions button:focus-visible {
+  outline: 2px solid #8d6bd3;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .app-shell.system-overview .overview-insights-suggestions {
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .app-shell.system-overview .overview-insights-suggestions button {
+    padding-inline: 10px;
+  }
+}
+.app-shell.system-overview .overview-insights .overview-insights-start[hidden] { display: none; }

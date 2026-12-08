@@ -3439,7 +3439,7 @@ body:has(.app-shell) .site-assistant-launcher,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .app-shell > .main-area > .topbar .top-actions :is(.top-pill, .notification)::after {
+  .app-shell:not(.system-overview) > .main-area > .topbar .top-actions :is(.top-pill, .notification)::after {
     content: "";
     position: absolute;
     inset: 1px;
@@ -3495,7 +3495,7 @@ body:has(.app-shell) .site-assistant-launcher,
 
   .app-shell > .main-area > .topbar .header-modules-trigger { inline-size: 116px; }
   .app-shell > .main-area > .topbar #intelligent-apps-trigger { inline-size: 190px; }
-  .app-shell > .main-area > .topbar #ai-edge-trigger { inline-size: 112px; }
+  .app-shell > .main-area > .topbar .top-actions > #ai-edge-trigger { inline-size: 112px; }
 }
 
 @media (max-width: 760px) {
@@ -3536,6 +3536,10 @@ body:has(.app-shell) .site-assistant-launcher,
 
 .app-shell > .sidebar .brand > .brand-logo[src$="/legacy.png"] {
   scale: .70;
+}
+
+.app-shell:not(.sidebar-collapsed) > .sidebar .brand > .brand-logo[src$="/legacy.png"] {
+  scale: .95;
 }
 
 .app-shell > .sidebar > .brand + .side-nav,
@@ -3802,89 +3806,6 @@ html.modules-page .main-area :is(
     6px 0 24px #1d063633;
 }
 
-<<<<<<< HEAD
-/* CRT-inspired Ask AI navigation control. */
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 28px;
-  background:
-    var(--overview-shortcut-glass, linear-gradient(150deg, #fffffff7, #f8f3fbcf 63%, #fff7efdd)) padding-box,
-    linear-gradient(128deg, #fff 10%, #c9b0df 55%, #efb383) border-box;
-  box-shadow: inset 0 1px 1px #fff, inset 0 -2px 3px #ffffffa8, 0 4px 9px #4825651c;
-  transition: background .18s ease, box-shadow .18s ease, color .18s ease;
-}
-
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger > svg,
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger .ask-ai-label {
-  position: relative;
-  z-index: 1;
-}
-
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger .ask-ai-label {
-  align-items: center;
-  display: inline-flex;
-  color: #101936;
-  font-family: "Courier New", Courier, monospace !important;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger:is(:hover, :focus-visible) {
-  border-color: transparent;
-  background:
-    linear-gradient(150deg, #fff, #f4eafa 66%, #fff1e4) padding-box,
-    linear-gradient(128deg, #a56ed4, #773ab6 48%, #ef792b) border-box;
-  box-shadow: inset 0 1px 1px #fff, 0 4px 12px #64349524;
-}
-
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger:is(:hover, :focus-visible) .ask-ai-label {
-  color: #9d5dff !important;
-  text-shadow: 0 0 12px rgb(157 92 255 / 70%), 0 0 24px rgb(157 92 255 / 30%);
-}
-
-.app-shell.system-overview > .main-area > .topbar #overview-insights-trigger .ask-ai-label::after {
-  width: 7px;
-  height: 13px;
-  margin-left: 5px;
-  background: #9d5dff;
-  box-shadow: 0 0 10px #9d5dff;
-  content: "";
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .app-shell.system-overview > .main-area > .topbar #overview-insights-trigger:is(:hover, :focus-visible) .ask-ai-label {
-    animation: ask-ai-neon-type 360ms steps(6, end) both;
-  }
-
-  .app-shell.system-overview > .main-area > .topbar #overview-insights-trigger:is(:hover, :focus-visible) .ask-ai-label::after {
-    animation: ask-ai-neon-cursor 800ms step-end infinite;
-  }
-}
-
-@keyframes ask-ai-neon-type {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-
-@keyframes ask-ai-neon-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-shell.system-overview > .main-area > .topbar #overview-insights-trigger {
-    transition: none;
-  }
-
-  .app-shell.system-overview > .main-area > .topbar #overview-insights-trigger .ask-ai-label::after {
-    display: none;
-=======
 .app-shell:is(:not(.sidebar-collapsed), [data-mobile-menu-open]) > .sidebar::before {
   content: "";
   position: absolute;
@@ -3911,7 +3832,6 @@ html.modules-page .main-area :is(
     to {
       background-position: 100% 0, 0 0;
     }
->>>>>>> c7a986f401ea28fd5fd8cb69b8287e14271bf966
   }
 }
 
@@ -3920,4 +3840,25 @@ html.modules-page .main-area :is(
 .app-shell :is([class*="icon"], [class*="mark"], [class*="lucide"], .choice-badge, .choice-tick, .important-dates-page, .overview-insights-robot) {
   animation: none !important;
   transition: none !important;
+}
+
+/* A little breathing room under the 25-year logo. */
+.app-shell:not(.sidebar-collapsed) > .sidebar .brand:has(> .brand-logo[src$="/legacy.png"]) {
+  margin-block-end: 3px;
+}
+
+/* Remaining sidebar and header details, matched to System Overview. */
+.app-shell > .sidebar .sidebar-modules-toggle[aria-expanded="true"] {
+  border-color: #b7c9dc40;
+  background-color: #ffffff0d;
+}
+.app-shell:not(.system-overview) > .main-area > .topbar .global-search { flex: 0 1 auto; width: min(520px, 42vw); max-width: none; }
+.app-shell:not(.system-overview) > .main-area > .topbar .global-search-prompt { font-weight: 400 !important; }
+.app-shell:not(.system-overview) > .main-area > .topbar .top-actions { margin-left: auto; }
+.app-shell:not(.system-overview) > .main-area > .topbar #intelligent-apps-trigger { font-weight: 680 !important; }
+.app-shell:not(.system-overview) > .main-area > .topbar .global-search-kbd { padding: 0 6px; }
+.app-shell:not(.system-overview) > .main-area > .topbar .notification > svg { width: 27px; height: 27px; }
+@media (max-width: 760px) {
+  .app-shell:not(.system-overview) > .main-area > .topbar .global-search { width: 100%; }
+  .app-shell:not(.system-overview)[data-mobile-navigation] .top-actions > .intelligent-apps-dropdown { grid-column: 1 / 9; }
 }
