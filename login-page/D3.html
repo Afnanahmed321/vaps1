@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>D3 | Ai-Vidyalaya</title>
+  <title>Sign in | Ai-Vidyalaya</title>
   <script>
     const backgroundPreview = new URLSearchParams(location.search).has('background');
     if (backgroundPreview) document.documentElement.classList.add('background-preview');
@@ -570,8 +570,8 @@
       </section>
       <form class="login panel">
         <header><i aria-hidden="true"><span class="icon icon-person" aria-hidden="true"></span></i><div><h2>Sign In</h2><p>Enter your credentials to access your portal</p></div></header>
-        <label class="field"><span class="icon icon-person" aria-hidden="true"></span><input placeholder="Username" aria-label="Username" autocomplete="username" required></label>
-        <label class="field"><span class="icon icon-lock" aria-hidden="true"></span><input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button id="show-password" type="button" aria-label="Show password"><span class="icon icon-eye" aria-hidden="true"></span></button></label>
+        <label class="field"><span class="icon icon-person" aria-hidden="true"></span><input id="username" name="username" type="text" placeholder="Username" aria-label="Username" autocomplete="username" maxlength="80" required></label>
+        <label class="field"><span class="icon icon-lock" aria-hidden="true"></span><input id="password" name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button id="show-password" type="button" aria-label="Show password"><span class="icon icon-eye" aria-hidden="true"></span></button></label>
         <div class="login-options"><label><input type="checkbox" checked> Remember me</label><button class="text-button" type="button">Forgot User Name?</button></div>
         <button class="orange" type="submit">Sign In &nbsp; →</button>
         <div class="divider">OR</div>
@@ -723,7 +723,9 @@
 
     const password = document.getElementById('password');
     const showPassword = document.getElementById('show-password');
+    const username = document.getElementById('username');
 
+    username.addEventListener('input', () => username.setCustomValidity(''));
     showPassword.addEventListener('click', () => {
       const wasHidden = password.type === 'password';
       password.type = wasHidden ? 'text' : 'password';
@@ -732,6 +734,15 @@
 
     document.querySelector('.login').addEventListener('submit', (event) => {
       event.preventDefault();
+      const name = username.value.trim();
+      if (!name) {
+        username.setCustomValidity('Enter your username.');
+        username.reportValidity();
+        return;
+      }
+      const dashboard = new URL('../System%20Overview/html%20%26%20css%20files/index.html', location.href);
+      dashboard.hash = new URLSearchParams({ 'login-name': name }).toString();
+      location.replace(dashboard.href);
     });
   </script>
 </body>

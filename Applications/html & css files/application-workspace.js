@@ -24,6 +24,10 @@
   const progress = '<span class="applications-preview-progress"><span></span><span></span><span></span><span></span><span></span></span>';
   const home = el("section", undefined, "applications-home");
   home.innerHTML = `
+    <header class="applications-page-banner">
+      <span class="applications-page-banner-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
+      <div><h1>Applications</h1><p>Create a student report your way. Choose manual setup or let AI guide you.</p></div>
+    </header>
     <div class="applications-choices">
       <article class="applications-choice" aria-labelledby="manual-entry-title">
         <div class="applications-choice-heading">

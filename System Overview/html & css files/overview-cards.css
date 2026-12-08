@@ -1439,8 +1439,8 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 90px;
-  padding: 24px 12px;
+  min-height: 72px;
+  padding: 12px 10px;
   text-align: center;
 }
 .app-shell.system-overview .overview-insights-start h3 {
@@ -1463,7 +1463,7 @@ body dialog.quick-action-editor .quick-action-editor-search svg { color: #7541a3
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .app-shell.system-overview .overview-insights-suggestions button {
   min-height: 34px;

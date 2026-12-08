@@ -1395,7 +1395,6 @@
       renderPreview();
       get("report-logo").hidden = !get("show-logo").checked;
       get("preview-title").textContent = report.title;
-      get("preview-school").textContent = report.school;
       get("preview-year").textContent = displayYear(year);
       get("preview-meta").textContent = `${report.count.toLocaleString()} ${report.count === 1 ? "record" : "records"}${report.date ? " · " + report.date : ""} · Generated ${new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}`;
       get("preview-filters").textContent = filterSummary;

@@ -9,7 +9,7 @@
   <script>
     const dashboardLogin = (() => {
       const key = "vaps-dashboard-name";
-      const loginUrl = new URL("../../Login/name-login.html", location.href);
+      const loginUrl = new URL("../../login-page/D3.html", location.href);
       const submittedName = new URLSearchParams(location.hash.slice(1)).get("login-name")?.trim().slice(0, 80);
       const readName = () => {
         try {
@@ -118,7 +118,7 @@
 
 <dialog class="site-intro" id="site-intro" aria-label="VAPS School ERP anniversary intro">
   <canvas class="site-intro-edge-fill" width="320" height="180" aria-hidden="true"></canvas>
-  <video muted playsinline preload="none" aria-label="VAPS School ERP anniversary video"></video>
+  <video muted playsinline preload="none" aria-label="VAPS School ERP welcome video"></video>
   <button type="button" class="site-intro-play" hidden>Play intro</button>
 </dialog>
 <script>
@@ -195,7 +195,7 @@
     if (edgeContext && video.requestVideoFrameCallback) {
       edgeFrame = video.requestVideoFrameCallback(paintVideoEdges);
     }
-    video.src = "../../assets/video/VAPS%20School%20ERP%20%C2%B7%20Anniversary%20splash%20-%205.mp4";
+    video.src = "../../assets/video/login-intro.mp4";
     playIntro();
   })();
 </script>
@@ -246,7 +246,7 @@
     <div class="sidebar-waves" aria-hidden="true"><span></span><span></span></div>
   </aside>
 
-  <main class="main-area">
+  <main class="main-area" id="system-overview-content">
 
     <header class="topbar">
       <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="app-sidebar" title="Collapse sidebar">
@@ -345,7 +345,7 @@
           </div>
           <div class="metrics-grid students-overview-grid">
 
-            <a href="../../Applications/html%20%26%20css%20files/application.html#register-form" class="metric-card overview-stat-card blue" data-dashboard-roles="admin principal">
+            <a href="../../Applications/html%20%26%20css%20files/application.html" class="metric-card overview-stat-card blue" data-dashboard-roles="admin principal">
               <div class="metric-icon">
                 <svg class="metric-card-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6.5 4.5h6.8l4.2 4.2v10.8H6.5zM13 4.5V9h4.5M9 11.5h2.5M9 14.2h6M9 16.9h4" fill="none" stroke="#0676cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1294,6 +1294,11 @@
       <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7d36b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5V6a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6v10.5M5 16.5h14l2.4 2.1c.4.4.1 1-.4 1H3c-.5 0-.8-.6-.4-1Z"/></svg> VAPS Digital Campus</span>
       <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e87508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 3.5c.7-.4 1.4-.2 1.8.5l1.7 3.1c.3.6.2 1.2-.3 1.6l-1.2 1.1a13.2 13.2 0 0 0 6.6 6.6l1.1-1.2c.4-.5 1-.6 1.6-.3l3.1 1.7c.7.4.9 1.1.5 1.8l-1 1.7c-.4.7-1.2 1.1-2 1-7.4-1-13.7-7.2-14.6-14.6-.1-.8.3-1.6 1-2Z"/><path d="M14 3.2a7 7 0 0 1 6.8 6.8M14 6.8a3.4 3.4 0 0 1 3.2 3.2"/></svg> School ERP</span>
     </footer>
+    <div class="overview-scrollbar" id="overview-scrollbar" role="scrollbar" tabindex="0"
+      aria-label="Page scroll position" aria-controls="system-overview-content"
+      aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="overview-scrollbar-thumb"></span>
+    </div>
   </main>
 </div>
 
@@ -3066,7 +3071,7 @@
     queriesSearchInput?.focus();
   });
 
-  document.getElementById("hero-role-name").textContent = dashboardLogin.name || "Admin";
+  document.getElementById("hero-role-name").textContent = "User";
   document.querySelector(".profile-signout")?.addEventListener("click", dashboardLogin.logout);
 
   // Live Global Search across pages, modules, quick actions, and queries
@@ -3357,5 +3362,71 @@
   <script src="metrics-carousel.js?v=center-burst"></script>
   <script src="../../workspace-module-menu.js?v=bright-nav-1" data-module-menu></script>
   <script src="../../workspace-motion.js?v=7" data-workspace-motion></script>
+  <script>
+    (() => {
+      const rail = document.getElementById("overview-scrollbar");
+      const main = document.querySelector(".app-shell.system-overview > .main-area");
+      const moduleView = document.getElementById("workspace-module-view");
+      const thumb = rail?.querySelector(".overview-scrollbar-thumb");
+      if (!rail || !main || !thumb) return;
+
+      let dragOffset = null;
+      const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const update = () => {
+        const page = document.documentElement;
+        rail.hidden = Boolean(moduleView && !moduleView.hidden);
+        const trackHeight = rail.clientHeight;
+        const thumbHeight = maxScroll() > 0
+          ? Math.min(trackHeight, Math.max(42, trackHeight * window.innerHeight / page.scrollHeight))
+          : trackHeight;
+        const travel = Math.max(0, trackHeight - thumbHeight);
+        const scrollRatio = maxScroll() ? Math.min(1, Math.max(0, window.scrollY / maxScroll())) : 0;
+        thumb.style.height = `${thumbHeight}px`;
+        thumb.style.top = `${travel * scrollRatio}px`;
+        rail.setAttribute("aria-valuenow", String(Math.round(scrollRatio * 100)));
+      };
+
+      const moveThumbTo = (clientY) => {
+        const rect = rail.getBoundingClientRect();
+        const trackHeight = rail.clientHeight;
+        const thumbHeight = thumb.offsetHeight;
+        const travel = Math.max(1, trackHeight - thumbHeight);
+        const ratio = Math.min(1, Math.max(0, (clientY - rect.top - dragOffset) / travel));
+        window.scrollTo({ top: ratio * maxScroll(), behavior: "auto" });
+      };
+      rail.addEventListener("pointerdown", (event) => {
+        if (rail.hidden) return;
+        event.preventDefault();
+        const thumbRect = thumb.getBoundingClientRect();
+        dragOffset = event.target === thumb ? event.clientY - thumbRect.top : thumb.offsetHeight / 2;
+        rail.setPointerCapture(event.pointerId);
+        moveThumbTo(event.clientY);
+      });
+      rail.addEventListener("pointermove", (event) => {
+        if (dragOffset !== null) moveThumbTo(event.clientY);
+      });
+      const stopDragging = () => { dragOffset = null; };
+      rail.addEventListener("pointerup", stopDragging);
+      rail.addEventListener("pointercancel", stopDragging);
+      rail.addEventListener("keydown", (event) => {
+        const pageStep = window.innerHeight * 0.8;
+        const keyTargets = {
+          ArrowDown: window.scrollY + 48,
+          ArrowUp: window.scrollY - 48,
+          PageDown: window.scrollY + pageStep,
+          PageUp: window.scrollY - pageStep,
+          Home: 0,
+          End: maxScroll()
+        };
+        if (!Object.hasOwn(keyTargets, event.key)) return;
+        event.preventDefault();
+        window.scrollTo({ top: keyTargets[event.key], behavior: "smooth" });
+      });
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      if ("ResizeObserver" in window) new ResizeObserver(update).observe(main);
+      update();
+    })();
+  </script>
 </body>
 </html>

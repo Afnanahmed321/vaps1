@@ -3474,11 +3474,11 @@ a.ai-edge-app { text-decoration: none; }
   display: grid;
   flex: 1;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: minmax(200px, 1fr);
+  grid-template-rows: minmax(160px, 1fr);
   gap: 10px;
   min-width: 0;
-  margin-block: 12px 4px;
-  padding: 25px 12px 32px;
+  margin-block: 8px 2px;
+  padding: 18px 10px 28px;
   overflow-x: auto;
   border: 1px solid #e0e8f1;
   border-radius: 14px;
@@ -5711,8 +5711,8 @@ a.sidebar-module-button { text-decoration: none; }
 
 .app-shell.system-overview > .main-area:not(.show-configuration) > .dashboard > .welcome-hero .hero-greeting {
   margin-bottom: 5px;
-  font-size: clamp(21px, 2.45cqw, 41px);
-  line-height: 1.2;
+  font-size: clamp(18px, 2cqw, 32px);
+  line-height: 1.25;
 }
 
 .app-shell.system-overview > .main-area:not(.show-configuration) > .dashboard > .welcome-hero .hero-copy h1 {
@@ -6757,6 +6757,81 @@ a.sidebar-module-button { text-decoration: none; }
 .app-shell.system-overview > .main-area > .page-footer {
   font-size: 13.5px;
   min-height: 54px;
+}
+
+html:has(.app-shell.system-overview) { scrollbar-width: none; }
+html:has(.app-shell.system-overview)::-webkit-scrollbar { display: none; }
+
+.app-shell.system-overview .overview-scrollbar {
+  position: fixed;
+  inset-inline-end: 8px;
+  top: clamp(88px, 12vh, 132px);
+  bottom: clamp(72px, 10vh, 108px);
+  z-index: 8;
+  width: 14px;
+  overflow: visible;
+  touch-action: none;
+  border: 1px solid #ffffff76;
+  border-radius: 999px;
+  background: #ffffff10;
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 0 0 1px #ffffff26, 0 2px 10px #39235114;
+  cursor: pointer;
+  transition: width 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.app-shell.system-overview .overview-scrollbar[hidden] { display: none; }
+.app-shell.system-overview .overview-scrollbar:hover,
+.app-shell.system-overview .overview-scrollbar:focus-visible,
+.app-shell.system-overview .overview-scrollbar:active { width: 18px; }
+.app-shell.system-overview .overview-scrollbar:focus-visible {
+  outline: 2px solid #8c58b2;
+  outline-offset: 3px;
+}
+.overview-scrollbar-thumb {
+  position: absolute;
+  inset-inline: 2px;
+  top: 0;
+  display: block;
+  overflow: hidden;
+  min-height: 42px;
+  border: 1px solid #ffffffa6;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #9c67c3 0%, #542783 58%, #7136a7 82%, #ff9a32 100%);
+  box-shadow: inset 0 1px 0 #ffffff72, 0 2px 8px #3d126844;
+  pointer-events: none;
+  transition: filter 150ms ease;
+}
+.overview-scrollbar-thumb::after {
+  position: absolute;
+  inset: -55% -35%;
+  background: linear-gradient(180deg, transparent 38%, #ffffffa8 50%, transparent 62%);
+  content: "";
+  opacity: .8;
+  transform: translateY(-70%);
+}
+.overview-scrollbar:hover .overview-scrollbar-thumb { filter: brightness(1.12); }
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell.system-overview .overview-scrollbar { animation: overview-scrollbar-pulse 2.6s ease-in-out infinite; }
+  .overview-scrollbar-thumb::after { animation: overview-scrollbar-shimmer 2.8s ease-in-out infinite; }
+}
+@keyframes overview-scrollbar-pulse {
+  50% { box-shadow: inset 0 0 0 1px #ffffff42, 0 2px 13px #7849a62e; }
+}
+@keyframes overview-scrollbar-shimmer {
+  to { transform: translateY(70%); }
+}
+@media (max-width: 600px) {
+  .app-shell.system-overview .overview-scrollbar {
+    inset-inline-end: 3px;
+    top: 76px;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    width: 12px;
+  }
+  .app-shell.system-overview .overview-scrollbar:hover,
+  .app-shell.system-overview .overview-scrollbar:focus-visible,
+  .app-shell.system-overview .overview-scrollbar:active { width: 15px; }
+  .overview-scrollbar-thumb { inset-inline: 1px; }
 }
 
 /* Responsive adjustments for enhanced typography */
@@ -8027,7 +8102,7 @@ a.sidebar-module-button { text-decoration: none; }
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  block-size: 340px;
+  block-size: 260px;
   padding-block: 4px;
 }
 
@@ -8341,7 +8416,7 @@ a.sidebar-module-button { text-decoration: none; }
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  padding: 18px;
+  padding: 14px;
   border: 1px solid #e2d8ef;
   border-radius: 18px;
   background:
@@ -8381,8 +8456,8 @@ a.sidebar-module-button { text-decoration: none; }
   grid-template-columns: minmax(0, 1fr) clamp(60px, 6vw, 76px);
   gap: 8px;
   width: 100%;
-  min-height: 82px;
-  margin-bottom: 12px;
+  min-height: 64px;
+  margin-bottom: 8px;
   padding: 10px 16px;
   border: 1px solid #8050ad;
   border-radius: 16px;
@@ -8903,6 +8978,19 @@ a.sidebar-module-button { text-decoration: none; }
 
 .app-shell.system-overview .dashboard .metric-card.overview-stat-card:not([hidden]) {
   column-gap: 28px;
+}
+
+/* Keep the performance chart and quick action art in view on short displays. */
+@media (min-width: 1051px) and (max-height: 700px) {
+  .system-overview .quick-action-content {
+    block-size: clamp(180px, 42vh, 250px);
+  }
+
+  .system-overview .overview-chart[aria-labelledby="performance-title"] .performance-chart {
+    grid-template-rows: minmax(140px, 1fr);
+    margin-block: 8px 2px;
+    padding: 16px 10px 26px;
+  }
 }
 
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
