@@ -3889,7 +3889,7 @@ html.modules-page .main-area :is(
   border-color: #b7c9dc40;
   background-color: #ffffff0d;
 }
-.app-shell:not(.system-overview) > .main-area > .topbar .global-search { flex: 0 1 auto; width: min(520px, 42vw); max-width: none; }
+.app-shell:not(.system-overview) > .main-area > .topbar .global-search { flex: 0 1 auto; width: min(820px, 68vw); max-width: none; }
 .app-shell:not(.system-overview) > .main-area > .topbar .global-search-prompt { font-weight: 400 !important; }
 .app-shell:not(.system-overview) > .main-area > .topbar .top-actions { margin-left: auto; }
 .app-shell:not(.system-overview) > .main-area > .topbar #intelligent-apps-trigger { font-weight: 680 !important; }

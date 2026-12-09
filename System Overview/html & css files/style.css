@@ -5519,7 +5519,7 @@ a.sidebar-module-button { text-decoration: none; }
 .app-shell.system-overview > .main-area > .topbar .global-search {
   position: relative;
   height: 46px;
-  width: min(520px, 42vw);
+  width: min(820px, 68vw);
   padding: 0 16px;
   gap: 11px;
   border: 1px solid var(--school-border);
