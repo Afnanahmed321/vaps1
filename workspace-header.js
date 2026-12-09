@@ -39,10 +39,6 @@
       <i data-lucide="search" aria-hidden="true"></i>
       <span class="global-search-field">
         <input type="search" placeholder="Search pages, modules, actions, queries..." aria-label="Search pages, modules, actions, and queries" autocomplete="off" />
-        <span class="global-search-prompt" aria-hidden="true">
-          <span>Search</span>
-          <span class="global-search-prompt-words"><span>pages</span><span>modules</span><span>actions</span><span>queries</span></span>
-        </span>
       </span>
       <kbd class="global-search-kbd" aria-hidden="true">/</kbd>
     </label>

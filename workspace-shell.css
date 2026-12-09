@@ -3387,7 +3387,7 @@ body:has(.app-shell) .site-assistant-launcher,
 
 @media (prefers-reduced-motion: no-preference) {
   .app-shell > .main-area > .topbar .global-search input::placeholder {
-    opacity: 0;
+    opacity: 1;
   }
 
   .app-shell > .main-area > .topbar .global-search-field > * {

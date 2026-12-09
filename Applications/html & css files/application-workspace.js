@@ -40,7 +40,10 @@
             <span aria-hidden="true"></span>
           </button>
         </div>
-        <a class="applications-action" href="#register-form">Start Manual Entry <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <div class="applications-actions">
+          <a class="applications-action" href="#register-form">Start Manual Entry <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          <a class="applications-view-button" href="../../assets/video/manual.mp4" target="_blank" rel="noopener">View</a>
+        </div>
       </article>
       <span class="applications-or" aria-hidden="true">OR</span>
       <article class="applications-choice" aria-labelledby="ai-entry-title">
@@ -51,7 +54,10 @@
         <div class="applications-preview applications-preview-ai" aria-hidden="true">
           <video src="../../assets/video/AI.mp4" muted playsinline autoplay loop preload="auto" aria-label="AI report builder walkthrough"></video>
         </div>
-        <a class="applications-action" href="#guided-report">Start with AI <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <div class="applications-actions">
+          <a class="applications-action" href="#guided-report">Start with AI <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          <a class="applications-view-button" href="../../assets/video/AI.mp4" target="_blank" rel="noopener">View</a>
+        </div>
       </article>
     </div>`;
   form.before(home);

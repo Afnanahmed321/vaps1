@@ -403,6 +403,12 @@
   color: #fff;
 }
 .applications-preview-compose svg { width: 48%; height: 48%; }
+.applications-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.applications-actions .applications-action { flex: 1; }
 .applications-action {
   display: flex;
   align-items: center;
@@ -419,6 +425,24 @@
   text-decoration: none;
 }
 .applications-choice:last-child .applications-action { background: #ff921f; color: var(--report-ink); }
+.applications-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 76px;
+  padding: 8px 16px;
+  border: 1px solid #d8c8e8;
+  border-radius: clamp(9px, .95cqi, 15px);
+  background: #fff;
+  color: var(--report-purple);
+  font-family: inherit;
+  font-size: clamp(15px, 1.1vw, 17px);
+  font-weight: 700;
+  text-decoration: none;
+}
+.applications-view-button:hover { background: #f7f0fb; }
+.applications-view-button:focus-visible { outline: 2px solid #7541a7; outline-offset: 3px; }
 .applications-action:hover { filter: brightness(.94); }
 .applications-action:focus-visible { outline: 2px solid #7541a7; outline-offset: 3px; }
 .applications-action svg { width: 1em; height: 1em; }
