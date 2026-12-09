@@ -3924,3 +3924,22 @@ html.modules-page .main-area :is(
   background-position: 0 0, 100% 0;
   box-shadow: none;
 }
+
+/* VAPS logo - same box as the former placeholder */
+.app-shell > .sidebar .brand > img.brand-logo[src$="/vaps-logo.png"] {
+  display: block;
+  width: 100%;
+  height: 56px;
+  scale: 1;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  position: relative;
+  top: -5px;
+}
+@media (min-width: 761px) {
+  .app-shell.app-shell:not(.sidebar-collapsed) > .sidebar .brand:has(img[src$="/vaps-logo.png"]) {
+    height: 70px;
+    flex-basis: 70px;
+  }
+}

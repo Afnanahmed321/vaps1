@@ -2798,3 +2798,50 @@ body.preconfiguration-page .master-card .toolbar-actions { flex: none; }
 body.preconfiguration-page .master-card .card-heading > div { min-width: 0; }
 body.preconfiguration-page .master-card .card-heading p { white-space: normal; font-size: 14px; }
 body.preconfiguration-page .master-card .record-search { width: min(280px, 22vw); }
+
+/* Checkboxes (replace the former toggle switches) - box on the left of the label */
+.cfg-check {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.cfg-check .cfg-switch {
+  order: -1;
+  flex: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid #c9c1d8;
+  border-radius: 6px;
+  background: #fff;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.cfg-check .cfg-switch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.2 10.4l3.1 3.1 6.5-6.9' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.2 10.4l3.1 3.1 6.5-6.9' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), opacity .12s ease;
+}
+.cfg-check .cfg-switch:checked {
+  border-color: #6a3bb0;
+  background: linear-gradient(145deg, #8b5cd6, #5b30a6);
+  box-shadow: 0 0 0 3px rgba(106, 59, 176, .14);
+}
+.cfg-check .cfg-switch:checked::after { transform: scale(1); opacity: 1; }
+.cfg-check:hover .cfg-switch:not(:checked) { border-color: #8b5cd6; background: #f7f3fd; box-shadow: 0 0 0 3px rgba(106, 59, 176, .08); }
+.cfg-check:active .cfg-switch { transform: scale(.9); }
+.cfg-check .cfg-switch:focus-visible { outline: 2px solid #6a3bb0; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .cfg-check .cfg-switch { width: 19px; height: 19px; }
+}

@@ -43,6 +43,9 @@
       <kbd class="global-search-kbd" aria-hidden="true">/</kbd>
     </label>
     <div class="top-actions">
+      <a class="top-pill new-application-link" href="${new URL("../../Applications/html & css files/new-application.html", systemOverviewUrl).href}">
+        <i data-lucide="plus" aria-hidden="true"></i><span>New Application</span>
+      </a>
       <div class="intelligent-apps-dropdown">
         <button class="top-pill" id="intelligent-apps-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intelligent-apps-menu">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -105,7 +108,9 @@
   const sidebar = document.querySelector(".app-shell > .sidebar");
   const sidebarToggle = topbar.querySelector(".sidebar-toggle");
   const sidebarStorageKey = "vaps-sidebar-collapsed";
-  const setSidebarCollapsed = (collapsed) => {
+  // The New Application page always keeps the sidebar closed (and does not overwrite the saved preference).
+  const sidebarLocked = document.body.classList.contains("new-application-page");
+  const setSidebarCollapsed = (collapsed, persist = true) => {
     appShell?.classList.toggle("sidebar-collapsed", collapsed);
     const modulesToggle = sidebar?.querySelector(".sidebar-modules-toggle");
     const modules = sidebar?.querySelector("#sidebar-modules");
@@ -118,12 +123,14 @@
     sidebarToggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
     sidebarToggle.innerHTML = `<i data-lucide="${collapsed ? "panel-left-open" : "panel-left-close"}" aria-hidden="true"></i>`;
     if (window.lucide) window.lucide.createIcons({ root: sidebarToggle });
-    try { localStorage.setItem(sidebarStorageKey, String(collapsed)); } catch {}
+    if (persist && !sidebarLocked) { try { localStorage.setItem(sidebarStorageKey, String(collapsed)); } catch {} }
   };
   let savedSidebarState = false;
   try { savedSidebarState = localStorage.getItem(sidebarStorageKey) === "true"; } catch {}
-  setSidebarCollapsed(savedSidebarState);
+  setSidebarCollapsed(sidebarLocked || savedSidebarState);
+  if (sidebarLocked) { sidebarToggle.disabled = true; sidebarToggle.style.opacity = ".45"; sidebarToggle.style.cursor = "not-allowed"; }
   sidebarToggle.addEventListener("click", () => {
+    if (sidebarLocked) return;
     setSidebarCollapsed(!appShell?.classList.contains("sidebar-collapsed"));
   });
   sidebar?.setAttribute("id", "app-sidebar");
@@ -284,5 +291,16 @@
     try { sessionStorage.removeItem("vaps-dashboard-name"); } catch {}
     const loginUrl = new URL("login-page/D3.html", currentScript.src);
     location.assign(loginUrl.href);
+  });
+
+  // "New Application": close the sidebar smoothly, then open the page (header and sidebar stay visible).
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a.new-application-link");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    if (document.body.classList.contains("new-application-page")) return;
+    if (appShell?.classList.contains("sidebar-collapsed")) { location.assign(link.href); return; }
+    setSidebarCollapsed(true, false);
+    setTimeout(() => location.assign(link.href), 320);
   });
 })();
