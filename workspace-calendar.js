@@ -34,7 +34,8 @@
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(stored)) {
-      events = stored.filter((event) => event && !event.sample);
+      events = stored.filter((event) => event && !event.sample
+        && !(typeof event.title === "string" && event.title.trim().toLocaleLowerCase() === "k"));
       if (events.length !== stored.length) saveEvents();
     }
   } catch {}
@@ -103,7 +104,7 @@
     const next = sorted().filter(({ date }) => date >= today).slice(0, 8);
     const published = document.getElementById("important-dates-published");
     list.hidden = !next.length;
-    published.hidden = next.length > 0;
+    published.hidden = false;
     list.replaceChildren(...next.map((event) => {
       const item = element("li");
       const label = element("span", event.title);

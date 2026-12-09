@@ -38,7 +38,14 @@
     }
   }
 
-  let calendarUpdates = readList(activityKey);
+  const isStrayTestEntry = ({ title }) => typeof title === "string" && title.trim().toLocaleLowerCase() === "k";
+  let calendarUpdates = readList(activityKey).filter((entry) => !isStrayTestEntry(entry));
+  try {
+    const storedUpdates = JSON.parse(localStorage.getItem(activityKey));
+    if (Array.isArray(storedUpdates) && storedUpdates.length !== calendarUpdates.length) {
+      localStorage.setItem(activityKey, JSON.stringify(calendarUpdates));
+    }
+  } catch {}
 
   function node(tag, className, content) {
     const element = document.createElement(tag);
@@ -125,7 +132,7 @@
   });
   window.addEventListener("vaps:report-saved", render);
   window.addEventListener("storage", ({ key }) => {
-    if (key === activityKey || key === null) calendarUpdates = readList(activityKey);
+    if (key === activityKey || key === null) calendarUpdates = readList(activityKey).filter((entry) => !isStrayTestEntry(entry));
     if ([activityKey, calendarKey, reportKey, null].includes(key)) render();
   });
 

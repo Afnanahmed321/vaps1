@@ -56,6 +56,8 @@
     .phone { position: absolute; box-sizing: border-box; width: 39%; height: 97%; left: 30%; top: 0; transform: skew(-5deg) rotate(1deg); border: .55em solid #202020; border-radius: 3em; box-shadow: 0 0 0 2px #ddd, .6em .15em 0 #777, 0 .7em .8em #210337aa; background: linear-gradient(145deg,#eeebfa,#fff); color: #190b2f; padding: .45em .7em; display: flex; flex-direction: column; gap: .45em; }
     .camera { width: 36%; height: 1.15em; margin: 0 auto; border-radius: 2em; background: #222; }
     .brand { display: flex; justify-content: space-between; color: #3c0b68; font-weight: 900; }
+    .phone .brand-action { display: grid; width: 1.8em; height: 1.8em; place-items: center; border-radius: .55em; background: #f1e7fb; color: #65229a; }
+    .phone .brand-action svg { display: block; width: 1.35em; height: 1.35em; }
     .greeting { margin-top: .2em; font-weight: bold; line-height: 1.05; }
     .greeting b { font-size: 1.25em; color: #111; }
     .roles, .phone-nav { display: flex; justify-content: space-between; gap: .2em; text-align: center; font-size: .68em; }
@@ -424,6 +426,183 @@
       }
 
     }
+
+    /* Compact module-and-demo composition from the design reference. */
+    .lower > .modules-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.72fr) minmax(150px, .96fr);
+      align-items: stretch;
+      gap: clamp(10px, 1.2vw, 18px);
+      min-height: 0;
+      padding: clamp(12px, 1.35vw, 20px);
+      border: 1px solid #e6d7f5;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #f6eaff 0%, #fff 52%, #f2e6ff 100%);
+      box-shadow: 0 10px 24px #43157724, inset 0 1px #ffffff;
+    }
+    .modules-card > div:first-child { min-width: 0; }
+    .modules-card .card-label {
+      display: flex;
+      min-height: 1.8em;
+      align-items: center;
+      gap: .55em;
+      color: #28104a;
+      font-size: .92em;
+      font-weight: 700;
+    }
+    .modules-card > div:first-child > .card-label { transform: translateY(-7px); }
+    .lower > .story:is(:first-child, :nth-child(2)) > .card-label { font-weight: 700; }
+    .lower > .story:is(:first-child, :nth-child(2)) p { font-weight: 600; }
+    .lower > .story:first-child h3 { font-size: 1.9em; }
+    .modules-card .card-label svg {
+      width: 2em;
+      height: 2em;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .modules-card .modules {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(6px, .62vw, 9px);
+      margin-top: clamp(8px, .78vw, 12px);
+    }
+    .modules-card .modules > div {
+      display: flex;
+      min-width: 0;
+      min-height: clamp(36px, 3.4vw, 44px);
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(5px, .55vw, 8px);
+      padding: 4px clamp(7px, .75vw, 11px);
+      border: 1px solid #d7c2ec;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff, #fcfaff);
+      box-shadow: 0 2px 5px #35104f24, inset 0 1px #fff;
+      color: #281542;
+      font-size: clamp(11px, .94vw, 15px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .modules-card .modules .module-icon {
+      display: block;
+      width: clamp(21px, 1.8vw, 27px);
+      height: clamp(21px, 1.8vw, 27px);
+      flex: none;
+      margin: 0;
+      padding: 2px;
+      stroke: #24203b;
+      stroke-width: 1.8;
+    }
+    .modules-card .demo {
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: clamp(12px, 1.25vw, 19px);
+      border: 1px solid #6b3298;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #59208a 0%, #3c126c 58%, #2c0b58 100%);
+      box-shadow: inset 0 1px #ffffff33, 0 5px 12px #3c126c30;
+      color: #fff;
+      text-align: left;
+    }
+    .modules-card .demo::before {
+      position: absolute;
+      z-index: -1;
+      top: -55px;
+      right: -55px;
+      width: 140px;
+      height: 140px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px #ffffff0b, 0 0 0 34px #ffffff08;
+      content: "";
+      pointer-events: none;
+    }
+    .modules-card .demo .card-label {
+      min-height: 29px;
+      color: #ff8c35;
+    }
+    .modules-card .demo .card-label svg {
+      width: clamp(25px, 2.25vw, 34px);
+      height: clamp(25px, 2.25vw, 34px);
+      padding: 3px;
+      border-radius: 8px;
+      background: transparent;
+      box-shadow: none;
+      stroke: #ff7b2a;
+    }
+    .modules-card .demo h3 {
+      margin: 4px 0 5px;
+      color: #fff;
+      font-size: clamp(18px, 1.55vw, 24px);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+      white-space: normal;
+    }
+    .modules-card .demo p {
+      max-width: 22ch;
+      margin: 0;
+      color: #f3eafa;
+      font-size: clamp(11px, .95vw, 15px);
+      font-weight: 500;
+      line-height: 1.32;
+    }
+    .modules-card .demo .orange {
+      display: inline-flex;
+      width: 100%;
+      min-height: clamp(34px, 3.1vw, 45px);
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: auto;
+      padding: 0 clamp(10px, 1vw, 16px);
+      border: 1px solid #ff9a3d;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff8f00, #ff4c16);
+      box-shadow: 0 4px 10px #e54a2b4d, inset 0 1px #ffffff66;
+      color: #fff;
+      font-size: clamp(11px, .94vw, 15px);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .modules-card .demo .orange:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 13px #e54a2b66, inset 0 1px #ffffff66;
+    }
+    .modules-card .demo .orange:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    @media (max-width: 580px) {
+      .lower > .modules-card {
+        grid-template-columns: minmax(0, 1.65fr) minmax(112px, .95fr);
+        gap: 9px;
+        padding: 12px;
+      }
+      .modules-card .modules { gap: 6px; }
+      .modules-card .modules > div { gap: 4px; padding-inline: 6px; font-size: 10px; }
+      .modules-card .modules .module-icon { width: 20px; height: 20px; }
+      .modules-card .demo { padding: 10px; }
+      .modules-card .demo .orange { width: 100%; padding-inline: 5px; font-size: 10px; }
+    }
+    @media (max-width: 350px) {
+      .lower > .modules-card { grid-template-columns: minmax(0, 1fr); }
+      .modules-card .demo { min-height: 165px; }
+    }
+    @media (min-width: 1001px) {
+      .lower > .story:nth-child(2) h3 { margin-top: calc(.27em + 12px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modules-card .demo .orange { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -558,7 +737,7 @@
         </div>
         <div class="phone">
           <div class="camera" aria-hidden="true"></div>
-          <div class="brand"><span>✔ VAPS</span><span aria-hidden="true">♧ ●</span></div>
+          <div class="brand"><span>✔ VAPS</span><span class="brand-action" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="4.2"/><path d="M2.8 21v-1.7a7.2 7.2 0 0 1 14.4 0V21M19.3 7.5v6m-3-3h6"/></svg></span></div>
           <div class="greeting">Good Morning,<br><b>Mathi!</b></div>
           <div class="roles"><b>Admin</b><b>Principal</b><b>Teacher</b></div>
           <div class="metrics">
@@ -601,7 +780,7 @@
       </section>
       <section class="card panel modules-card">
         <div>
-          <div class="card-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#7200be"/><path d="M10 7h8m-8 5h8m-8 5h8M6 7h.1M6 12h.1M6 17h.1" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg>KEY ERP MODULES</div>
+          <div class="card-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 7h8m-8 5h8m-8 5h8M6 7h.1M6 12h.1M6 17h.1" stroke="#ff5100" stroke-width="1.75" stroke-linecap="round"/></svg>KEY ERP MODULES</div>
           <div class="modules">
             <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="translate(0 -0.38)"><path d="M4.75 18.72C4.75 16.49 7.65 15 12 15C16.35 15 19.25 16.49 19.25 18.72V21H4.75Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="12" cy="7.75" r="4" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg>Admissions</div>
             <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="translate(0 -0.25)"><path d="M12 7.25L9.78 6C8.53 5.3 7.39 5 5.96 5L3.8 5C3.06 5 2.75 5.32 2.75 6.05L2.75 16.2C2.75 16.93 3.06 17.25 3.8 17.25L5.96 17.25C7.39 17.25 8.53 17.55 9.78 18.25L12 19.5L12 7.25Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/><path d="M12 7.25L14.22 6C15.47 5.3 16.61 5 18.04 5L20.2 5C20.93 5 21.25 5.32 21.25 6.05L21.25 16.2C21.25 16.93 20.93 17.25 20.2 17.25L18.04 17.25C16.61 17.25 15.47 17.55 14.22 18.25L12 19.5L12 7.25Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/></g></svg>Academics</div>
@@ -615,7 +794,7 @@
           <div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="18" rx="2"/><path d="M7 2v5m10-5v5M2 9h20m-15 4h.1m4.9 0h.1m4.9 0h.1M7 17h.1m4.9 0h.1m4.9 0h.1"/></svg></div>
           <h3>Book a Demo</h3>
           <p>Get a personalized walkthrough of Ai-Vidyalaya ERP.</p>
-          <button type="button" class="orange">Schedule Now &nbsp; →</button>
+          <button type="button" class="orange">Schedule Now</button>
         </div>
       </section>
     </div>

@@ -3899,3 +3899,28 @@ html.modules-page .main-area :is(
   .app-shell:not(.system-overview) > .main-area > .topbar .global-search { width: 100%; }
   .app-shell:not(.system-overview)[data-mobile-navigation] .top-actions > .intelligent-apps-dropdown { grid-column: 1 / 9; }
 }
+
+/* Match the ChatGPT app panel to the current workspace sidebar surface. */
+.workspace-chatgpt-side {
+  background: var(--workspace-sidebar-surface);
+  box-shadow: inset -1px 0 0 #d5adff45;
+}
+.workspace-chatgpt-side::before {
+  border-color: #d5adff30;
+  box-shadow: 0 0 0 28px #d5adff0d, 0 0 0 62px #d5adff08;
+}
+.workspace-chatgpt-side::after {
+  inset: auto 0 0;
+  width: auto;
+  height: 25%;
+  max-height: 180px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse 92% 88% at 20% 130%, #a56df26b 0%, #9a60eb30 71%, transparent 73%),
+    radial-gradient(ellipse 92% 88% at 80% 150%, #e4b7ff42 0%, #ce96fa12 72%, transparent 74%);
+  background-size: 145% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 100% 0;
+  box-shadow: none;
+}
