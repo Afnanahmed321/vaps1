@@ -327,6 +327,7 @@
   object-fit: contain;
   background: #fbf6f0;
 }
+.applications-preview-manual > video { transform: scale(1.4); }
 .applications-video-toggle {
   position: absolute;
   top: 50%;
