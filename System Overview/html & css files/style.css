@@ -6755,8 +6755,8 @@ a.sidebar-module-button { text-decoration: none; }
 }
 
 .app-shell.system-overview > .main-area > .page-footer {
-  font-size: 13.5px;
-  min-height: 54px;
+  font-size: 15px;
+  min-height: 64px;
 }
 
 html:has(.app-shell.system-overview) { scrollbar-width: none; }

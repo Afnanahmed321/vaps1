@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in | Ai-Vidyalaya</title>
+  <link rel="stylesheet" href="../gilroy.css?v=inter-2">
   <script>
     const backgroundPreview = new URLSearchParams(location.search).has('background');
     if (backgroundPreview) document.documentElement.classList.add('background-preview');
@@ -14,7 +15,7 @@
     body { margin: 0; }
     button, input { font: inherit; }
     button { cursor: pointer; }
-    .d3 { min-height: 100vh; position: relative; isolation: isolate; overflow: hidden; padding: 3.6% 1.8% 3.5%; box-sizing: border-box; color: white; font: 500 clamp(13px, 1.05vw, 18px)/1.25 Arial, sans-serif; }
+    .d3 { min-height: 100vh; position: relative; isolation: isolate; overflow: hidden; padding: 3.6% 1.8% 3.5%; box-sizing: border-box; color: white; font: 500 clamp(13px, 1.05vw, 18px)/1.25 var(--site-font); }
     .design-nav { position: absolute; top: 12px; left: 2%; display: flex; gap: .4em; z-index: 2; }
     .design-nav a { text-decoration: none; color: white; font: inherit; font-size: .8em; background: #491176; border: 1px solid #ffffff60; border-radius: 20px; padding: .35em .8em; }
     .hero { display: grid; grid-template-columns: 32% 40% 28%; align-items: center; position: relative; z-index: 1; }
@@ -60,7 +61,7 @@
     .roles, .phone-nav { display: flex; justify-content: space-between; gap: .2em; text-align: center; font-size: .68em; }
     .roles b, .phone-nav b { border-radius: .65em; padding: .45em; background: #ffffffa0; flex: 1; }
     .roles b:first-child { background: #ff9200; color: white; }
-    .phone-nav { margin-top: auto; }
+    .phone-nav { display: none; }
     .phone-nav b:first-child { background: #370877; color: white; }
     .metrics { display: grid; grid-template-columns: repeat(2,1fr); gap: .45em; }
     .metrics > div { background: #fffdf7; border-radius: .7em; box-shadow: 0 2px 5px #36206726; padding: .42em; font-size: .74em; font-weight: bold; }
@@ -155,6 +156,10 @@
     .story .outline { position: absolute; bottom: 1.2em; left: 1.65em; }
     .illustration { width: 63%; height: 94%; overflow: visible; }
     .campus-art { right: 0; bottom: 0; }
+    .lower > .story:first-child { padding-right: 48%; text-align: center; background: #faf8ff; }
+    .lower > .story:first-child p { text-align: left; }
+    .lower > .story:first-child .outline { position: relative; inset: auto; align-self: flex-start; margin: auto 0 0; transform: none; }
+    .lower > .story:first-child .campus-art { right: 1em; width: 45%; height: 100%; border-radius: 2em !important; clip-path: inset(0 round 2em); overflow: hidden; object-fit: contain; object-position: right center; }
     .books-art { width: 46%; height: 76%; right: 1%; bottom: 1%; }
     .modules-card { margin-left: .55em; grid-template-columns: 1fr .53fr; }
     .modules { gap: .7em; }
@@ -581,7 +586,7 @@
     </div>
     <div class="lower">
       <section class="card panel story">
-        <img class="illustration campus-art" src="assets/campus.svg" alt="">
+        <img class="illustration campus-art" src="assets/about-vaps-building.jpg" alt="VAPS headquarters building">
         <div class="card-label"><span class="icon icon-target" aria-hidden="true"></span> ABOUT VAPS</div>
         <h3>Our Mission</h3>
         <p>To provide innovative consulting, IT solutions and services that empower educational institutions and build a smarter future.</p>
@@ -598,8 +603,12 @@
         <div>
           <div class="card-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#7200be"/><path d="M10 7h8m-8 5h8m-8 5h8M6 7h.1M6 12h.1M6 17h.1" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg>KEY ERP MODULES</div>
           <div class="modules">
-            <div><svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13a4 4 0 1 0 0-8m8 8a4 4 0 1 1 0-8M3 20v-2a4 4 0 0 1 4-4m14 6v-2a4 4 0 0 0-4-4M8 21v-3a4 4 0 0 1 8 0v3z"/></svg>Admissions</div><div><svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-4-1-7 0-10 2v16M5 3v13c2 0 4 1 5 2m9-15v13c-2 0-4 1-5 2"/></svg>Academics</div><div><svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM15 2v6h5M8 11h8m-8 4h8m-8 4h5"/></svg>Examinations</div>
-            <div><svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c0-4 18-4 18 0s-18 4-18 0Zm0 0v12c0 4 18 4 18 0V6M3 10c0 4 18 4 18 0M3 14c0 4 18 4 18 0"/></svg>Finance</div><div><svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13a4 4 0 1 0 0-8m8 8a4 4 0 1 1 0-8M3 20v-2a4 4 0 0 1 4-4m14 6v-2a4 4 0 0 0-4-4M8 21v-3a4 4 0 0 1 8 0v3z"/></svg>HR &amp; Payroll</div><div><svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-7h4v7zm7 0V8h4v13zm7 0V2h4v19z"/></svg>Reports</div>
+            <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="translate(0 -0.38)"><path d="M4.75 18.72C4.75 16.49 7.65 15 12 15C16.35 15 19.25 16.49 19.25 18.72V21H4.75Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="12" cy="7.75" r="4" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg>Admissions</div>
+            <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="translate(0 -0.25)"><path d="M12 7.25L9.78 6C8.53 5.3 7.39 5 5.96 5L3.8 5C3.06 5 2.75 5.32 2.75 6.05L2.75 16.2C2.75 16.93 3.06 17.25 3.8 17.25L5.96 17.25C7.39 17.25 8.53 17.55 9.78 18.25L12 19.5L12 7.25Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/><path d="M12 7.25L14.22 6C15.47 5.3 16.61 5 18.04 5L20.2 5C20.93 5 21.25 5.32 21.25 6.05L21.25 16.2C21.25 16.93 20.93 17.25 20.2 17.25L18.04 17.25C16.61 17.25 15.47 17.55 14.22 18.25L12 19.5L12 7.25Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/></g></svg>Academics</div>
+            <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.75 2.75L13.5 2.75L19.25 8.5L19.25 21.25L4.75 21.25L4.75 2.75Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M12.5 2.75L12.5 9.5L19.25 9.5" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M8.25 13.5H15.75" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M8.25 17.25H12.75" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/></svg>Examinations</div>
+            <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.75 6A7.25 3 0 0 1 19.25 6V18A7.25 3 0 0 1 4.75 18Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M5.35 7.2A7.25 3 0 0 0 18.65 7.2" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M5.35 13.2A7.25 3 0 0 0 18.65 13.2" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/></svg>Finance</div>
+            <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="translate(-0.25 -0.88)"><path d="M3 18.35C3 16.49 5.4 15.25 9 15.25C12.6 15.25 15 16.49 15 18.35V20.25H3Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="9" cy="8.75" r="3.25" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M14.98 5.8A3 3 0 0 1 14.98 11.7" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17.25 14.5C19.75 14.6 21.5 16.2 21.5 18.25V19.5" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg>HR &amp; Payroll</div>
+            <div><svg class="module-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.75 12L7.25 12L7.25 20.25L3.75 20.25L3.75 12Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M10.25 3.75L13.75 3.75L13.75 20.25L10.25 20.25L10.25 3.75Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M16.75 8L20.25 8L20.25 20.25L16.75 20.25L16.75 8Z" fill="none" stroke="#141B34" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10"/></svg>Reports</div>
           </div>
         </div>
         <div class="demo">
