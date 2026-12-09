@@ -54,7 +54,7 @@
 
             <div class="progress-info">
                 <h3>Application progress</h3>
-                <p>Roughly 5 minutes to<br> complete</p>
+                <p>Complete required details to continue</p>
             </div>
         </div>
 
@@ -879,15 +879,18 @@
   });
 
   function progress() {
-    let total = 0;
-    for (const n of [1, 2, 3]) {
-      const c = checks[n]();
-      total += c.filter((x) => x[1]).length / c.length;
-    }
-    const v = Math.round((total / 6) * 100);
+    const required = [...s1(), ...s2(), ...s3()];
+    const requiredDocs = [...document.querySelectorAll('.doc-card[data-required="1"]')];
+    required.push(...requiredDocs.map((doc) => [doc, doc.classList.contains("uploaded")]));
+    const complete = required.filter((item) => item[1]).length;
+    const v = Math.round((complete / required.length) * 100);
     pct.textContent = v + "%";
     const len = 2 * Math.PI * 33;
     ring.style.strokeDasharray = `${Math.max(3, (v / 100) * len)} ${len}`;
+    const progressText = document.querySelector(".progress-info p");
+    if (progressText) progressText.textContent = complete === required.length
+      ? "All required details complete"
+      : `${complete} of ${required.length} required details complete`;
   }
 
   function show(n) {
@@ -958,6 +961,7 @@
     progress();
   });
   card.addEventListener("change", progress);
+  card.addEventListener("click", (e) => { if (e.target.closest(".doc-card")) progress(); });
   card.addEventListener("input", () => { if (current === 6) renderReview(); });
   card.addEventListener("change", () => { if (current === 6) renderReview(); });
   window.addEventListener("resize", () => requestAnimationFrame(fitReviewToViewport));

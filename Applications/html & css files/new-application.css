@@ -2692,3 +2692,82 @@ html body .wiz-panel .optional-details .optional-content {
     background: #fff;
     box-shadow: 0 12px 30px rgba(37, 53, 82, .16);
 }
+
+/* Review & Submit: one clear vertical stack, with confirmation after all cards. */
+.review-panel {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px !important;
+    min-width: 0;
+}
+.review-sections {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+.review-card {
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 18px;
+}
+.review-card-head { margin-bottom: 12px; }
+.review-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.review-confirm {
+    position: static;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+}
+.form-content { overflow: visible; }
+@media (max-width: 760px) {
+    .review-card { padding: 14px; }
+    .review-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.review-panel[hidden] { display: none !important; }
+
+/* Optional details expand below their summary instead of overlaying fields. */
+html body .wiz-panel .optional-details {
+    position: static;
+    overflow: hidden;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #e2e7f0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(30, 41, 59, .035);
+}
+html body .wiz-panel .optional-details summary {
+    min-height: 48px;
+    padding: 0 16px;
+    background: #f8f9fc;
+    color: #35435b;
+    font-size: 14px;
+    font-weight: 600;
+}
+html body .wiz-panel .optional-details[open] summary {
+    border-bottom: 1px solid #e9edf4;
+    border-radius: 0;
+    background: #f8f9fc;
+}
+html body .wiz-panel .optional-details .optional-content {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+}
+@media (max-width: 760px) {
+    html body .wiz-panel .optional-details .optional-content { grid-template-columns: minmax(0, 1fr); }
+}
